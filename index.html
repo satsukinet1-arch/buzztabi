@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バズたび｜バズった旅行・グルメをリールで見て、そのまま予約</title>
+<meta name="description" content="Instagramでバズった旅行・グルメのリールをメニュー別にどんどん見て、同じ体験をしたくなったら宿やお店をそのまま予約。カップル・ふたり旅にも。">
+<link rel="canonical" href="https://buzz-tabi.com/">
+<meta property="og:title" content="バズたび｜バズった旅行・グルメをリールで見て、そのまま予約">
+<meta property="og:description" content="宿の検索、地域や目的から探す、人気リール、デートスポット、ご当地グルメ、ふたりの旅ログまで。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buzz-tabi.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 大手旅行サイトの「探しやすさ」に、ふたり旅の楽しさを足す。男女どちらも普通に使える落ち着いた見た目
+   IDEA: 旅行予約サイトの定番の型（検索→地域→目的→特集）＋リール・旅ログ
+   PICTURE: 検索パネルが主役。目的・特集はイラストのカード
+   COLOUR and TYPE: 生成り60%・海の青緑の淡色30%・朱10%（押してほしいボタンだけ）、選択中は濃紺、旬は砂色 / Zen Kaku Gothic New
+   LAYOUT: 固定ヘッダー（ロゴ＋メニュー）→検索→地域→目的→リール→特集→県ページ→旅ログ→お役立ち */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#0f1c1f);--card:light-dark(#ffffff,#152629);--line:light-dark(#dfe5e2,#2a3d40);
+--ink:light-dark(#14262a,#eef3f1);--sub:light-dark(#566a6d,#a9bbb9);
+--blush:light-dark(#e3f1f2,#163338);--peach:light-dark(#f3ecdc,#1f2c2c);--sun:light-dark(#c66a1e,#f0a25e);
+--brand:light-dark(#0e6b78,#3fb3c1);--rose:light-dark(#d24a22,#ff8a5c);--onrose:light-dark(#ffffff,#1a0d06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;padding-bottom:84px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+section.sec{padding:26px 0}
+h2{font-size:clamp(22px,3.6vw,30px);line-height:1.25;margin:0 0 14px;font-weight:900}
+h3{font-size:18px;margin:0 0 10px;line-height:1.4}
+.sub{font-size:14px;color:var(--sub);margin:-8px 0 14px}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.cta{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 22px;min-height:48px;background:var(--rose);color:var(--onrose);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ghost{font:inherit;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.small{font-size:13px;color:var(--sub);margin:6px 0 0}
+/* ヘッダー */
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:4px}
+.logo{font-size:24px;font-weight:900;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.logo svg{flex:none}
+.top .log{margin-left:auto;font-size:13px;min-height:40px;padding:4px 12px}
+nav.gnav{display:flex;gap:2px;overflow-x:auto;padding:0 max(4vw,16px);max-width:1100px;margin:0 auto}
+nav.gnav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:8px 12px;min-height:40px;border-bottom:3px solid transparent;color:var(--sub)}
+nav.gnav a:hover{color:var(--ink);border-color:var(--rose)}
+/* 検索パネル */
+.hero{background:linear-gradient(180deg,var(--blush),var(--bg) 85%);padding:18px 0 8px}
+.hero p.lead{margin:0 0 12px;font-weight:700;font-size:clamp(17px,2.6vw,22px)}
+.panel{background:var(--card);border-radius:24px;box-shadow:0 6px 24px rgba(20,50,60,.1);overflow:hidden}
+.ptabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line)}
+.ptabs button{flex:none;font:inherit;font-size:14px;font-weight:700;border:0;background:none;color:var(--sub);padding:12px 14px;min-height:48px;border-bottom:3px solid transparent;cursor:pointer}
+.ptabs button[aria-selected=true]{color:var(--ink);border-color:var(--rose)}
+.pbody{padding:16px}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--sub);font-weight:700}
+.form .wide{grid-column:span 2}
+.form input,.form select,.kw input{font:inherit;font-size:16px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.checks label{display:inline-flex;align-items:center;gap:6px;font-size:14px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;min-height:42px;cursor:pointer;background:var(--bg)}
+.checks input{width:18px;height:18px;accent-color:var(--rose)}
+.pbody .cta{width:100%}
+.kw{display:flex;gap:8px;margin-top:12px}
+.kw input{flex:1}
+/* 地域から探す */
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.area b{display:block;font-size:15px;margin-bottom:6px}
+.area div{display:flex;flex-wrap:wrap;gap:2px 10px}
+.area button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:4px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.area button.g{font-weight:700;text-decoration-color:var(--rose)}
+/* 目的・特集カード */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pcard{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;padding:0;display:flex;flex-direction:column}
+.ptile{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;padding:12px 14px;color:#fff;position:relative;overflow:hidden}
+.pcard .ptile span{display:block;padding:0;color:#fff;font-size:clamp(30px,4.8vw,42px);font-weight:900;line-height:1;letter-spacing:.06em;position:relative}
+.ptile small{position:absolute;top:10px;left:14px;font-size:11px;font-weight:700;letter-spacing:.18em;opacity:.75}
+.ptile::after{content:"";position:absolute;right:-20%;top:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.06)}
+.t0{background:#0e4f59}.t1{background:#1d2f38}.t2{background:#8a3b1c}.t3{background:#3d5a52}
+.f0{background:#5a2f22}.f1{background:#16243a}.f2{background:#0e6b78}.f3{background:#3b4a2e}
+.pcard b{display:block;padding:10px 12px 2px;font-size:15px}
+.pcard span{display:block;padding:0 12px 12px;font-size:13px;color:var(--sub)}
+.pcard[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink) inset}
+.results{margin-top:12px}
+.hotlist{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.hot{flex:0 0 240px;scroll-snap-align:start;background:var(--peach);border:0;border-radius:20px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.hot b{display:block;font-size:17px}.hot span{font-size:14px;color:var(--sub)}.hot i{font-style:normal;font-size:12px;font-weight:700;color:var(--sun)}
+.badge-new{display:inline-block;font-size:12px;font-weight:700;color:var(--brand);border:1.5px solid var(--brand);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:3px}
+/* 県ページ */
+.crumb{font-size:13px;color:var(--sub);margin-bottom:6px}
+.crumb button{font:inherit;border:0;background:none;color:var(--sub);text-decoration:underline;cursor:pointer;padding:0}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.phead h2{margin:0}
+.been{font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--sub)}
+.been[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.glance{background:var(--blush);border-radius:24px;padding:16px;margin-bottom:12px}
+.glance p.catch{margin:0 0 10px;font-weight:700}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gl div{background:var(--card);border-radius:16px;padding:10px 12px}
+.gl small{display:block;font-size:12px;color:var(--sub)}.gl b{font-size:15px;line-height:1.4;display:block}
+.top3{list-style:none;margin:0;padding:0;counter-reset:n;display:grid!important;gap:6px}
+.top3 li{counter-increment:n;background:var(--card);border-radius:12px;padding:8px 12px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+.top3 li::before{content:counter(n);font-size:20px;font-weight:900;color:var(--brand);min-width:1em}
+.seg{position:sticky;top:86px;z-index:5;background:var(--bg);padding:8px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:8px 4px;min-height:44px;background:var(--blush);color:var(--sub);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.blk{margin:16px 0 30px}
+.cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}.cats button{flex:none}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.reel{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.reel .ph{aspect-ratio:9/12;background:#13262b;display:flex;align-items:end;padding:14px;color:#fff;position:relative}
+.reel .ph::before{content:'';position:absolute;left:50%;top:42%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:radial-gradient(circle,transparent 60%,transparent 61%)}
+.reel .ph::after{content:'';position:absolute;left:50%;top:42%;margin:-9px 0 0 -5px;border-left:15px solid rgba(255,255,255,.85);border-top:9px solid transparent;border-bottom:9px solid transparent}
+.reel .ph b{font-size:18px;line-height:1.25;text-shadow:0 1px 6px rgba(0,30,35,.4)}
+.reel .body{padding:12px 14px 14px;display:grid;gap:6px}
+.reel .note{font-size:14px;color:var(--sub);margin:0}
+.link{font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}
+.reel blockquote.instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important}
+.draft{outline:2px dashed var(--rose)}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:20px;padding:14px 16px;margin-top:12px}
+.empty p{margin:0 0 10px;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;background:var(--blush);text-decoration:none;font-weight:700;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.item b{font-size:17px}.item p{margin:0;font-size:14px;color:var(--sub);flex:1}
+.itags{display:flex;flex-wrap:wrap;gap:4px}.itags span{font-size:12px;color:var(--sub);background:var(--blush);border-radius:999px;padding:1px 8px}
+.want{align-self:start;font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);color:var(--sub);background:none;border-radius:999px;padding:4px 14px;min-height:40px;cursor:pointer;margin-top:6px}
+.want[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.cond{background:var(--peach);border-radius:20px;padding:14px 16px;margin-bottom:14px}
+.cond b{display:block;margin-bottom:4px}
+.days{display:grid;gap:10px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.day h4{margin:0 0 4px;font-size:15px;color:var(--brand)}.day ol{margin:0;padding-left:1.2em}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mon{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px}
+.mon.now{background:var(--peach);border-color:var(--sun)}
+.mon b{font-size:16px}.mon ul{margin:4px 0 0;padding-left:1.1em;font-size:14px}
+.now-tag{font-size:12px;font-weight:700;color:var(--sun)}
+dl.basic{display:grid;grid-template-columns:7.5em minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+dl.basic dt,dl.basic dd{margin:0;padding:10px 6px;border-bottom:1px solid var(--line)}
+dl.basic dt{font-weight:700;color:var(--sub)}
+details.more{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px}
+details.more summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+details.more summary::after{content:"＋";color:var(--sub)}details.more[open] summary::after{content:"－"}
+details.more > div{padding:0 18px 16px}
+.tips{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.tips li{padding:10px 0;border-bottom:1px solid var(--line)}.tips li:last-child{border-bottom:0}.tips b{display:block}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.calc input{font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;text-align:right}
+.total{margin-top:12px;background:var(--blush);border-radius:20px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+.total b{font-size:clamp(26px,5vw,36px);white-space:nowrap}
+.books{display:grid;gap:8px}
+.books .cta{flex-direction:column;align-items:flex-start;gap:0;padding:12px 22px;border-radius:22px}
+.books .cta span{font-weight:500;font-size:13px;opacity:.9}
+.wip{background:var(--card);border:1.5px dashed var(--line);border-radius:20px;padding:16px}
+/* ホーム：SNSフィード */
+.home{padding:12px 0 10px}
+.slogan{margin:0 0 10px;font-weight:900;font-size:clamp(17px,2.4vw,22px);line-height:1.4}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.story{flex:none;scroll-snap-align:start;font:inherit;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:4px;width:68px;padding:0}
+.story .ring{width:62px;height:62px;border-radius:50%;padding:3px;background:var(--line);display:grid}
+.story.g .ring{background:conic-gradient(from 200deg,var(--brand),var(--sun),var(--brand))}
+.story .ring span{border-radius:50%;background:var(--card);border:2px solid var(--bg);display:grid;place-items:center;font-weight:900;font-size:15px}
+.story small{font-size:12px;white-space:nowrap}
+.story[aria-pressed=true] small{font-weight:700;color:var(--brand)}
+.story[aria-pressed=true] .ring{background:var(--ink)}
+.flow{list-style:none;margin:2px 0 12px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--blush);border-radius:12px;padding:6px 4px;text-align:center;font-size:11px;line-height:1.35;color:var(--sub)}
+.flow b{display:block;font-size:14px;color:var(--ink)}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;position:sticky;top:86px;z-index:4;background:var(--bg);padding-top:6px}
+.fchips .chip{flex:none}
+.feed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.post header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.post .av{width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.post header b{display:block;font-size:14px;line-height:1.3}.post header small{font-size:12px;color:var(--sub)}
+.media{position:relative;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;color:#fff;text-decoration:none;overflow:hidden}
+.media.k0{background:linear-gradient(170deg,#12424b,#0b2a30)}.media.k1{background:linear-gradient(170deg,#7a3519,#4a1f0e)}.media.k2{background:linear-gradient(170deg,#2b3d45,#18252b)}.media.k3{background:linear-gradient(170deg,#3d5a52,#22352f)}.media.k4{background:linear-gradient(170deg,#1d2a44,#101827)}
+.media .pt{font-size:12px;font-weight:700;letter-spacing:.08em;opacity:.8}
+.media .ttl{font-size:clamp(24px,3vw,30px);font-weight:900;line-height:1.2;margin:4px 0 8px}
+.media .play{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;align-self:flex-start}
+.media .play::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.media.real{padding:0;aspect-ratio:auto;background:none}
+.acts{display:flex;gap:6px;padding:10px 12px 4px;flex-wrap:wrap}
+.acts button{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;min-height:40px;cursor:pointer}
+.acts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts .more{margin-left:auto;border-color:var(--brand);color:var(--brand)}
+.cap{margin:4px 12px 2px;font-size:14px;line-height:1.6}.cap b{margin-right:6px}
+.htags{display:flex;flex-wrap:wrap;gap:2px 10px;padding:0 12px 12px}
+.htags a{font-size:13px;color:var(--brand);text-decoration:none;font-weight:700}
+.spot h3{font-size:24px;margin:4px 0 2px}.spot .meta{font-size:13px;color:var(--sub);margin:0 0 10px}
+.spot .btns{display:grid;gap:8px;margin-top:14px}
+.find{background:var(--blush)}
+button.media{font:inherit;border:0;cursor:pointer;text-align:left;width:100%}
+.pcta{padding:0 12px 14px}.pcta .cta{width:100%}
+.cta small{display:block;font-size:11px;font-weight:500;opacity:.85}
+.cta{flex-direction:column;gap:0}
+.binge{font:inherit;font-weight:900;font-size:16px;width:100%;border:0;border-radius:16px;background:var(--ink);color:var(--bg);min-height:54px;margin:0 0 14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.binge small{font-weight:500;font-size:13px;opacity:.75}
+.binge .bplay{width:0;height:0;border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.binge:disabled{opacity:.4;cursor:default}
+/* 続けて見る（全画面ビューア） */
+body.lock{overflow:hidden}
+.viewer{position:fixed;inset:0;z-index:60;background:#05110f;color:#fff}
+.viewer[hidden]{display:none}
+.vtop{position:absolute;inset:0 0 auto 0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(#05110fcc,transparent)}
+.vtop b{font-size:14px}
+.vtop button{font:inherit;font-size:26px;line-height:1;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:50%;width:44px;height:44px;cursor:pointer}
+.vlist{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+.slide{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;align-items:center;justify-content:center;max-width:520px;margin:0 auto;overflow:hidden}
+.vposter{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:#fff}
+.vposter.k0{background:linear-gradient(170deg,#12424b,#05110f)}.vposter.k1{background:linear-gradient(170deg,#7a3519,#1c0c05)}.vposter.k2{background:linear-gradient(170deg,#2b3d45,#0b1215)}.vposter.k3{background:linear-gradient(170deg,#3d5a52,#0e1714)}.vposter.k4{background:linear-gradient(170deg,#1d2a44,#070b13)}
+.vposter .play{display:inline-flex;align-items:center;gap:10px;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:12px 20px;margin-bottom:30vh}
+.vposter .play::before{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.vembed{position:absolute;inset:56px 0 0 0;overflow-y:auto;padding:0 8px 40vh;background:#fff}
+.vside{position:absolute;right:10px;bottom:38%;z-index:2;display:grid;gap:10px}
+.vside button{font:inherit;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
+.vside button[aria-pressed=true]{background:#fff;color:#05110f}
+.vinfo{position:absolute;inset:auto 0 0 0;z-index:2;padding:60px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.75) 40%)}
+.vinfo .vmeta{font-size:12px;opacity:.85}.vinfo b{display:block;font-size:24px;line-height:1.25;margin:2px 0 4px;padding-right:90px}
+.vinfo p{margin:0 0 6px;font-size:14px;opacity:.92;padding-right:90px}
+.vtags{display:flex;flex-wrap:wrap;gap:2px 10px;margin-bottom:12px}.vtags a{color:#9fe3ea;font-size:13px;font-weight:700;text-decoration:none}
+.vcta{width:100%;min-height:54px;font-size:17px}
+/* アプリ風の下部メニュー */
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:25;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+.tabbar a,.tabbar button{font:inherit;font-size:11px;font-weight:700;color:var(--sub);text-decoration:none;background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;cursor:pointer;position:relative}
+.tabbar svg{width:24px;height:24px;fill:var(--sub);stroke:var(--sub)}
+.tabbar .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--rose);color:var(--onrose);font-size:10px;border-radius:999px;min-width:18px;padding:0 4px;line-height:18px}
+@media(max-width:900px){.feed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feed{grid-template-columns:minmax(0,1fr);gap:14px}.flow li{font-size:10px}.flow b{font-size:13px}}
+@media(min-width:901px){.tabbar{display:none}body{padding-bottom:0}}
+/* 楽天トラベルの宿 */
+.hotels{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.hotel{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.hotel img,.hotel .noimg{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--blush)}
+.hotel .hb{padding:12px 14px 14px;display:grid;gap:4px}
+.hotel b{font-size:16px;line-height:1.4}.hotel .rv{color:var(--sun);font-weight:700;font-size:14px}.hotel .rv small{color:var(--sub);font-weight:500}
+.hotel .pr{font-size:20px;font-weight:900}.hotel .pr small{font-size:12px;font-weight:500;color:var(--sub)}
+.hotel p{margin:0;font-size:13px;color:var(--sub)}.hotel .cta{margin-top:6px;min-height:44px}
+/* 旅ログ */
+#log{background:linear-gradient(180deg,var(--blush),var(--bg))}
+.lvcard{background:var(--card);border-radius:24px;padding:16px 18px;margin:4px 0 14px}
+.lvtop{display:flex;align-items:center;gap:10px}
+.lv{background:var(--ink);color:var(--bg);font-weight:900;border-radius:999px;padding:2px 12px;font-size:15px}
+.lvtop b{font-size:20px}
+.meter{height:12px;background:var(--blush);border-radius:999px;margin:10px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--brand);border-radius:999px;transition:width .6s}
+.mapwrap{background:var(--card);border-radius:24px;padding:12px;margin-bottom:12px}
+.jmap{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;max-width:520px;margin:0 auto}
+.tile{aspect-ratio:1;font:inherit;font-size:clamp(9px,2.4vw,12px);font-weight:700;border:0;border-radius:8px;background:var(--blush);color:var(--sub);cursor:pointer;padding:0;line-height:1}
+.tile.on{background:var(--brand);color:#fff}.tile.hot{box-shadow:0 0 0 2px var(--sun)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:18px}
+.badge{background:var(--card);border-radius:18px;padding:10px 12px;display:grid;gap:2px;opacity:.55}
+.badge.got{opacity:1;box-shadow:0 0 0 2px var(--brand) inset}
+.badge .medal svg{width:22px;height:22px;fill:var(--line)}.badge.got .medal svg{fill:var(--brand)}
+.badge b{font-size:15px}.badge small{font-size:12px;color:var(--sub)}
+.memory{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;background:var(--card);border-radius:20px;padding:10px;margin-bottom:8px;align-items:start}
+.mdate{background:var(--blush);border-radius:14px;text-align:center;padding:8px 4px;line-height:1.1}.mdate b{display:block;font-size:24px;color:var(--brand)}.mdate b::after{content:'月';font-size:12px}.mdate small{font-size:11px;color:var(--sub)}
+.memory b{display:block;font-size:17px}.memory p{margin:4px 0 0;font-size:14px}
+.hearts{display:block;color:var(--sun);letter-spacing:2px}
+#logForm{display:grid;gap:10px}
+#logForm label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+#logForm input,#logForm select{font:inherit;font-size:16px;padding:10px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.rate{display:flex;gap:4px}.rate label{display:inline-flex!important}.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate span{font-size:28px;color:var(--line);cursor:pointer;padding:0 2px}
+.rate input:checked ~ span,.rate label:has(~ label input:checked) span{color:var(--sun)}
+.rate input:focus-visible + span{outline:3px solid var(--rose)}
+/* 下部バー・シート */
+.bar{position:fixed;inset:auto 0 0 0;z-index:25;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:10px;align-items:center}.bar .cta{flex:1}
+.sheet{position:fixed;inset:auto 0 0 0;max-height:84vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(10,30,35,.2);padding:20px max(5vw,16px) 30px;z-index:40;display:none}
+.sheet.on{display:block}
+.sheet .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.sheet ul{padding-left:1.2em}
+#admin{display:none;background:var(--blush);border-radius:20px;padding:18px;margin-top:24px}
+#admin.on{display:block}
+#admin form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#admin label{display:grid;gap:4px;font-size:14px}
+#admin input,#admin select{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+pre{overflow-x:auto;background:var(--card);padding:12px;border-radius:12px;font-size:13px;white-space:pre-wrap;word-break:break-all}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:13px;padding:20px 0}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+@media(max-width:820px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reel .ph b{font-size:15px}.areas{grid-template-columns:minmax(0,1fr)}.gl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gl div:last-child{grid-column:1/-1}.seg button{font-size:13px}dl.basic{grid-template-columns:6em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.pcard,.reel,.hot{transition:transform .2s}.pcard:hover,.reel:hover,.hot:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <a class="logo" href="#home">バズたび<svg viewBox="0 0 16 22" aria-hidden="true" style="width:14px;height:20px"><path style="fill:var(--brand)" d="M8 0C3.6 0 0 3.5 0 7.8 0 13.5 8 22 8 22s8-8.5 8-14.2C16 3.5 12.4 0 8 0z"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg></a>
+    <button class="ghost log" type="button" id="openWant">行きたい <span id="wantN">0</span></button>
+  </div>
+  <nav class="gnav" aria-label="メニュー">
+    <a href="#home">ホーム</a><a href="#find">宿・旅先をさがす</a><a href="#areas">地域</a><a href="#purpose">目的</a><a href="#feature">特集</a><a href="#log">ふたりの旅ログ</a><a href="#extras">お役立ち</a>
+  </nav>
+</div>
+
+<section class="home" id="home"><div class="wrap">
+  <p class="slogan">バズった旅とグルメを、見て、決めて、そのまま予約。</p>
+  <div class="stories" id="stories" aria-label="行き先でしぼる"></div>
+  <ol class="flow" aria-label="バズたびの使い方"><li><b>見る</b>リールで発見</li><li><b>保存</b>行きたいに追加</li><li><b>決める</b>行き方・予算</li><li><b>予約</b>宿・体験</li><li><b>記録</b>ふたりの旅ログ</li></ol>
+  <div class="fchips" id="fchips"></div>
+  <button class="binge" type="button" id="binge"></button>
+  <div class="feed" id="feed"></div>
+  <p class="small" style="text-align:center;margin-top:14px">リールは投稿者の公開アカウントからInstagram公式の埋め込みで表示しています</p>
+</div></section>
+
+<section class="sec find" id="find"><div class="wrap">
+  <h2>宿・旅先をさがす</h2><p class="sub">行きたい場所が決まったら、宿・交通・体験をまとめて探せます</p>
+  <div class="panel">
+    <div class="ptabs" role="tablist" id="ptabs"></div>
+    <div class="pbody" id="pbody"></div>
+  </div>
+  <form class="kw" id="search" role="search">
+    <input id="q" type="search" placeholder="行き先・スポット名で探す（例：北海道、夜景）" aria-label="キーワードで探す" autocomplete="off">
+    <button class="ghost" type="submit">探す</button>
+  </form>
+</div></section>
+
+<section class="sec" id="areas"><div class="wrap">
+  <h2>地域から探す</h2><p class="sub">太字は特集あり。県を押すとデート・グルメ・宿の案内が開きます</p>
+  <div class="areas" id="areaList"></div>
+</div></section>
+
+<section class="sec" id="purpose"><div class="wrap">
+  <h2>目的から探す</h2><p class="sub">ふたりの気分で選ぶと、合うスポットや宿の探し方が出てきます</p>
+  <div class="cards" id="purposeList"></div>
+  <div class="results" id="purposeRes"></div>
+</div></section>
+
+<section class="sec" id="reels" style="background:var(--blush)"><div class="wrap">
+  <h2>いま見頃の旅先</h2>
+  <p class="small" style="margin:-6px 0 8px;font-weight:700">月をえらぶ <select id="month" aria-label="月を選ぶ" style="font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card);color:var(--ink);min-height:38px;margin-left:4px"></select></p>
+  <div class="hotlist" id="hot"></div>
+</div></section>
+
+<section class="sec" id="feature"><div class="wrap">
+  <h2>ふたり旅の特集</h2>
+  <div class="cards" id="featureList"></div>
+  <div class="results" id="featureRes"></div>
+</div></section>
+
+<main class="sec" id="pref"><div class="wrap" id="page"></div></main>
+
+<section class="sec" id="log"><div class="wrap">
+  <h2>ふたりの旅ログ</h2>
+  <p class="sub" style="margin-top:-8px">行った場所やホテルを記録すると、日本地図が色づいてレベルアップ</p>
+  <div class="lvcard" id="lvcard"></div>
+  <div class="mapwrap"><div class="jmap" id="jmap"></div></div>
+  <button class="cta" type="button" id="addLog" style="width:100%;margin-bottom:22px">＋ 旅を記録する</button>
+  <h3>バッジ</h3><div class="badges" id="badges"></div>
+  <h3>ふたりの思い出</h3><div id="logs"></div>
+</div></section>
+
+<section class="sec" id="extras"><div class="wrap">
+  <h2>ふたり旅のお役立ち</h2>
+  <details class="more"><summary>日本の旅カレンダー（月ごとの行きどき）</summary><div><div class="cal" id="yr"></div></div></details>
+  <details class="more"><summary>入れておくと便利な旅アプリ</summary><div id="apps"></div></details>
+  <details class="more"><summary>カップル旅の知識（もめない・損しない）</summary><div><ul class="tips" id="know"></ul></div></details>
+  <section id="admin" aria-label="運営用：リール登録">
+    <h3>運営用：リールを登録</h3>
+    <form id="addForm">
+      <label>リールのURL<input name="url" type="url" required placeholder="https://www.instagram.com/reel/..."></label>
+      <label>都道府県<select name="pref" id="adminPref"></select></label>
+      <label>テーマ<select name="cat" id="adminCat"></select></label>
+      <label>スポット名・料理名<input name="spot" required placeholder="例：青い池"></label>
+      <label>一言解説<input name="note" placeholder="例：晴れた日の午前が一番青い"></label>
+      <label>投稿アカウント<input name="account" placeholder="@account"></label>
+      <label>予約先の種類<select name="btype"><option value="">なし（近くの宿へ）</option><option value="hotel">宿・ホテル</option><option value="food">お店（グルメ）</option><option value="play">体験・チケット</option></select></label>
+      <label>予約先の名前<input name="bname" placeholder="例：〇〇ホテル、〇〇食堂"></label>
+      <label>予約ページのURL（アフィリエイトリンク可）<input name="burl" type="url" placeholder="https://..."></label>
+      <div style="display:flex;gap:8px;align-items:end"><button class="cta" type="submit">登録（下書き）</button><button class="ghost" type="button" id="copyJson">データをコピー</button></div>
+    </form>
+    <p class="small">下書きはこの端末だけに保存されます。コピーした内容を REELS に貼ると公開データになります。</p>
+    <pre id="jsonOut"></pre>
+  </section>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fl"><a href="#home">宿・ホテル</a><a href="#areas">地域から探す</a><a href="#purpose">目的から探す</a><a href="#reels">リールで探す</a><a href="#log">ふたりの旅ログ</a></div>
+  <div class="fl"><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="https://webservice.rakuten.co.jp/" rel="noopener">Supported by Rakuten Developers</a></div>
+  バズたび ・ 運営：AI制作所さつき ・ 宿・体験・交通へのリンクには広告（アフィリエイト）を含む場合があります。所要時間や見頃は目安です。お出かけ前に公式情報をご確認ください。Instagramは Meta Platforms, Inc. の商標です。
+</div></footer>
+
+<nav class="tabbar" aria-label="メインメニュー"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>ホーム</a><a href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke-width="2.4"/></svg>さがす</a><button type="button" id="barWant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>行きたい<span class="n" id="wantN2">0</span></button><a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.5 7 13 7 13s7-7.5 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.6" fill="var(--bg)"/></svg>旅ログ</a></nav>
+
+<div class="viewer" id="viewer" role="dialog" aria-label="リールを続けて見る" hidden>
+  <div class="vtop"><b id="vtitle"></b><button type="button" id="vclose" aria-label="閉じる">×</button></div>
+  <div class="vlist" id="vlist"></div>
+</div>
+<div class="sheet" id="spotSheet" role="dialog" aria-label="スポットの詳細"><div id="spotBody"></div></div>
+<div class="sheet" id="wantSheet" role="dialog" aria-label="ふたりの行きたいリスト">
+  <div class="row"><h3 style="margin:0">ふたりの行きたいリスト</h3><button class="ghost" type="button" data-close>閉じる</button></div>
+  <div id="wantBody"></div>
+</div>
+<div class="sheet" id="logSheet" role="dialog" aria-label="旅を記録する">
+  <div class="row"><h3 style="margin:0">ふたりの旅を記録</h3><button class="ghost" type="button" data-close>閉じる</button></div>
+  <form id="logForm">
+    <label>都道府県<select name="pref" id="logPref"></select></label>
+    <label>行った場所・泊まったホテル<input name="place" id="logPlace" placeholder="例：函館山の夜景、〇〇ホテル" maxlength="40"></label>
+    <label>種類<select name="kind" id="logKind"></select></label>
+    <label>いつ<input name="ym" type="month"></label>
+    <div><span class="small" style="display:block;margin-bottom:2px">ふたりの評価</span><div class="rate">
+      <label><input type="radio" name="heart" value="1"><span>★</span></label><label><input type="radio" name="heart" value="2"><span>★</span></label><label><input type="radio" name="heart" value="3" checked><span>★</span></label><label><input type="radio" name="heart" value="4"><span>★</span></label><label><input type="radio" name="heart" value="5"><span>★</span></label></div></div>
+    <label>ひとことメモ<input name="memo" placeholder="例：夜景の前で写真を撮った" maxlength="60"></label>
+    <button class="cta" type="submit">記録してポイントをもらう</button>
+  </form>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+// 公開リール：運営チームが厳選して追記（url, pref, cat, spot, note, account）
+const REELS = [];
+
+// 県ガイド：運営チームが1県ずつ追加。まずは北海道を見本に作成
+const GUIDE = {
+  '北海道': {
+    catch: '夜景・雪景色・海鮮と、カップル旅の定番がそろう。広いので1日1エリアで',
+    glance: { best: '6〜8月・12〜2月', days: '2泊3日〜', who: '夜景と海鮮が好き', top: ['函館山の夜景','小樽運河','美瑛の青い池'] },
+    date: [
+      ['函館山の夜景','ロープウェイで山頂へ。日没前に上がると夕景から夜景まで二人で楽しめる'],
+      ['小樽運河の夕暮れ','ガス灯がともる夕方以降の散歩が人気。食べ歩きとセットで'],
+      ['藻岩山の夜景','札幌市内からロープウェイで山頂へ。札幌泊なら夜に行きやすい'],
+      ['美瑛の青い池','晴れた日の水の青さが写真映え。二人の写真を撮るならここ'],
+      ['記念日は温泉宿で','定山渓・登別の温泉宿には、客室に露天風呂が付いたプランもある'],
+      ['冬のイルミネーション','札幌の冬の夜を二人で。雪と光の景色は冬だけ']
+    ],
+    basics: [
+      ['行き方', '羽田→新千歳空港は飛行機で約1時間半。新千歳→札幌はJR快速エアポートで約40分'],
+      ['函館へ', '東京から北海道新幹線で新函館北斗まで最速約4時間'],
+      ['おすすめ日数', '1エリアなら2泊3日。道央と道東を両方回るなら4泊以上'],
+      ['ベストシーズン', '花と緑の6〜8月、雪とスキーの12〜2月']
+    ],
+    season: {1:['スキー・パウダースノー','冬の味覚・カニ'],2:['さっぽろ雪まつり（2月上旬）','流氷（網走・紋別、2月頃）'],3:['春スキー','冬景色の名残'],4:['雪解けの季節','春スキー'],5:['桜（札幌はGW頃）','新緑'],6:['ウニの旬（積丹は6〜8月）','初夏の花畑'],7:['ラベンダー（富良野は7月中旬が見頃）','夏の避暑'],8:['花畑・涼しい夏','ウニ・海鮮'],9:['大雪山の紅葉（日本一早い紅葉）','秋鮭・イクラ'],10:['紅葉（札幌・定山渓）','秋の味覚'],11:['初雪','温泉が恋しい季節'],12:['スキーシーズン開幕','札幌のイルミネーション']},
+    course: { name: '定番 2泊3日（札幌・富良野美瑛・小樽）', days: [
+      ['新千歳空港 → 札幌へ（JRで約40分）', '大通公園・時計台を散歩', '夜はすすきのでジンギスカン'],
+      ['富良野・美瑛へ（札幌から車で約2時間）', 'ファーム富田で花畑', '青い池・白ひげの滝'],
+      ['小樽へ（札幌からJRで約40分）', '小樽運河・堺町通りで食べ歩き', '新千歳空港から帰路']
+    ], note: '冬の富良野・美瑛は雪道の運転に慣れていない人には不向き。JRとバスツアーの組み合わせが安心です。' },
+    food: [
+      ['ジンギスカン','札幌の定番。すすきのに専門店が多い'],['スープカレー','札幌発祥。具だくさんで野菜もたっぷり'],
+      ['味噌ラーメン','札幌ラーメンの代表格'],['塩ラーメン','函館の定番。あっさり澄んだスープ'],
+      ['海鮮丼・ウニ','積丹・小樽ほか。ウニは夏が旬'],['豚丼','帯広の名物。甘辛いタレの炭火焼き'],
+      ['カニ','冬の味覚。毛ガニ・タラバなど'],['お土産の定番','白い恋人、マルセイバターサンド、生チョコなど']
+    ],
+    stayGeo: {'札幌駅周辺':[43.0687,141.3508],'すすきの':[43.0556,141.3533],'定山渓温泉':[42.9667,141.1667],'登別温泉':[42.4977,141.1453],'函館ベイエリア':[41.7687,140.7177]},
+    stay: [
+      ['札幌駅周辺','JR移動の拠点。小樽・富良野方面への日帰りに便利'],['すすきの','夜のグルメと飲み歩きを楽しみたい人に'],
+      ['定山渓温泉','札幌から車で約1時間の温泉街'],['登別温泉','新千歳空港から車で約1時間。地獄谷が有名'],
+      ['函館ベイエリア','函館観光と夜景、朝市に便利']
+    ],
+    tips: [
+      ['想像以上に広い','札幌→富良野は車で約2時間、札幌→函館はJR特急で約3時間半〜4時間。1日に詰め込みすぎない'],
+      ['冬の運転','スタッドレスタイヤ必須。雪道に慣れていないならJR・バス・ツアーを使う'],
+      ['冬の歩道は凍る','滑りにくい靴を。転倒が多いのは街なかの歩道'],
+      ['夏でも朝晩は涼しい','7〜8月でも羽織るものを1枚持っていく'],
+      ['ラベンダーの見頃は短い','富良野は7月中旬が中心。前後にずれると見られないことも'],
+      ['人気店は行列','海鮮丼やラーメンの有名店は朝や開店直後がねらい目']
+    ],
+    rainy: [
+      ['白い恋人パーク','札幌。お菓子づくりの見学ができる'],['サッポロビール博物館','札幌。歴史展示と試飲'],
+      ['札幌の地下街','駅前から大通・すすきのまで地下でつながる'],['小樽のガラス・オルゴール店','屋内で買い物と見学が楽しめる']
+    ],
+    car: [
+      ['レンタカーの受け取り','新千歳空港では、各社の営業所まで送迎バスで移動して受け取るのが一般的。到着後の手続きに時間がかかる前提で予定を組む'],
+      ['予約は早めに','夏休み・連休は車が足りなくなりやすい。航空券と同時に押さえるのが安心'],
+      ['冬はスタッドレス','冬の北海道のレンタカーはスタッドレスタイヤ装着が基本。予約時に装備を確認する'],
+      ['乗り捨ては割高','借りた場所と違う営業所で返すと追加料金がかかりやすい。料金は予約画面で確認'],
+      ['札幌の駐車場','中心部は有料駐車場が中心。ホテルの駐車場の有無と料金を予約前に確認する'],
+      ['観光地の駐車場','人気スポットは夏の繁忙期に混みやすい。朝早めに着くのが安心'],
+      ['動物の飛び出し','郊外ではシカの飛び出しに注意。夕方から夜はスピードを控えめに']
+    ],
+    links: [
+      ['北海道公式観光サイト GoodDay北海道','https://www.visit-hokkaido.jp/','観光地・イベントの公式情報'],
+      ['JR北海道','https://www.jrhokkaido.co.jp/','列車の時刻・運行情報（冬の運休確認に）'],
+      ['気象庁','https://www.jma.go.jp/','天気・大雪などの警報']
+    ]
+  }
+};
+
+const REGIONS = [
+  ['北海道・東北', ['北海道','青森','岩手','宮城','秋田','山形','福島']],
+  ['関東', ['茨城','栃木','群馬','埼玉','千葉','東京','神奈川']],
+  ['中部', ['新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知']],
+  ['近畿', ['三重','滋賀','京都','大阪','兵庫','奈良','和歌山']],
+  ['中国・四国', ['鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知']],
+  ['九州・沖縄', ['福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄']]
+];
+const CATS = [
+  {id:'view', name:'デートスポット・絶景', tags:p=>[p+'デート',p+'デートスポット',p+'絶景']},
+  {id:'food', name:'ふたりのグルメ', tags:p=>[p+'グルメ',p+'ディナー',p+'ご当地グルメ']},
+  {id:'stay', name:'記念日の宿・温泉', tags:p=>[p+'カップル旅行',p+'温泉旅行',p+'ホテル']},
+  {id:'cafe', name:'カフェ・夜景', tags:p=>[p+'カフェ',p+'夜景',p+'デートカフェ']}
+];
+const ALL = REGIONS.flatMap(r => r[1]);
+
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fullName = p => p === '北海道' ? '北海道' : p === '東京' ? '東京都' : (p === '京都' || p === '大阪') ? p + '府' : p + '県';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const $ = id => document.getElementById(id);
+const RK = ((window.FUTARIPP_CONFIG || {}).rakuten) || {};
+const RK_ON = !!(RK.applicationId && RK.accessKey);
+/* 写真が入るまでは文字と色面で見せる（安っぽいイラストは使わない） */
+const art = () => '';
+
+
+
+let drafts = load('tabireel-drafts', []);
+let want = load('tabireel-plan', []);
+let been = load('tabireel-been', []);
+const nowMonth = new Date().getMonth() + 1;
+const state = {pref: '北海道', cat: 'view', month: nowMonth, tab: 'see', ptab: 'stay', cond: null, purpose: null, feature: null};
+const reels = () => REELS.map(r => ({...r, draft:false})).concat(drafts.map(r => ({...r, draft:true})));
+const open = id => { document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); $(id).classList.add('on'); };
+const go = id => $(id).scrollIntoView({behavior: 'smooth'});
+
+/* ---------- 検索パネル（旅行予約サイトの定番の型） ---------- */
+const PTABS = [['stay','宿泊'],['air','航空券＋宿'],['rail','新幹線＋宿'],['play','遊び・体験'],['car','レンタカー']];
+const KODAWARI = ['温泉','露天風呂付き客室','貸切風呂','部屋食・個室食','夕食付き','夜景が見える','記念日プラン','駐車場あり','駅から近い','禁煙'];
+const PARTNER = {
+  stay: [['楽天トラベルで宿をさがす','https://travel.rakuten.co.jp/','ポイントがたまる'],['じゃらんで宿をさがす','https://www.jalan.net/','温泉宿・旅館に強い']],
+  air: [['楽天トラベルで航空券＋宿','https://travel.rakuten.co.jp/','ANA・JALの楽パック'],['じゃらんパックで航空券＋宿','https://www.jalan.net/','JAL・ANA＋宿']],
+  rail: [['楽天トラベルで新幹線＋宿','https://travel.rakuten.co.jp/','JR＋宿のセット'],['じゃらんで新幹線＋宿','https://www.jalan.net/','JR＋宿のセット']],
+  play: [['アソビューで体験をさがす','https://www.asoview.com/','デートの体験・チケット']],
+  car: [['楽天トラベルでレンタカー','https://travel.rakuten.co.jp/','各社を比較'],['じゃらんでレンタカー','https://www.jalan.net/','空港・駅で借りる']]
+};
+const prefOptions = sel => ALL.map(p => `<option${p === sel ? ' selected' : ''}>${esc(p)}</option>`).join('');
+const today = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+function renderPanel() {
+  $('ptabs').innerHTML = PTABS.map(([id, t]) => `<button type="button" role="tab" data-ptab="${id}" aria-selected="${id === state.ptab}">${t}</button>`).join('');
+  const t = state.ptab;
+  const dateLabel = t === 'car' ? '貸出日' : t === 'play' ? '日にち' : 'チェックイン';
+  $('pbody').innerHTML = `<form id="mainForm">
+    <div class="form">
+      <label class="wide">${t === 'air' ? '行き先（到着地）' : t === 'car' ? '借りる場所' : '行き先'}<select name="pref">${prefOptions(state.pref)}</select></label>
+      <label>${dateLabel}<input type="date" name="date" value="${today}"></label>
+      ${t === 'play' || t === 'car' ? `<label>${t === 'car' ? '日数' : '人数'}<select name="n">${[1,2,3,4,5].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`
+        : `<label>泊数<select name="night">${[1,2,3,4,5].map(n => `<option value="${n}">${n}泊</option>`).join('')}</select></label>
+      <label>部屋数<select name="room"><option>1</option><option>2</option></select></label>
+      <label>大人<select name="adult">${[1,2,3,4].map(n => `<option${n === 2 ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+      ${t === 'air' ? '<label>出発空港<select name="from"><option>羽田</option><option>成田</option><option>伊丹</option><option>関西</option><option>中部</option><option>福岡</option></select></label>' : ''}
+      ${t === 'rail' ? '<label>出発駅<select name="from"><option>東京</option><option>品川</option><option>新横浜</option><option>名古屋</option><option>新大阪</option><option>博多</option></select></label>' : ''}`}
+    </div>
+    ${t === 'stay' ? `<div class="checks">${KODAWARI.map(k => `<label><input type="checkbox" name="k" value="${k}">${k}</label>`).join('')}</div>${RK_ON ? '<p class="small" style="margin:-4px 0 10px">温泉・夕食付き・禁煙は空室検索に反映。ほかの条件は予約サイトで絞り込めます</p>' : ''}` : '<div style="height:12px"></div>'}
+    <button class="cta" type="submit">${t === 'stay' ? 'この条件で宿をさがす' : t === 'play' ? '体験をさがす' : t === 'car' ? 'レンタカーをさがす' : 'セットでさがす'}</button>
+  </form>`;
+}
+document.addEventListener('submit', e => {
+  if (e.target.id !== 'mainForm') return;
+  e.preventDefault();
+  const f = new FormData(e.target), d = f.get('date') || '';
+  const k = f.getAll('k');
+  state.cond = {type: state.ptab, pref: f.get('pref'), date: d, night: f.get('night'), adult: f.get('adult'), room: f.get('room'), n: f.get('n'), from: f.get('from'), k};
+  state.pref = f.get('pref'); state.tab = 'stay'; renderAreas(); renderPage(); document.querySelector('.cond').scrollIntoView({behavior: 'smooth'});
+});
+
+/* ---------- 地域から探す ---------- */
+const AREAS = [['北海道・東北',['北海道','青森','岩手','宮城','秋田','山形','福島']],['関東',['東京','神奈川','千葉','埼玉','茨城','栃木','群馬']],['甲信越・北陸',['新潟','長野','山梨','富山','石川','福井']],['東海',['静岡','愛知','岐阜','三重']],['関西',['京都','大阪','兵庫','奈良','滋賀','和歌山']],['中国・四国',['広島','岡山','鳥取','島根','山口','香川','愛媛','徳島','高知']],['九州・沖縄',['福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄']]];
+function renderAreas() {
+  $('areaList').innerHTML = AREAS.map(([a, ps]) => `<div class="area"><b>${esc(a)}</b><div>${ps.map(p => `<button type="button" class="${GUIDE[p] ? 'g' : ''}" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`).join('');
+}
+
+/* ---------- 目的・特集：ガイドの中身を横断して探す ---------- */
+const PURPOSE = [
+  ['onsen','温泉でゆっくり','客室露天・貸切風呂も',/温泉|露天/],['night','夜景デート','ロープウェイ・展望台',/夜景|イルミ/],
+  ['bowl','ご当地グルメ旅','ふたりで食べ歩き',/丼|ラーメン|カレー|ジンギスカン|カニ|グルメ/],['indoor','雨の日でも楽しむ','屋内のデート先',/パーク|博物館|地下|ガラス|オルゴール/],
+  ['lake','絶景・自然','写真を撮りたい景色',/池|湖|滝|花|ラベンダー/],['canal','街歩き・散歩','夕暮れの散策',/運河|通り|街|公園/],
+  ['city','アクセスのいい拠点','移動がラクな宿エリア',/駅|すすきの|エリア/],['snow','冬だけの景色','雪・流氷・スキー',/雪|流氷|スキー|冬/]
+];
+const FEATURE = [
+  ['onsen','記念日は温泉宿で','露天風呂付き客室・部屋食で特別な夜に',/温泉|露天|記念日/,['露天風呂付き客室','記念日プラン','部屋食・個室食']],
+  ['night','夜景がきれいな旅先','ふたりで見たい夜の景色',/夜景|イルミ/,['夜景が見える']],
+  ['snow',`${nowMonth}月のふたり旅`,'いまが見頃の景色と味覚',null,[]],
+  ['car','ドライブで回るふたり旅','レンタカー・駐車場のコツ',/車|駐車|レンタカー|ドライブ|美瑛/,['駐車場あり']]
+];
+function search(re) {
+  const out = [];
+  Object.entries(GUIDE).forEach(([p, g]) => {
+    [['デート', g.date || []], ['グルメ', g.food], ['宿エリア', g.stay], ['雨の日', g.rainy], ['車', g.car || []]].forEach(([kind, arr]) =>
+      arr.forEach(([n, d]) => { if (re.test(n + d)) out.push({p, kind, n, d}); }));
+  });
+  return out;
+}
+const resultCards = list => list.length ? `<div class="grid">${list.map(x => `<div class="item">${art(x.n + x.d)}<div class="itags"><span>${esc(fullName(x.p))}</span><span>${esc(x.kind)}</span></div><b>${esc(x.n)}</b><p>${esc(x.d)}</p><button class="want" type="button" data-p="${esc(x.p)}">${esc(fullName(x.p))}の案内を見る</button></div>`).join('')}</div>`
+  : '<p class="wip">この目的の特集は準備中です。人気の県から順に追加しています。</p>';
+const PWORD = {onsen:'温泉', night:'夜景', bowl:'グルメ', indoor:'雨の日', lake:'絶景', canal:'街歩き', city:'拠点', snow:'冬景色'};
+const FWORD = ['記念日', '夜景', `${nowMonth}月`, 'ドライブ'];
+function renderPurpose() {
+  $('purposeList').innerHTML = PURPOSE.map(([k, t, s]) => `<button class="pcard" type="button" data-purpose="${k}" aria-pressed="${state.purpose === k}"><div class="ptile t${PURPOSE.findIndex(x => x[0] === k) % 4}"><span>${esc(PWORD[k])}</span></div><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('');
+  const p = PURPOSE.find(x => x[0] === state.purpose);
+  $('purposeRes').innerHTML = p ? `<h3 style="margin-top:6px">「${esc(p[1])}」の候補</h3>${resultCards(search(p[3]))}` : '';
+}
+function renderFeature() {
+  $('featureList').innerHTML = FEATURE.map(([k, t, s]) => `<button class="pcard" type="button" data-feature="${esc(t)}" aria-pressed="${state.feature === t}"><div class="ptile f${FEATURE.findIndex(x => x[1] === t)}"><span>${esc(FWORD[FEATURE.findIndex(x => x[1] === t)])}</span></div><b>${esc(t)}</b><span>${esc(s)}</span></button>`).join('');
+  const f = FEATURE.find(x => x[1] === state.feature);
+  if (!f) { $('featureRes').innerHTML = ''; return; }
+  if (!f[3]) {
+    const list = Object.entries(GUIDE).filter(([, g]) => g.season[nowMonth]);
+    $('featureRes').innerHTML = `<h3 style="margin-top:6px">${esc(f[1])}</h3><div class="grid">${list.map(([p, g]) => `<div class="item">${art(g.season[nowMonth].join(''))}<b>${esc(fullName(p))}</b><p>${g.season[nowMonth].map(esc).join('／')}</p><button class="want" type="button" data-p="${esc(p)}">案内を見る</button></div>`).join('')}</div>`;
+    return;
+  }
+  $('featureRes').innerHTML = `<h3 style="margin-top:6px">${esc(f[1])}</h3>${resultCards(search(f[3]))}
+    ${f[4].length ? `<p class="small">宿を探すときは「${f[4].map(esc).join('」「')}」で絞り込むのがおすすめ。<button class="link" type="button" data-preset="${esc(f[4].join('|'))}" style="font:inherit;font-size:13px;border:0;background:none;padding:0;cursor:pointer">この条件を検索フォームに入れる</button></p>` : ''}`;
+}
+
+/* ---------- いま見頃 ---------- */
+$('month').innerHTML = Array.from({length:12}, (_, i) => `<option value="${i + 1}"${i + 1 === nowMonth ? ' selected' : ''}>${i + 1}月</option>`).join('');
+function renderHot() {
+  const list = Object.entries(GUIDE).filter(([, g]) => g.season[state.month]);
+  $('hot').innerHTML = list.length ? list.map(([p, g]) =>
+    `<button class="hot" type="button" data-p="${esc(p)}"><i>${state.month}月が見頃</i><b>${esc(fullName(p))}</b><span>${g.season[state.month].map(esc).join('／')}</span></button>`).join('')
+    : '<p class="small">この月の特集は準備中です。</p>';
+}
+
+/* ---------- 県ページ ---------- */
+const wanted = (p, name) => want.some(x => x.pref === p && x.name === name);
+const wantBtn = (p, name, kind) => `<button class="want" type="button" data-want="${esc(name)}" data-kind="${esc(kind)}" aria-pressed="${wanted(p, name)}">${wanted(p, name) ? '✓ 行きたい' : '＋ 行きたい'}</button>`;
+const items = (p, arr, kind, tag) => `<div class="grid">${arr.map(([n, d]) => `<div class="item">${art(n + d)}${tag ? `<div class="itags"><span>${esc(tag)}</span></div>` : ''}<b>${esc(n)}</b><p>${esc(d)}</p>${wantBtn(p, n, kind)}</div>`).join('')}</div>`;
+function reelCard(r) {
+  const embed = window.__igOK ? `<blockquote class="instagram-media" data-instgrm-permalink="${esc(r.url)}" data-instgrm-version="14"></blockquote>` : `<div class="ph"><b>${esc(r.spot)}</b></div>`;
+  return `<article class="reel${r.draft ? ' draft' : ''}">${embed}<div class="body">${window.__igOK ? `<strong>${esc(r.spot)}</strong>` : ''}${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}<a class="link" href="${esc(r.url)}" rel="noopener">リールを見る</a></div></article>`;
+}
+function reelBlock(p, ids, title) {
+  if (!ids.includes(state.cat)) state.cat = ids[0];
+  const cat = CATS.find(c => c.id === state.cat);
+  const list = reels().filter(r => r.pref === p && r.cat === state.cat);
+  const tags = cat.tags(p).map(t => `<a class="tag" href="https://www.instagram.com/explore/tags/${encodeURIComponent(t)}/" rel="noopener">#${esc(t)}</a>`).join('');
+  return `<section class="blk"><h3>${title}</h3>
+    ${ids.length > 1 ? `<div class="cats">${ids.map(id => CATS.find(c => c.id === id)).map(c => `<button class="chip" data-c="${c.id}" aria-pressed="${c.id === state.cat}">${esc(c.name)}</button>`).join('')}</div>` : ''}
+    <div class="shelf">${list.map(reelCard).join('')}</div>
+    <div class="empty"><p>${list.length ? 'もっと見るならハッシュタグから' : '厳選リールは準備中。いまはInstagramの人気タグから見られます'}</p><div class="tags">${tags}</div></div></section>`;
+}
+function glance(g) {
+  if (!g || !g.glance) return '';
+  const s = g.glance;
+  return `<div class="glance"><p class="catch">${esc(g.catch)}</p>
+    <div class="gl"><div><small>ベストシーズン</small><b>${esc(s.best)}</b></div><div><small>おすすめ日数</small><b>${esc(s.days)}</b></div><div><small>こんなふたりに</small><b>${esc(s.who)}</b></div></div>
+    <p class="small" style="font-weight:700;margin:12px 0 6px">定番デート</p><ol class="top3">${s.top.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`;
+}
+function condBox(p) {
+  const c = state.cond; if (!c || c.pref !== p) return '';
+  const label = PTABS.find(x => x[0] === c.type)[1];
+  const parts = [fullName(c.pref), c.date && c.date.slice(5).replace('-', '/') + (c.type === 'car' ? '〜' : 'から'), c.night && c.night + '泊', c.adult && '大人' + c.adult + '名', c.room && c.room + '室', c.n && (c.type === 'car' ? c.n + '日間' : c.n + '名'), c.from && c.from + '発'].filter(Boolean);
+  return `<div class="cond"><b>検索条件：${esc(label)}</b>${parts.map(esc).join('・')}${c.k && c.k.length ? `<br>こだわり：${c.k.map(esc).join('・')}` : ''}
+    <p class="small">提携サイトで同じ条件を入れると、空室と料金を比べられます。</p>
+    <div class="books" style="margin-top:10px">${PARTNER[c.type].map(([t, u, s]) => `<a class="cta" href="${u}" rel="noopener">${esc(t)}<span>${esc(s)}</span></a>`).join('')}</div></div>`;
+}
+/* ---------- 楽天トラベル 空室検索API（独自ドメインで公開後、config.js にIDを入れると有効） ---------- */
+const CAPITAL = {'北海道':[43.0687,141.3508],'青森':[40.8285,140.7340],'岩手':[39.7016,141.1364],'宮城':[38.2601,140.8824],'秋田':[39.7170,140.1297],'山形':[38.2484,140.3276],'福島':[37.7543,140.4593],'茨城':[36.3708,140.4763],'栃木':[36.5592,139.8984],'群馬':[36.3833,139.0733],'埼玉':[35.9064,139.6237],'千葉':[35.6130,140.1135],'東京':[35.6812,139.7671],'神奈川':[35.4658,139.6223],'新潟':[37.9123,139.0613],'富山':[36.7013,137.2133],'石川':[36.5780,136.6480],'福井':[36.0623,136.2233],'山梨':[35.6672,138.5689],'長野':[36.6431,138.1889],'岐阜':[35.4096,136.7566],'静岡':[34.9717,138.3890],'愛知':[35.1709,136.8815],'三重':[34.7343,136.5106],'滋賀':[35.0031,135.8645],'京都':[34.9858,135.7588],'大阪':[34.7025,135.4959],'兵庫':[34.6946,135.1955],'奈良':[34.6849,135.8277],'和歌山':[34.2326,135.1912],'鳥取':[35.4941,134.2258],'島根':[35.4646,133.0628],'岡山':[34.6661,133.9180],'広島':[34.3978,132.4753],'山口':[34.1714,131.4800],'徳島':[34.0742,134.5513],'香川':[34.3508,134.0469],'愛媛':[33.8368,132.7536],'高知':[33.5671,133.5435],'福岡':[33.5898,130.4207],'佐賀':[33.2644,130.2974],'長崎':[32.7522,129.8697],'熊本':[32.8031,130.7079],'大分':[33.2332,131.6066],'宮崎':[31.9154,131.4320],'鹿児島':[31.5838,130.5413],'沖縄':[26.2124,127.6809]};
+const stayAreas = p => { const g = GUIDE[p]; return g && g.stayGeo ? Object.entries(g.stayGeo) : [[`${fullName(p)}の中心部`, CAPITAL[p]]]; };
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = 'rk' + Date.now() + Math.floor(Math.random() * 1e4), s = document.createElement('script');
+    const done = () => { clearTimeout(timer); delete window[cb]; s.remove(); };
+    const timer = setTimeout(() => { done(); rej(new Error('timeout')); }, 10000);
+    window[cb] = d => { done(); res(d); };
+    s.onerror = () => { done(); rej(new Error('load')); };
+    s.src = url + '&callback=' + cb; document.body.appendChild(s);
+  });
+}
+const basicInfo = h => { const arr = Array.isArray(h) ? h : (h && h.hotel) || []; const o = arr.find(x => x && x.hotelBasicInfo); return o && o.hotelBasicInfo; };
+const safeUrl = u => /^https:\/\//.test(u || '') ? u : '';
+function hotelBlock(p) {
+  if (!RK_ON) return '';
+  const areas = stayAreas(p);
+  return `<section class="blk"><h3>空室のある宿（楽天トラベル）</h3>
+    ${areas.length > 1 ? `<div class="cats">${areas.map(([n], i) => `<button class="chip" type="button" data-rka="${i}" aria-pressed="${i === (state.rkArea || 0)}">${esc(n)}</button>`).join('')}</div>` : ''}
+    <div id="rkList"><p class="small">空室を検索中…</p></div></section>`;
+}
+async function loadHotels(p) {
+  const box = $('rkList'); if (!box) return;
+  const area = stayAreas(p)[state.rkArea || 0] || stayAreas(p)[0], [lat, lng] = area[1];
+  const c = state.cond && state.cond.pref === p ? state.cond : null;
+  const ci = (c && c.date) || today, nights = Number((c && c.night) || 1);
+  const co = new Date(Date.parse(ci) + nights * 864e5).toISOString().slice(0, 10);
+  const sq = []; if (c && c.k) { if (c.k.includes('禁煙')) sq.push('kinen'); if (c.k.includes('温泉')) sq.push('onsen'); if (c.k.includes('夕食付き')) sq.push('dinner'); }
+  const q = new URLSearchParams({applicationId: RK.applicationId, accessKey: RK.accessKey, format: 'json', formatVersion: '2', datumType: '1', latitude: lat, longitude: lng, searchRadius: '3', checkinDate: ci, checkoutDate: co, adultNum: (c && c.adult) || '2', hits: '12', responseType: 'small'});
+  if (RK.affiliateId) q.set('affiliateId', RK.affiliateId);
+  if (sq.length) q.set('squeezeCondition', sq.join(','));
+  try {
+    const d = await jsonp('https://openapi.rakuten.co.jp/engine/api/Travel/VacantHotelSearch/20170426?' + q);
+    if ($('rkList') !== box) return;
+    const list = (d && d.hotels || []).map(basicInfo).filter(Boolean);
+    if (!list.length) { box.innerHTML = `<p class="wip">${esc(area[0])}周辺で、${esc(ci.slice(5).replace('-', '/'))}から${nights}泊の空室は見つかりませんでした。日付やエリアを変えてみてください。</p>`; return; }
+    box.innerHTML = `<p class="small" style="margin:0 0 8px">${esc(area[0])}周辺 ・ ${esc(ci.slice(5).replace('-', '/'))}から${nights}泊 ・ 大人${esc((c && c.adult) || '2')}名</p><div class="hotels">${list.map(b => {
+      const img = safeUrl(b.hotelImageUrl || b.hotelThumbnailUrl), url = safeUrl(b.hotelInformationUrl);
+      return `<article class="hotel">${img ? `<img src="${esc(img)}" alt="${esc(b.hotelName)}" loading="lazy">` : '<div class="noimg"></div>'}<div class="hb">
+        <b>${esc(b.hotelName)}</b>
+        ${b.reviewAverage ? `<span class="rv">★ ${esc(b.reviewAverage)}<small>（${esc(b.reviewCount || 0)}件）</small></span>` : ''}
+        ${b.hotelMinCharge ? `<span class="pr">${Number(b.hotelMinCharge).toLocaleString('ja-JP')}円〜<small> 1部屋1泊の目安</small></span>` : ''}
+        ${b.access ? `<p>${esc(b.access)}</p>` : ''}
+        ${url ? `<a class="cta" href="${esc(url)}" rel="noopener sponsored">空室と料金を見る</a>` : ''}</div></article>`; }).join('')}</div>`;
+  } catch (err) {
+    if ($('rkList') === box) box.innerHTML = '<p class="wip">宿の情報を読み込めませんでした。少し時間をおいて開き直してください。</p>';
+  }
+}
+const TABS = [['see','デート'],['eat','グルメ'],['stay','宿・予算'],['prep','準備']];
+function tabBody(p, g) {
+  const box = (title, body, open) => `<details class="more"${open ? ' open' : ''}><summary>${title}</summary><div>${body}</div></details>`;
+  const list = arr => `<ul class="tips">${arr.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('')}</ul>`;
+  if (state.tab === 'see') return reelBlock(p, ['view', 'cafe'], '人気リールで見る') + (g && g.date ? `<section class="blk"><h3>外さないデートスポット</h3>${items(p, g.date, 'デート', 'カップル向け')}</section>` : '');
+  if (state.tab === 'eat') return reelBlock(p, ['food'], 'グルメの人気リール') + (g ? `<section class="blk"><h3>ふたりで食べたいご当地グルメ</h3>${items(p, g.food, 'グルメ')}</section>` : '');
+  if (state.tab === 'stay') return condBox(p) + hotelBlock(p) + reelBlock(p, ['stay'], '宿・温泉の人気リール')
+    + (g ? `<section class="blk"><h3>泊まるエリアの選び方</h3>${items(p, g.stay, '宿エリア')}</section>
+    <section class="blk"><h3>モデルコース：${esc(g.course.name)}</h3><div class="days">${g.course.days.map((d, i) => `<div class="day"><h4>${i + 1}日目</h4><ol>${d.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>`).join('')}</div><p class="small">${esc(g.course.note)}</p></section>` : '')
+    + `<section class="blk"><h3>ふたりの予算（割り勘も）</h3><div class="calc" id="calc">
+        <label>人数<input type="number" min="1" value="2" data-k="n" inputmode="numeric"></label><label>泊数<input type="number" min="0" value="2" data-k="night" inputmode="numeric"></label>
+        <label>交通費（1人往復）円<input type="number" min="0" step="1000" value="40000" data-k="move" inputmode="numeric"></label><label>宿泊費（1人1泊）円<input type="number" min="0" step="1000" value="12000" data-k="stay" inputmode="numeric"></label>
+        <label>食事・観光（1人1日）円<input type="number" min="0" step="1000" value="8000" data-k="day" inputmode="numeric"></label></div>
+      <div class="total"><span>合計</span><b id="tot">-</b><span id="per"></span></div><p class="small">金額は入力例。予約サイトで見た金額に書き換えて使えます。</p></section>
+    <section class="blk" id="sec-book"><h3>${esc(fullName(p))}の宿・体験を予約</h3><div class="books">${PARTNER.stay.concat(PARTNER.play).map(([t, u, s]) => `<a class="cta" href="${u}" rel="noopener">${esc(t)}<span>${esc(s)}</span></a>`).join('')}</div><p class="small">${RK.affiliateId ? '宿・体験へのリンクには広告（アフィリエイト）が含まれます。' : '提携準備中のため、現在は各サイトのトップに移動します。'}</p></section>`;
+  if (!g) return `<section class="blk wip"><h3>準備ガイドは編集中</h3><p style="margin:0">行き方・旬・失敗しないコツは、人気の県から順に追加しています。</p></section>`;
+  const cal = Array.from({length:12}, (_, i) => i + 1).map(m => `<div class="mon${m === nowMonth ? ' now' : ''}"><b>${m}月</b> ${m === nowMonth ? '<span class="now-tag">今月</span>' : ''}<ul>${(g.season[m] || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
+  return `<section class="blk">${box('失敗しないコツ', list(g.tips), true)}${box('行き方・基本情報', `<dl class="basic">${g.basics.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`)}${box('12か月の旬カレンダー', `<div class="cal">${cal}</div>`)}${g.car ? box('車・駐車場・レンタカー', list(g.car)) : ''}${box('雨の日・寒い日プラン', items(p, g.rainy, '雨の日'))}${g.links ? box('役立つ公式サイト', `<ul class="tips">${g.links.map(([n, u, d]) => `<li><a class="link" href="${esc(u)}" rel="noopener">${esc(n)}</a><br><span class="small">${esc(d)}</span></li>`).join('')}</ul>`) : ''}</section>`;
+}
+function renderPage() {
+  const p = state.pref, g = GUIDE[p];
+  const area = AREAS.find(a => a[1].includes(p))[0];
+  $('page').innerHTML = `<div class="crumb"><button type="button" data-go="home">トップ</button> ＞ ${esc(area)} ＞ ${esc(fullName(p))}</div>
+    <div class="phead"><h2>${esc(fullName(p))}のカップル旅行・デート</h2>
+      <button class="been" type="button" id="beenBtn" aria-pressed="${visited().has(p)}">${visited().has(p) ? `✓ 行った（記録${logs.filter(l => l.pref === p).length}件）` : '＋ 行ったら記録'}</button></div>
+    ${glance(g)}
+    <div class="seg" role="tablist">${TABS.map(([id, t]) => `<button role="tab" data-tab="${id}" aria-selected="${id === state.tab}">${t}</button>`).join('')}</div>
+    ${tabBody(p, g)}`;
+  if ($('calc')) calc();
+  if (RK_ON && state.tab === 'stay') loadHotels(p);
+  if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
+}
+function calc() {
+  const v = {}; document.querySelectorAll('#calc input').forEach(i => v[i.dataset.k] = Math.max(0, Number(i.value) || 0));
+  const days = v.night + 1, total = v.n * (v.move + v.stay * v.night + v.day * days);
+  $('tot').textContent = total.toLocaleString('ja-JP') + '円';
+  $('per').textContent = v.n ? `割り勘で1人 ${Math.round(total / v.n).toLocaleString('ja-JP')}円（${v.night}泊${days}日）` : '';
+}
+function choosePref(p, scroll = true) { state.pref = p; state.tab = 'see'; state.rkArea = 0; renderPage(); if (scroll) go('pref'); }
+
+/* ---------- ホーム：SNSフィード（見る→保存→決める→予約→記録） ---------- */
+const KINDS_FEED = {date:['デート',0], food:['グルメ',1], stay:['泊まるエリア',2], rainy:['雨の日',3], season:['今月の旬',4]};
+const CAT2KIND = {view:'date', cafe:'date', food:'food', stay:'stay'};
+const clean = s => String(s).replace(/[\s（）()・、。「」〜~！!？?]/g, '');
+const tagsFor = (p, kind, name) => {
+  const base = {date:'デート', food:'グルメ', stay:'ホテル', rainy:'観光', season:'旅行'}[kind] || '旅行';
+  return [clean(name).length <= 14 ? clean(name) : null, p + '旅行', p + base].filter(Boolean).filter((t, i, a) => a.indexOf(t) === i);
+};
+const tagUrl = t => `https://www.instagram.com/explore/tags/${encodeURIComponent(t)}/`;
+function feedItems() {
+  const out = [];
+  reels().forEach((r, i) => { const kind = CAT2KIND[r.cat] || 'date'; out.push({id: 'r' + i, p: r.pref, kind, name: r.spot, desc: r.note || '', url: r.url, acc: r.account, book: r.book || null, tags: tagsFor(r.pref, kind, r.spot)}); });
+  const lanes = [];
+  Object.entries(GUIDE).forEach(([p, g]) => {
+    [['date', g.date || []], ['food', g.food || []], ['stay', g.stay || []], ['rainy', g.rainy || []], ['season', (g.season[nowMonth] || []).map(s => [s, `${fullName(p)}の${nowMonth}月の見どころ`])]]
+      .forEach(([kind, arr]) => lanes.push(arr.map(([n, d], i) => ({id: `${p}-${kind}-${i}`, p, kind, name: n, desc: d, tags: tagsFor(p, kind, n)}))));
+  });
+  for (let i = 0; lanes.some(l => l.length > i); i++) lanes.forEach(l => { if (l[i]) out.push(l[i]); });
+  return out;
+}
+const FCHIPS = [['all','すべて'],['date','旅行・デート'],['food','グルメ'],['stay','宿・ホテル'],['season','今月の旬'],['rainy','雨の日']];
+/* 「同じ体験をしたい」→ ここからが自分のテリトリー（予約） */
+function bookCta(x, cls = 'cta') {
+  const b = x.book;
+  if (b && b.url && /^https:\/\//.test(b.url)) {
+    const label = b.type === 'food' ? 'このお店を予約する' : b.type === 'play' ? 'この体験を予約する' : 'この宿の空室を見る';
+    return `<a class="${cls}" href="${esc(b.url)}" rel="noopener sponsored">${label}${b.name ? `<small>${esc(b.name)}</small>` : ''}</a>`;
+  }
+  if (x.kind === 'food') return `<a class="${cls}" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullName(x.p) + ' ' + x.name)}" rel="noopener">このお店をさがす<small>地図で近くのお店を見る</small></a>`;
+  return `<button class="${cls}" type="button" data-book="${esc(x.p)}" data-area="${x.kind === 'stay' ? esc(x.name) : ''}">${x.kind === 'stay' ? 'このエリアの宿の空室を見る' : '近くの宿をさがす'}<small>${esc(fullName(x.p))}・楽天トラベルほか</small></button>`;
+}
+const feedList = () => { const ff = state.ff || 'all'; return feedItems().filter(x => (!state.feedPref || x.p === state.feedPref) && (ff === 'all' || x.kind === ff)); };
+function openViewer(startId) {
+  const list = feedList(); if (!list.length) return;
+  const label = (FCHIPS.find(c => c[0] === (state.ff || 'all')) || [, 'すべて'])[1];
+  $('vtitle').textContent = `${state.feedPref ? fullName(state.feedPref) + ' ・ ' : ''}${label} ・ ${list.length}本`;
+  $('vlist').innerHTML = list.map(x => {
+    const [kname, k] = KINDS_FEED[x.kind];
+    const media = x.url && window.__igOK ? `<div class="vembed"><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.url)}" data-instgrm-version="14"></blockquote></div>`
+      : `<a class="vposter k${k}" href="${x.url ? esc(x.url) : tagUrl(x.tags[0])}" rel="noopener"><span class="play">${x.url ? 'リールを再生' : 'Instagramでリールを見る'}</span></a>`;
+    return `<section class="slide" id="s-${esc(x.id)}">${media}
+      <div class="vside">${wantBtnP(x.p, x.name, kname)}<button type="button" data-share="${esc(x.id)}">送る</button></div>
+      <div class="vinfo"><span class="vmeta">${x.acc ? esc(x.acc) : 'バズたび厳選'} ・ ${esc(fullName(x.p))} ・ ${esc(kname)}</span><b>${esc(x.name)}</b>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}
+        <div class="vtags">${x.tags.map(t => `<a href="${tagUrl(t)}" rel="noopener">#${esc(t)}</a>`).join('')}</div>${bookCta(x, 'cta vcta')}</div></section>`;
+  }).join('');
+  $('viewer').hidden = false; document.body.classList.add('lock');
+  const s = startId && document.getElementById('s-' + startId); $('vlist').scrollTop = s ? s.offsetTop : 0;
+  if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
+  $('vclose').focus();
+}
+const closeViewer = () => { $('viewer').hidden = true; document.body.classList.remove('lock'); };
+const STORY_PREFS = () => { const g = Object.keys(GUIDE); return g.concat(['沖縄','京都','東京','大阪','福岡','長野','静岡','神奈川','石川','広島','長崎','鹿児島'].filter(x => !g.includes(x))); };
+function renderStories() {
+  $('stories').innerHTML = `<button class="story" type="button" data-story="" aria-pressed="${!state.feedPref}"><span class="ring"><span>全国</span></span><small>すべて</small></button>`
+    + STORY_PREFS().map(p => `<button class="story${GUIDE[p] ? ' g' : ''}" type="button" data-story="${esc(p)}" aria-pressed="${state.feedPref === p}"><span class="ring"><span>${esc(p.length > 3 ? p.slice(0, 2) : p)}</span></span><small>${esc(p)}</small></button>`).join('');
+  const n = feedList().length, lab = (FCHIPS.find(c => c[0] === (state.ff || 'all')) || [, 'すべて'])[1];
+  $('binge').innerHTML = `<span class="bplay"></span>${state.feedPref ? esc(fullName(state.feedPref)) + 'の' : ''}「${esc(lab)}」を続けて見る<small>${n}本</small>`; $('binge').disabled = !n;
+  $('fchips').innerHTML = FCHIPS.map(([id, t]) => `<button class="chip" type="button" data-ff="${id}" aria-pressed="${(state.ff || 'all') === id}">${t}</button>`).join('');
+}
+const wantBtnP = (p, name, kind) => `<button type="button" data-want="${esc(name)}" data-wp="${esc(p)}" data-kind="${esc(kind)}" aria-pressed="${wanted(p, name)}">${wanted(p, name) ? '✓ 行きたい' : '＋ 行きたい'}</button>`;
+function postCard(x) {
+  const [kname, k] = KINDS_FEED[x.kind];
+  const media = x.url
+    ? `<div class="media real">${window.__igOK ? `<blockquote class="instagram-media" data-instgrm-permalink="${esc(x.url)}" data-instgrm-version="14"></blockquote>` : `<a class="media k${k}" href="${esc(x.url)}" rel="noopener"><span class="pt">${esc(fullName(x.p))} ・ ${esc(kname)}</span><span class="ttl">${esc(x.name)}</span><span class="play">リールを見る</span></a>`}</div>`
+    : `<button class="media k${k}" type="button" data-view="${esc(x.id)}"><span class="pt">${esc(fullName(x.p))} ・ ${esc(kname)}</span><span class="ttl">${esc(x.name)}</span><span class="play">続けて見る</span></button>`;
+  return `<article class="post"><header><span class="av">${esc(x.p.slice(0, 1))}</span><div><b>${x.acc ? esc(x.acc) : 'バズたび厳選'}</b><small>${esc(fullName(x.p))} ・ ${esc(kname)}</small></div></header>
+    ${media}
+    <div class="acts">${wantBtnP(x.p, x.name, kname)}<button type="button" data-share="${esc(x.id)}">LINEで送る</button><button class="more" type="button" data-spot="${esc(x.id)}">詳しく</button></div>
+    ${x.desc ? `<p class="cap"><b>${esc(x.name)}</b>${esc(x.desc)}</p>` : ''}
+    <div class="htags">${x.tags.map(t => `<a href="${tagUrl(t)}" rel="noopener">#${esc(t)}</a>`).join('')}</div>
+    <div class="pcta">${bookCta(x)}</div></article>`;
+}
+function renderFeed() {
+  const ff = state.ff || 'all';
+  const list = feedItems().filter(x => (!state.feedPref || x.p === state.feedPref) && (ff === 'all' || x.kind === ff));
+  if (!list.length) {
+    const p = state.feedPref || '';
+    $('feed').innerHTML = `<div class="wip" style="grid-column:1/-1"><h3>${p ? esc(fullName(p)) + 'の' : ''}厳選リールは準備中です</h3><p style="margin:0 0 10px">いまはInstagramの人気ハッシュタグから見られます。</p>
+      <div class="tags">${(p ? [p + '旅行', p + 'デート', p + 'グルメ', p + 'カフェ'] : ['国内旅行', 'カップル旅行', '温泉旅行']).map(t => `<a class="tag" href="${tagUrl(t)}" rel="noopener">#${esc(t)}</a>`).join('')}</div>
+      ${p ? `<button class="ghost" type="button" data-guide="${esc(p)}" style="margin-top:12px">${esc(fullName(p))}の宿・予算を見る</button>` : ''}</div>`;
+    return;
+  }
+  $('feed').innerHTML = list.map(postCard).join('');
+  if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
+}
+function openSpot(id) {
+  const x = feedItems().find(i => i.id === id); if (!x) return;
+  const g = GUIDE[x.p], [kname] = KINDS_FEED[x.kind];
+  $('spotBody').innerHTML = `<div class="row"><span class="small">${esc(fullName(x.p))} ・ ${esc(kname)}</span><button class="ghost" type="button" data-close>閉じる</button></div>
+    <div class="spot"><h3>${esc(x.name)}</h3><p class="meta">${x.tags.map(t => '#' + esc(t)).join(' ')}</p>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}
+    ${g && g.glance ? `<div class="gl" style="margin-top:10px"><div><small>ベストシーズン</small><b>${esc(g.glance.best)}</b></div><div><small>おすすめ日数</small><b>${esc(g.glance.days)}</b></div><div><small>行き方</small><b>${esc((g.basics[0] || ['', ''])[1].split('。')[0])}</b></div></div>` : ''}
+    <div class="btns">${bookCta(x)}
+      <a class="ghost" href="${x.url ? esc(x.url) : tagUrl(x.tags[0])}" rel="noopener">Instagramでリールを見る</a>
+      <button class="ghost" type="button" data-book="${esc(x.p)}">${esc(fullName(x.p))}の宿・空室を見る</button>
+      <button class="ghost" type="button" data-guide="${esc(x.p)}">${esc(fullName(x.p))}のデート・グルメ・コツ</button>
+      <div class="acts" style="padding:0">${wantBtnP(x.p, x.name, kname)}</div></div></div>`;
+  open('spotSheet');
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  const st = t.closest('[data-story]'); if (st) { state.feedPref = st.dataset.story || null; if (state.feedPref) choosePref(state.feedPref, false); renderStories(); renderFeed(); return; }
+  const ff = t.closest('[data-ff]'); if (ff) { state.ff = ff.dataset.ff; renderStories(); renderFeed(); return; }
+  const sp = t.closest('[data-spot]'); if (sp) { openSpot(sp.dataset.spot); return; }
+  const vw = t.closest('[data-view]'); if (vw) { openViewer(vw.dataset.view); return; }
+  if (t.closest('#binge')) { openViewer(); return; }
+  if (t.closest('#vclose')) { closeViewer(); return; }
+  const sh = t.closest('[data-share]');
+  if (sh) { const x = feedItems().find(i => i.id === sh.dataset.share); if (!x) return;
+    navigator.clipboard.writeText(`次ここ行かない？\n${x.name}（${fullName(x.p)}）\nhttps://buzz-tabi.com/`).then(() => { sh.textContent = 'コピーしました'; }, () => { sh.textContent = 'コピーできませんでした'; }); return; }
+  const bk = t.closest('[data-book]'); if (bk) { closeViewer(); document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); state.pref = bk.dataset.book; state.tab = 'stay'; const ai = stayAreas(state.pref).findIndex(a => a[0] === bk.dataset.area); state.rkArea = ai >= 0 ? ai : 0; renderPage(); ($('rkList') || $('sec-book')).scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+  const gd = t.closest('[data-guide]'); if (gd) { closeViewer(); document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); choosePref(gd.dataset.guide); return; }
+});
+
+/* ---------- 行きたいリスト ---------- */
+function renderCounts() { $('wantN').textContent = want.length; $('wantN2').textContent = want.length; }
+function renderWant() {
+  if (!want.length) { $('wantBody').innerHTML = '<p>まだありません。デートやグルメの「＋ 行きたい」で追加できます。</p>'; return; }
+  const by = {}; want.forEach(x => (by[x.pref] = by[x.pref] || []).push(x));
+  $('wantBody').innerHTML = Object.entries(by).map(([p, xs]) => `<h3 style="font-size:17px;margin:12px 0 4px">${esc(fullName(p))}</h3><ul>${xs.map(x => `<li>${esc(x.name)} <span class="small">${esc(x.kind)}</span> <button class="want" type="button" data-del="${esc(p)}|${esc(x.name)}">外す</button></li>`).join('')}</ul>`).join('')
+    + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="cta" type="button" id="copyWant">恋人に送る文をコピー</button><button class="ghost" type="button" id="clearWant">全部消す</button></div>';
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const pt = t.closest('[data-ptab]'); if (pt) { state.ptab = pt.dataset.ptab; renderPanel(); return; }
+  const pp = t.closest('[data-purpose]'); if (pp) { state.purpose = state.purpose === pp.dataset.purpose ? null : pp.dataset.purpose; renderPurpose(); return; }
+  const ff = t.closest('[data-feature]'); if (ff) { state.feature = state.feature === ff.dataset.feature ? null : ff.dataset.feature; renderFeature(); return; }
+  const ps = t.closest('[data-preset]'); if (ps) { state.ptab = 'stay'; renderPanel(); const ks = ps.dataset.preset.split('|'); document.querySelectorAll('#mainForm [name=k]').forEach(i => { i.checked = ks.includes(i.value); }); go('home'); return; }
+  const gh = t.closest('[data-go]'); if (gh) { go(gh.dataset.go); return; }
+  const p = t.closest('[data-p]'); if (p) { choosePref(p.dataset.p); return; }
+  const tb = t.closest('[data-tab]'); if (tb) { state.tab = tb.dataset.tab; renderPage(); go('pref'); return; }
+  const ra = t.closest('[data-rka]'); if (ra) { state.rkArea = +ra.dataset.rka; document.querySelectorAll('[data-rka]').forEach(b => b.setAttribute('aria-pressed', b === ra)); loadHotels(state.pref); return; }
+  const c = t.closest('[data-c]'); if (c) { state.cat = c.dataset.c; renderPage(); return; }
+  const w = t.closest('[data-want]');
+  if (w) { const name = w.dataset.want, wp = w.dataset.wp || state.pref;
+    want = wanted(wp, name) ? want.filter(x => !(x.pref === wp && x.name === name)) : want.concat({pref: wp, name, kind: w.dataset.kind});
+    keep('tabireel-plan', want);
+    document.querySelectorAll(`[data-want="${CSS.escape(name)}"]`).forEach(b => { if ((b.dataset.wp || state.pref) !== wp) return; b.setAttribute('aria-pressed', wanted(wp, name)); b.textContent = wanted(wp, name) ? '✓ 行きたい' : '＋ 行きたい'; });
+    renderCounts(); return; }
+  const d = t.closest('[data-del]');
+  if (d) { const [a, b] = d.dataset.del.split('|'); want = want.filter(x => !(x.pref === a && x.name === b)); keep('tabireel-plan', want); renderWant(); renderCounts(); renderPage(); return; }
+  if (t.closest('#beenBtn')) { openLog(state.pref); return; }
+  if (t.closest('#openWant') || t.closest('#barWant')) { renderWant(); open('wantSheet'); return; }
+  if (t.closest('[data-close]')) { t.closest('.sheet').classList.remove('on'); return; }
+  if (t.id === 'clearWant') { want = []; keep('tabireel-plan', want); renderWant(); renderCounts(); renderPage(); return; }
+  if (t.id === 'copyWant') {
+    const text = '次ここ行かない？\n' + want.map(x => `・${fullName(x.pref)}：${x.name}`).join('\n') + '\n（バズたびで見つけたよ）';
+    navigator.clipboard.writeText(text).then(() => { t.textContent = 'コピーしました。LINEに貼れます'; }, () => { t.textContent = 'コピーできませんでした'; });
+  }
+});
+document.addEventListener('input', e => { if (e.target.closest('#calc')) calc(); });
+document.addEventListener('keydown', e => {
+  if (!$('viewer').hidden) {
+    if (e.key === 'Escape') { closeViewer(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); $('vlist').scrollBy({top: (e.key === 'ArrowDown' ? 1 : -1) * $('vlist').clientHeight, behavior: 'smooth'}); }
+    return;
+  }
+  if (e.key === 'Escape') document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
+});
+$('month').addEventListener('change', e => { state.month = +e.target.value; renderHot(); });
+$('search').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('q').value.trim().replace(/[都府県]$/, ''); if (!q) return;
+  const p = ALL.find(x => x === q || q.includes(x)); if (p) return choosePref(p);
+  const hit = search(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  state.purpose = null; renderPurpose();
+  $('purposeRes').innerHTML = `<h3 style="margin-top:6px">「${esc(q)}」の検索結果</h3>${resultCards(hit)}`; go('purpose');
+});
+
+const YEAR = {1:['雪景色・樹氷','温泉','初詣'],2:['雪まつり・流氷','梅のはじまり（南から）'],3:['梅の見頃','桜前線がスタート（九州・関東は下旬ごろ）'],4:['桜の見頃（関東〜東北）','春のお花畑'],5:['新緑','北海道・東北北部の桜（GWごろ）','藤の花'],6:['あじさい','梅雨は温泉・美術館・水族館で'],7:['海開き・夏祭り','ラベンダー（北海道）'],8:['花火大会','高原・北海道で避暑'],9:['北海道の紅葉がはじまる','秋の味覚'],10:['山の紅葉（東北・中部）','新米・きのこ'],11:['紅葉（関東・関西の平地、京都）','秋の温泉'],12:['イルミネーション','カニなど冬の味覚','スキーシーズン開幕']};
+const APPS = [
+  ['計画する',[['Googleマップ','経路検索、行きたい場所の保存リスト、お店の口コミ'],['楽天トラベル・じゃらん','宿の予約と比較'],['アソビュー・Klook','体験・入場チケットの予約']]],
+  ['電車で移動',[['NAVITIME・Yahoo!乗換案内','乗り換えと時刻の検索'],['えきねっと','JR東日本の新幹線・特急のネット予約'],['スマートEX','東海道・山陽・九州新幹線のネット予約']]],
+  ['車で移動',[['akippa・特P','目的地近くの駐車場を事前に予約'],['GO','タクシーをアプリで呼ぶ']]],
+  ['当日の準備',[['tenki.jp・ウェザーニュース','天気予報・雨雲レーダー']]]
+];
+const KNOW = [
+  ['お金の分け方は出発前に決める','割り勘か、交通費と宿で分けるか。先に決めておくと旅先でもめない'],
+  ['予定は詰め込みすぎない','移動続きは疲れてケンカのもと。1日に1〜2か所の余白をつくる'],
+  ['記念日は予約時に伝える','宿やお店によっては、記念日の特典やケーキのプランがある。予約画面の要望欄で確認'],
+  ['部屋タイプを確認','ダブルはベッド1台、ツインはベッド2台。カップル・記念日プランも比べてみる'],
+  ['二人の写真を残すなら','スマホ用の小さな三脚とセルフタイマーがあると、景色の前で二人で撮れる'],
+  ['宿は泊まる曜日で値段が変わる','土曜や連休前の夜は高く、平日や日曜の夜は安くなりやすい。日程を1日ずらせるなら比べてみる'],
+  ['旅行割・自治体クーポンを先に確認','県や市が独自に割引をしていることがある。予約前に旅行先の自治体・観光協会の公式サイトを確認'],
+  ['新幹線・特急はネット予約の割引をチェック','えきねっと・スマートEXなどのネット予約には割引商品がある。条件は各サービスで確認'],
+  ['キャンセル料がかかる日を控えておく','宿やツアーは何日前からキャンセル料がかかるかが違う。予約したらメモしておく'],
+  ['連休は早めに押さえる','宿・レンタカー・飛行機は連休ほど早く埋まる。まず仮で押さえて、あとで見直す'],
+  ['前日に天気と運行情報','大雨・大雪のときは列車や道路が止まることがある。前日の夜に公式の運行情報を確認'],
+  ['荷物は宅配で先に送る','連泊や帰り道の買い物が多い旅は、ホテルに送ると身軽に動ける。受け取り可否はホテルに確認']
+];
+
+
+$('yr').innerHTML = Array.from({length:12}, (_, i) => i + 1).map(m => `<div class="mon${m === nowMonth ? ' now' : ''}"><b>${m}月</b> ${m === nowMonth ? '<span class="now-tag">今月</span>' : ''}<ul>${YEAR[m].map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
+$('apps').innerHTML = APPS.map(([scene, xs]) => `<p class="small" style="font-weight:700;margin-top:8px">${esc(scene)}</p><ul class="tips">${xs.map(([n, d]) => `<li><b>${esc(n)}</b>${esc(d)}</li>`).join('')}</ul>`).join('');
+$('know').innerHTML = KNOW.map(([t, d]) => `<li><b>${esc(t)}</b>${esc(d)}</li>`).join('');
+
+const showAdmin = () => { $('admin').classList.toggle('on', location.hash === '#admin'); };
+window.addEventListener('hashchange', showAdmin); showAdmin();
+$('adminPref').innerHTML = ALL.map(p => `<option>${esc(p)}</option>`).join('');
+$('adminCat').innerHTML = CATS.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+const dump = () => { $('jsonOut').textContent = drafts.map(d => JSON.stringify(d) + ',').join('\n') || '（下書きはまだありません）'; };
+dump();
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), url = String(f.get('url')).trim();
+  if (!/^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+/.test(url)) { $('jsonOut').textContent = 'InstagramのリールURL（https://www.instagram.com/reel/...）を入れてください'; return; }
+  const bu = String(f.get('burl') || '').trim();
+  drafts.push({url, pref: f.get('pref'), cat: f.get('cat'), spot: String(f.get('spot')).trim(), note: String(f.get('note')).trim(), account: String(f.get('account')).trim(), book: f.get('btype') && /^https:\/\//.test(bu) ? {type: f.get('btype'), name: String(f.get('bname')).trim(), url: bu} : null});
+  keep('tabireel-drafts', drafts); e.target.reset(); dump(); choosePref(drafts.at(-1).pref);
+});
+$('copyJson').addEventListener('click', () => navigator.clipboard.writeText($('jsonOut').textContent).then(() => { $('copyJson').textContent = 'コピーしました'; }, () => { $('copyJson').textContent = '手動でコピー'; }));
+
+/* ふたりの旅ログ：記録するほど地図が色づき、レベルとバッジが増える */
+const TILE = {'北海道':[12,0],'青森':[12,2],'秋田':[11,3],'岩手':[12,3],'山形':[11,4],'宮城':[12,4],'石川':[8,5],'富山':[9,5],'新潟':[10,5],'福島':[11,5],
+  '島根':[4,6],'鳥取':[5,6],'兵庫':[6,6],'京都':[7,6],'福井':[8,6],'岐阜':[9,6],'長野':[10,6],'群馬':[11,6],'栃木':[12,6],'茨城':[13,6],
+  '山口':[3,7],'広島':[4,7],'岡山':[5,7],'大阪':[6,7],'奈良':[7,7],'滋賀':[8,7],'愛知':[9,7],'山梨':[10,7],'埼玉':[11,7],'東京':[12,7],'千葉':[13,7],
+  '佐賀':[1,8],'福岡':[2,8],'愛媛':[4,8],'香川':[5,8],'和歌山':[6,8],'三重':[8,8],'静岡':[10,8],'神奈川':[11,8],
+  '長崎':[1,9],'熊本':[2,9],'大分':[3,9],'高知':[4,9],'徳島':[5,9],'鹿児島':[2,10],'宮崎':[3,10],'沖縄':[0,11]};
+const LEVELS = [[0,'ふたり旅デビュー前'],[30,'はじめてのふたり旅'],[100,'旅なれカップル'],[200,'週末トラベラー'],[400,'全国デート上手'],[800,'伝説のふたり']];
+const KINDS = ['観光・デート','ホテル・宿','グルメ','その他'];
+let logs = load('futaripp-logs', []);
+const visited = () => new Set(logs.map(l => l.pref).concat(been));
+function stats() {
+  const v = visited(), hotels = logs.filter(l => l.kind === 'ホテル・宿').length, food = logs.filter(l => l.kind === 'グルメ').length;
+  const seasons = new Set(logs.filter(l => l.ym).map(l => [0,0,1,1,1,2,2,2,3,3,3,0][Number(l.ym.slice(5, 7)) - 1])).size;
+  const points = logs.length * 10 + v.size * 20 + hotels * 5;
+  let li = 0; LEVELS.forEach(([p], i) => { if (points >= p) li = i; });
+  const next = LEVELS[li + 1];
+  const badges = [
+    ['はじめての旅', logs.length >= 1, '旅を1つ記録'], ['3県めぐり', v.size >= 3, '3つの県へ'], ['10県めぐり', v.size >= 10, '10の県へ'],
+    ['宿マニア', hotels >= 3, 'ホテル・宿を3つ'], ['グルメ旅', food >= 3, 'グルメを3つ'], ['四季コンプ', seasons === 4, '春夏秋冬に旅'],
+    ['北から南へ', v.has('北海道') && v.has('沖縄'), '北海道と沖縄'], ['全国制覇', v.size === 47, '47都道府県']
+  ];
+  return {v, points, li, next, badges};
+}
+function renderLog() {
+  const s = stats(), [base, name] = LEVELS[s.li];
+  const pct = s.next ? Math.round((s.points - base) / (s.next[0] - base) * 100) : 100;
+  $('lvcard').innerHTML = `<div class="lvtop"><span class="lv">Lv.${s.li + 1}</span><b>${esc(name)}</b></div>
+    <div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+    <p class="small">${s.points}ポイント ・ ${s.v.size}/47県 ・ 記録${logs.length}件${s.next ? ` ・ 次の「${esc(s.next[1])}」まであと${s.next[0] - s.points}ポイント` : ''}</p>
+    <p class="small">記録1件 +10、はじめての県 +20、ホテル・宿 +5</p>`;
+  $('jmap').innerHTML = Object.entries(TILE).map(([p, [c, r]]) => {
+    const n = logs.filter(l => l.pref === p).length, on = s.v.has(p);
+    const short = {'北海道':'北海','神奈川':'神奈','和歌山':'和歌','鹿児島':'鹿児'}[p] || p;
+    return `<button class="tile${on ? ' on' : ''}${n > 2 ? ' hot' : ''}" type="button" data-log="${esc(p)}" style="grid-column:${c + 1}${p === '北海道' ? ' / span 2' : ''};grid-row:${r + 1}${p === '北海道' ? ' / span 2' : ''}" aria-label="${esc(p)}${on ? '（行った）' : ''}">${esc(short)}</button>`;
+  }).join('');
+  $('badges').innerHTML = s.badges.map(([n, got, how]) => `<div class="badge${got ? ' got' : ''}"><span class="medal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><b>${esc(n)}</b><small>${esc(how)}</small></div>`).join('');
+  const sorted = logs.slice().sort((a, b) => (b.ym || '').localeCompare(a.ym || ''));
+  $('logs').innerHTML = sorted.length ? sorted.map(l => `<article class="memory"><div class="mdate"><b>${l.ym ? esc(String(Number(l.ym.slice(5, 7)))) : '-'}</b><small>${l.ym ? esc(l.ym.slice(0, 4)) : ''}</small></div><div>
+      <b>${esc(l.place)}</b><span class="small">${esc(fullName(l.pref))} ・ ${esc(l.kind)}${l.ym ? ` ・ ${esc(l.ym.replace('-', '年'))}月` : ''}</span>
+      <span class="hearts" aria-label="ふたりの評価 星${l.heart}">${'★'.repeat(l.heart)}${'☆'.repeat(5 - l.heart)}</span>
+      ${l.memo ? `<p>${esc(l.memo)}</p>` : ''}<button class="want" type="button" data-dellog="${esc(l.id)}">消す</button></div></article>`).join('')
+    : '<p class="small">まだ記録がありません。地図の県を押すか「＋ 旅を記録する」から始めよう。</p>';
+}
+function openLog(pref) {
+  $('logPref').innerHTML = ALL.map(p => `<option${p === pref ? ' selected' : ''}>${esc(p)}</option>`).join('');
+  $('logForm').reset(); if (pref) $('logPref').value = pref;
+  open('logSheet'); setTimeout(() => $('logPlace').focus(), 50);
+}
+$('logKind').innerHTML = KINDS.map(k => `<option>${k}</option>`).join('');
+$('logForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  logs.push({id: Date.now().toString(36), pref: f.get('pref'), place: String(f.get('place')).trim() || 'ふたりの旅', kind: f.get('kind'), ym: f.get('ym'), heart: Number(f.get('heart')) || 3, memo: String(f.get('memo')).trim()});
+  keep('futaripp-logs', logs); $('logSheet').classList.remove('on'); renderLog(); renderPage(); $('log').scrollIntoView({behavior: 'smooth'});
+});
+document.addEventListener('click', e => {
+  const t = e.target;
+  const tl = t.closest('[data-log]'); if (tl) { openLog(tl.dataset.log); return; }
+  if (t.closest('#addLog')) { openLog(state.pref); return; }
+  const dl = t.closest('[data-dellog]'); if (dl) { logs = logs.filter(l => l.id !== dl.dataset.dellog); keep('futaripp-logs', logs); renderLog(); renderPage(); }
+});
+
+const sc = document.createElement('script');
+sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+sc.onload = () => { window.__igOK = true; renderPage(); renderFeed(); };
+document.body.appendChild(sc);
+
+renderStories(); renderFeed(); renderPanel(); renderAreas(); renderPurpose(); renderHot(); renderFeature(); renderPage(); renderCounts(); renderLog();
+}
+</script>
+</body>
+</html>

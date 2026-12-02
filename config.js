@@ -1,0 +1,11 @@
+/* バズたび 設定ファイル
+   楽天ウェブサービス（https://webservice.rakuten.co.jp/）でアプリを登録すると発行される値を入れてください。
+   空のままなら、宿の検索結果は「予約サイトへのボタン」表示になります。 */
+window.FUTARIPP_CONFIG = {
+  contactEmail: '',     // お問い合わせ用メールアドレス（運営者情報ページに表示。自宅住所などは載せません）
+  rakuten: {
+    applicationId: '',  // アプリID
+    accessKey: '',      // アクセスキー
+    affiliateId: ''     // 楽天アフィリエイトID（入れると宿へのリンクが報酬対象になります）
+  }
+};
