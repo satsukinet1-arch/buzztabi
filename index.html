@@ -418,7 +418,20 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 <script>
 {
 // 公開リール：運営チームが厳選して追記（url, pref, cat, spot, note, account）
-const REELS = [];
+const REELS = [
+  {"pref": "北海道", "cat": "view", "spot": "冬の北海道 絶景31スポット", "note": "美瑛・函館・十勝・知床・洞爺湖など、冬だけの景色をまとめて見られる。行き先選びに", "url": "https://www.instagram.com/reel/DU7yICrEkd5/", "account": "gan.iwaiwa"},
+  {"pref": "北海道", "cat": "view", "spot": "登別地獄谷", "note": "湯けむりが立ちのぼる谷を遊歩道から一望。登別温泉に泊まるなら夜の散歩もセットで", "url": "https://www.instagram.com/reel/DFhkR7Avsgr/", "account": "takashi.film"},
+  {"pref": "北海道", "cat": "view", "spot": "支笏湖氷濤まつり", "note": "支笏湖の水で作る氷のオブジェが並ぶ冬のイベント。夜のライトアップが幻想的", "url": "https://www.instagram.com/reel/DUk5dckiQmS/", "account": "rumirumidayo"},
+  {"pref": "北海道", "cat": "view", "spot": "冬の北海道アクティビティ", "note": "定山渓の雪見ラフティング、小樽・天狗山ロープウェイなど、冬に体験したい遊びまとめ", "url": "https://www.instagram.com/reel/Dfy1ClLho6W/", "account": "_erk.voyage_"},
+  {"pref": "北海道", "cat": "view", "spot": "北海道4泊5日の旅", "note": "カフェ・グルメ・クリスマスツリーの木など、ふたりで回りたい冬の北海道の流れが分かる", "url": "https://www.instagram.com/reel/DDrFJI0pOPz/", "account": "____mayu_____"},
+  {"pref": "北海道", "cat": "food", "spot": "かにざんまい 札幌本店", "note": "すすきのに2026年12月オープン。本ズワイ蟹・タラバ蟹やお寿司が食べ放題（公式アカウントの紹介）", "url": "https://www.instagram.com/reel/DgZgGOszqam/", "account": "kanizanmai_official"},
+  {"pref": "北海道", "cat": "food", "spot": "北海道ダイニング ミチノイエ", "note": "大通の丸井今井 札幌本店 大通館10階。スイーツと軽食の食べ放題", "url": "https://www.instagram.com/reel/DfIADdZuQYR/", "account": "hokkaido.newgourmet"},
+  {"pref": "北海道", "cat": "food", "spot": "回転寿し トリトン 円山店", "note": "地元の魚介をその都度さばく、札幌で人気の回転寿司", "url": "https://www.instagram.com/reel/DPvWtjgEZsM/", "account": "nagoya.mj"},
+  {"pref": "北海道", "cat": "stay", "spot": "ベッセルホテルカンパーナすすきの", "note": "朝食で海鮮丼のネタやカニが食べ放題。サウナ付き大浴場あり。朝食付きで1人約8,000円〜（投稿時点）", "url": "https://www.instagram.com/reel/DeAqcPEza5y/", "account": "choco_mochi_tabi"},
+  {"pref": "北海道", "cat": "stay", "spot": "緑の風リゾート きたゆざわ", "note": "森の回廊の先に10種類以上の露天風呂がある温泉リゾート。日帰り入浴も（土日祝は予約制）", "url": "https://www.instagram.com/reel/DWOm2rdk0Cc/", "account": "saucam026"},
+  {"pref": "北海道", "cat": "cafe", "spot": "AUX BACCHANALES 札幌赤れんがテラス店", "note": "ふわとろのフレンチトーストが人気。札幌駅・大通から歩けるデートカフェ", "url": "https://www.instagram.com/reel/DSCXFkok80c/", "account": "hokkaido_dosawan"},
+  {"pref": "北海道", "cat": "cafe", "spot": "musch 札幌すすきの中央店", "note": "すすきの駅から徒歩5分ほど。「終電を逃したら」寄りたい夜カフェとして紹介されているスイーツの店", "url": "https://www.instagram.com/reel/DW_Du8JDerX/", "account": "yuz.repo"}
+];
 
 // 県ガイド：運営チームが1県ずつ追加。まずは北海道を見本に作成
 const GUIDE = {
