@@ -228,7 +228,7 @@ body.lock{overflow:hidden}
 .vtags{display:flex;flex-wrap:wrap;gap:2px 10px;margin-bottom:12px}.vtags a{color:#9fe3ea;font-size:13px;font-weight:700;text-decoration:none}
 .vcta{width:100%;min-height:54px;font-size:17px}
 /* アプリ風の下部メニュー */
-.tabbar{position:fixed;inset:auto 0 0 0;z-index:25;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;inset:auto 0 0 0;z-index:25;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
 .tabbar a,.tabbar button{font:inherit;font-size:11px;font-weight:700;color:var(--sub);text-decoration:none;background:none;border:0;display:grid;justify-items:center;gap:2px;padding:6px 0;min-height:52px;cursor:pointer;position:relative}
 .tabbar svg{width:24px;height:24px;fill:var(--sub);stroke:var(--sub)}
 .tabbar .n{position:absolute;top:2px;left:calc(50% + 6px);background:var(--rose);color:var(--onrose);font-size:10px;border-radius:999px;min-width:18px;padding:0 4px;line-height:18px}
@@ -276,6 +276,38 @@ body.lock{overflow:hidden}
 .bar .wrap{display:flex;gap:10px;align-items:center}.bar .cta{flex:1}
 .sheet{position:fixed;inset:auto 0 0 0;max-height:84vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(10,30,35,.2);padding:20px max(5vw,16px) 30px;z-index:40;display:none}
 .sheet.on{display:block}
+.pform{grid-template-columns:repeat(3,minmax(0,1fr))}.pform .wide{grid-column:1/-1}
+.props{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.prop{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;flex-direction:column}
+.prop.rec{border-color:var(--brand)}.prop h4{margin:0;font-size:19px}
+.pmeta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0;font-size:14px}.pmeta dt{color:var(--sub)}.pmeta dd{margin:0}
+.pmini{padding-left:0;list-style:none;font-size:13px;margin:4px 0 12px;flex:1}.pmini li{margin:2px 0}.pmini b{color:var(--brand);margin-right:4px}
+.trip-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.tlabel,.tgrid label{display:grid;gap:4px;font-size:13px;color:var(--sub);font-weight:700;margin-bottom:8px}
+.tlabel input,.tgrid input,.addrow input,.st-name,.st-memo,.mem input{font:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+.ttitle{font-size:20px!important;font-weight:700}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:12px 14px;margin-bottom:10px}.bk.ok{border-color:var(--brand);opacity:.85}
+.bkchk{display:flex;align-items:center;gap:8px;margin-bottom:8px;cursor:pointer}.bkchk input{width:22px;height:22px;accent-color:var(--brand)}.bkchk .small{margin:0 0 0 auto}
+.stops{list-style:none;padding:0;margin:6px 0}.stop{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.st-top{display:flex;gap:6px;align-items:center}.st-top input[type=time]{font:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:6px;background:var(--bg);color:var(--ink);min-height:44px;width:8.6em;flex:none}
+.kb{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--blush);white-space:nowrap}.k-food .kb{background:var(--peach)}.k-stay .kb{background:var(--brand);color:#fff}.k-move .kb{background:var(--line)}
+.st-memo{font-size:14px!important;min-height:40px!important}
+.st-act{display:flex;flex-wrap:wrap;gap:6px}
+.mini{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.mini.del{color:var(--rose)}
+.addrow{display:flex;gap:8px;margin-top:6px}.addrow .ghost{white-space:nowrap;flex:none}.cands{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cands .chip{font-size:13px;min-height:36px;padding:4px 12px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tcards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:12px}
+.tcard{font:inherit;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;display:grid;gap:4px;color:var(--ink)}.tcard b{font-size:17px}
+.tcard.alb img,.tcard.alb .noimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--blush)}
+.prog{height:8px;border-radius:999px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--brand)}
+.album-cover{position:relative;border-radius:24px;overflow:hidden;margin-bottom:14px;background:var(--blush)}.album-cover img,.album-cover .noimg{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ac-txt{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;display:grid}.ac-txt b{font-size:22px}
+.tl{display:grid;gap:10px}.mem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;background:var(--card);border-radius:20px;padding:10px}
+.mem b{display:block}.mem-ph{display:grid;gap:6px;align-content:start}.mem-ph img{width:120px;height:120px;object-fit:cover;border-radius:14px}
+.rate2{display:flex;gap:2px;margin:2px 0 6px}.rate2 button{font-size:22px;border:0;background:none;color:var(--line);cursor:pointer;min-width:34px;min-height:36px;padding:0}.rate2 button[aria-pressed=true]{color:var(--sun)}
+@media (max-width:640px){.pform{grid-template-columns:repeat(2,minmax(0,1fr))}.mem{grid-template-columns:88px minmax(0,1fr)}.mem-ph img{width:88px;height:88px}}
+
 .sheet .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .sheet ul{padding-left:1.2em}
 #admin{display:none;background:var(--blush);border-radius:20px;padding:18px;margin-top:24px}
@@ -298,14 +330,14 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
     <button class="ghost log" type="button" id="openWant">行きたい <span id="wantN">0</span></button>
   </div>
   <nav class="gnav" aria-label="メニュー">
-    <a href="#home">ホーム</a><a href="#find">宿・旅先をさがす</a><a href="#areas">地域</a><a href="#purpose">目的</a><a href="#feature">特集</a><a href="#log">ふたりの旅ログ</a><a href="#extras">お役立ち</a>
+    <a href="#home">ホーム</a><a href="#find">宿・旅先をさがす</a><a href="#areas">地域</a><a href="#purpose">目的</a><a href="#feature">特集</a><a href="#trip">旅プラン</a><a href="#log">ふたりの旅ログ</a><a href="#extras">お役立ち</a>
   </nav>
 </div>
 
 <section class="home" id="home"><div class="wrap">
   <p class="slogan">バズった旅とグルメを、見て、決めて、そのまま予約。</p>
   <div class="stories" id="stories" aria-label="行き先でしぼる"></div>
-  <ol class="flow" aria-label="バズたびの使い方"><li><b>見る</b>リールで発見</li><li><b>保存</b>行きたいに追加</li><li><b>決める</b>行き方・予算</li><li><b>予約</b>宿・体験</li><li><b>記録</b>ふたりの旅ログ</li></ol>
+  <ol class="flow" aria-label="バズたびの使い方"><li><b>見る</b>リールで発見</li><li><b>保存</b>行きたいに追加</li><li><b>決める</b>行き方・予算</li><li><b>まねする</b>プランを提案</li><li><b>予約</b>宿・交通</li><li><b>記録</b>ふたりの旅ログ</li></ol>
   <div class="fchips" id="fchips"></div>
   <button class="binge" type="button" id="binge"></button>
   <div class="feed" id="feed"></div>
@@ -349,6 +381,14 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 
 <main class="sec" id="pref"><div class="wrap" id="page"></div></main>
 
+<section class="sec" id="trip" style="background:var(--peach)"><div class="wrap">
+  <h2>ふたりの旅プラン</h2>
+  <p class="sub" style="margin-top:-8px">いいなと思ったリールを「まねする」と、住んでいる場所や日数に合わせたプランを3つ提案。選んだら予約・当日のしおり・思い出アルバムまでここで完結</p>
+  <button class="cta" type="button" id="newPlan" style="width:100%;margin-bottom:16px">＋ 旅プランをつくる</button>
+  <div id="tripBody"></div>
+  <p class="small">プランと写真はこの端末（ブラウザ）の中だけに保存されます。恋人にはしおりをLINEで送って共有できます。</p>
+</div></section>
+
 <section class="sec" id="log"><div class="wrap">
   <h2>ふたりの旅ログ</h2>
   <p class="sub" style="margin-top:-8px">行った場所やホテルを記録すると、日本地図が色づいてレベルアップ</p>
@@ -356,6 +396,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
   <div class="mapwrap"><div class="jmap" id="jmap"></div></div>
   <button class="cta" type="button" id="addLog" style="width:100%;margin-bottom:22px">＋ 旅を記録する</button>
   <h3>バッジ</h3><div class="badges" id="badges"></div>
+  <h3>旅のアルバム</h3><div id="albums"></div>
   <h3>ふたりの思い出</h3><div id="logs"></div>
 </div></section>
 
@@ -389,7 +430,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
   バズたび ・ 運営：AI制作所さつき ・ 宿・体験・交通へのリンクには広告（アフィリエイト）を含む場合があります。所要時間や見頃は目安です。お出かけ前に公式情報をご確認ください。Instagramは Meta Platforms, Inc. の商標です。
 </div></footer>
 
-<nav class="tabbar" aria-label="メインメニュー"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>ホーム</a><a href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke-width="2.4"/></svg>さがす</a><button type="button" id="barWant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>行きたい<span class="n" id="wantN2">0</span></button><a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.5 7 13 7 13s7-7.5 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.6" fill="var(--bg)"/></svg>旅ログ</a></nav>
+<nav class="tabbar" aria-label="メインメニュー"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>ホーム</a><a href="#find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke-width="2.4"/></svg>さがす</a><button type="button" id="barWant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>行きたい<span class="n" id="wantN2">0</span></button><a href="#trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5z" fill="none" stroke-width="2.2"/><path d="M8 10h8M8 14h8M8 18h5" stroke-width="2.2"/></svg>プラン</a><a href="#log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.5 7 13 7 13s7-7.5 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.6" fill="var(--bg)"/></svg>旅ログ</a></nav>
 
 <div class="viewer" id="viewer" role="dialog" aria-label="リールを続けて見る" hidden>
   <div class="vtop"><b id="vtitle"></b><button type="button" id="vclose" aria-label="閉じる">×</button></div>
@@ -399,6 +440,20 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 <div class="sheet" id="wantSheet" role="dialog" aria-label="ふたりの行きたいリスト">
   <div class="row"><h3 style="margin:0">ふたりの行きたいリスト</h3><button class="ghost" type="button" data-close>閉じる</button></div>
   <div id="wantBody"></div>
+</div>
+<div class="sheet" id="planSheet" role="dialog" aria-label="旅プランをつくる">
+  <div class="row"><h3 style="margin:0">旅プランをつくる</h3><button class="ghost" type="button" data-close>閉じる</button></div>
+  <div id="planSeed"></div>
+  <form id="planForm" class="form pform">
+    <label>行き先<select name="to"></select></label>
+    <label>出発地（住んでいる県）<select name="from"></select></label>
+    <label>出発日<input type="date" name="start"></label>
+    <label>日数<select name="nights"><option value="auto">おまかせ</option><option value="0">日帰り</option><option value="1">1泊2日</option><option value="2">2泊3日</option><option value="3">3泊4日</option></select></label>
+    <label>人数<select name="party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+    <label>移動<select name="mode"><option value="auto">おまかせ</option><option value="rail">電車・新幹線</option><option value="car">車</option><option value="air">飛行機</option></select></label>
+    <button class="cta wide" type="submit">プランを提案してもらう</button>
+  </form>
+  <div id="planOut"></div>
 </div>
 <div class="sheet" id="logSheet" role="dialog" aria-label="旅を記録する">
   <div class="row"><h3 style="margin:0">ふたりの旅を記録</h3><button class="ghost" type="button" data-close>閉じる</button></div>
@@ -860,7 +915,7 @@ function openViewer(startId) {
     const media = x.url && window.__igOK ? `<div class="vembed"><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.url)}" data-instgrm-version="14"></blockquote></div>`
       : `<a class="vposter k${k}" href="${x.url ? esc(x.url) : tagUrl(x.tags[0])}" rel="noopener"><span class="play">${x.url ? 'リールを再生' : 'Instagramでリールを見る'}</span></a>`;
     return `<section class="slide" id="s-${esc(x.id)}">${media}
-      <div class="vside">${wantBtnP(x.p, x.name, kname)}<button type="button" data-share="${esc(x.id)}">送る</button></div>
+      <div class="vside">${wantBtnP(x.p, x.name, kname)}<button type="button" data-copy="${esc(x.id)}">まねする</button><button type="button" data-share="${esc(x.id)}">送る</button></div>
       <div class="vinfo"><span class="vmeta">${x.acc ? esc(x.acc) : 'バズたび厳選'} ・ ${esc(fullName(x.p))} ・ ${esc(kname)}</span><b>${esc(x.name)}</b>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}
         <div class="vtags">${x.tags.map(t => `<a href="${tagUrl(t)}" rel="noopener">#${esc(t)}</a>`).join('')}</div>${bookCta(x, 'cta vcta')}</div></section>`;
   }).join('');
@@ -886,7 +941,7 @@ function postCard(x) {
     : `<button class="media k${k}" type="button" data-view="${esc(x.id)}"><span class="pt">${esc(fullName(x.p))} ・ ${esc(kname)}</span><span class="ttl">${esc(x.name)}</span><span class="play">続けて見る</span></button>`;
   return `<article class="post"><header><span class="av">${esc(x.p.slice(0, 1))}</span><div><b>${x.acc ? esc(x.acc) : 'バズたび厳選'}</b><small>${esc(fullName(x.p))} ・ ${esc(kname)}</small></div></header>
     ${media}
-    <div class="acts">${wantBtnP(x.p, x.name, kname)}<button type="button" data-share="${esc(x.id)}">LINEで送る</button><button class="more" type="button" data-spot="${esc(x.id)}">詳しく</button></div>
+    <div class="acts">${wantBtnP(x.p, x.name, kname)}<button type="button" data-copy="${esc(x.id)}">まねする</button><button type="button" data-share="${esc(x.id)}">送る</button><button class="more" type="button" data-spot="${esc(x.id)}">詳しく</button></div>
     ${x.desc ? `<p class="cap"><b>${esc(x.name)}</b>${esc(x.desc)}</p>` : ''}
     <div class="htags">${x.tags.map(t => `<a href="${tagUrl(t)}" rel="noopener">#${esc(t)}</a>`).join('')}</div>
     <div class="pcta">${bookCta(x)}</div></article>`;
@@ -910,7 +965,7 @@ function openSpot(id) {
   $('spotBody').innerHTML = `<div class="row"><span class="small">${esc(fullName(x.p))} ・ ${esc(kname)}</span><button class="ghost" type="button" data-close>閉じる</button></div>
     <div class="spot"><h3>${esc(x.name)}</h3><p class="meta">${x.tags.map(t => '#' + esc(t)).join(' ')}</p>${x.desc ? `<p>${esc(x.desc)}</p>` : ''}
     ${g && g.glance ? `<div class="gl" style="margin-top:10px"><div><small>ベストシーズン</small><b>${esc(g.glance.best)}</b></div><div><small>おすすめ日数</small><b>${esc(g.glance.days)}</b></div><div><small>行き方</small><b>${esc((g.basics[0] || ['', ''])[1].split('。')[0])}</b></div></div>` : ''}
-    <div class="btns">${bookCta(x)}
+    <div class="btns"><button class="cta" type="button" data-copy="${esc(x.id)}">この旅をまねする<small>出発地と日数に合わせてプランを提案</small></button>${bookCta(x)}
       <a class="ghost" href="${x.url ? esc(x.url) : tagUrl(x.tags[0])}" rel="noopener">Instagramでリールを見る</a>
       <button class="ghost" type="button" data-book="${esc(x.p)}">${esc(fullName(x.p))}の宿・空室を見る</button>
       <button class="ghost" type="button" data-guide="${esc(x.p)}">${esc(fullName(x.p))}のデート・グルメ・コツ</button>
@@ -937,7 +992,7 @@ function renderCounts() { $('wantN').textContent = want.length; $('wantN2').text
 function renderWant() {
   if (!want.length) { $('wantBody').innerHTML = '<p>まだありません。デートやグルメの「＋ 行きたい」で追加できます。</p>'; return; }
   const by = {}; want.forEach(x => (by[x.pref] = by[x.pref] || []).push(x));
-  $('wantBody').innerHTML = Object.entries(by).map(([p, xs]) => `<h3 style="font-size:17px;margin:12px 0 4px">${esc(fullName(p))}</h3><ul>${xs.map(x => `<li>${esc(x.name)} <span class="small">${esc(x.kind)}</span> <button class="want" type="button" data-del="${esc(p)}|${esc(x.name)}">外す</button></li>`).join('')}</ul>`).join('')
+  $('wantBody').innerHTML = Object.entries(by).map(([p, xs]) => `<h3 style="font-size:17px;margin:12px 0 4px">${esc(fullName(p))} <button class="want" type="button" data-planpref="${esc(p)}">この県で旅プランをつくる</button></h3><ul>${xs.map(x => `<li>${esc(x.name)} <span class="small">${esc(x.kind)}</span> <button class="want" type="button" data-del="${esc(p)}|${esc(x.name)}">外す</button></li>`).join('')}</ul>`).join('')
     + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="cta" type="button" id="copyWant">恋人に送る文をコピー</button><button class="ghost" type="button" id="clearWant">全部消す</button></div>';
 }
 
@@ -1092,6 +1147,301 @@ document.addEventListener('click', e => {
   if (t.closest('#addLog')) { openLog(state.pref); return; }
   const dl = t.closest('[data-dellog]'); if (dl) { logs = logs.filter(l => l.id !== dl.dataset.dellog); keep('futaripp-logs', logs); renderLog(); renderPage(); }
 });
+
+/* ===================== 旅プラン：まねする → 提案 → 予約 → しおり → 思い出 ===================== */
+let me = load('buzztabi-me', {home: '', party: 2});
+let trips = load('buzztabi-trips', []);
+const saveTrips = () => keep('buzztabi-trips', trips);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const yen = n => (Math.round(n / 100) * 100).toLocaleString('ja-JP') + '円';
+const hh = h => h < 1 ? `${Math.max(10, Math.round(h * 6) * 10)}分` : `${Math.round(h * 2) / 2}時間`.replace('.5時間', '時間半');
+const fmtT = h => { const m = Math.round(h * 2) / 2; return `${String(Math.floor(m) % 24).padStart(2, '0')}:${m % 1 ? '30' : '00'}`; };
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+const dayLabel = (start, i) => { if (!start) return ''; const d = new Date(Date.parse(start) + i * 864e5); return `${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})`; };
+const nightsLabel = n => n ? `${n}泊${n + 1}日` : '日帰り';
+function km(a, b) {
+  const [la1, lo1] = CAPITAL[a], [la2, lo2] = CAPITAL[b], r = Math.PI / 180;
+  const x = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(x));
+}
+const ISLE = p => p === '北海道' ? 'h' : p === '沖縄' ? 'o' : 'm';
+/* 移動手段の目安（直線距離から計算。片道・1人あたり） */
+function moves(from, to, party) {
+  if (from === to) return [{mode: 'rail', label: '電車・バス', h: 1, cost: 1200}, {mode: 'car', label: '車', h: 1, cost: Math.round(2500 / party)}];
+  const d = km(from, to) * 1.25, out = [], sea = ISLE(from) !== ISLE(to), oki = ISLE(from) === 'o' || ISLE(to) === 'o';
+  if (!oki) {
+    const far = d > 120, h = far ? d / 170 + 0.8 : d / 55 + 0.4;
+    if (!(sea && h > 6)) out.push({mode: 'rail', label: far ? '新幹線・特急' : '電車', h, cost: far ? 1500 + d * 24 : 200 + d * 20});
+  }
+  if (!sea) out.push({mode: 'car', label: '車', h: d / 65 + 0.3, cost: Math.round(d * (d > 30 ? 38 : 14) / party)});
+  if (d > 450 || sea) out.push({mode: 'air', label: '飛行機', h: 2.3 + d / 700, cost: 11000 + d * 9});
+  return out;
+}
+/* その県で回れる候補（行きたいリスト → 厳選リール → ガイド） */
+function pool(p) {
+  const seen = new Set(), out = [];
+  const push = x => { const k = clean(x.name); if (!k || seen.has(k)) return; seen.add(k); out.push(x); };
+  want.filter(w => w.pref === p).forEach(w => push({name: w.name, kind: /グルメ/.test(w.kind) ? 'food' : /泊|宿|ホテル/.test(w.kind) ? 'stay' : 'date', desc: '', url: ''}));
+  feedItems().filter(x => x.p === p && x.kind !== 'season').forEach(x => push({name: x.name, kind: x.kind === 'rainy' ? 'date' : x.kind, desc: x.desc || '', url: x.url || ''}));
+  return out.filter(x => !/\d+泊|まとめ|\d+選|スポット$|アクティビティ$|の旅$/.test(x.name));
+}
+const stayLabel = n => /ホテル|リゾート|旅館|宿|イン|荘|館|ヴィラ/.test(n) ? n : `${n}周辺の宿`;
+const STYLES = [
+  {key: 'light', k: 0, name: 'おてがるプラン', note: '交通費と宿代をおさえて、見たいものに集中', hotel: 6500, day: 5000, per: 2},
+  {key: 'std', k: 1, name: '王道プラン', note: '人気スポットとご当地グルメをバランスよく', hotel: 12000, day: 8000, per: 3},
+  {key: 'treat', k: 2, name: 'ごほうびプラン', note: '温泉や眺めのいい宿でゆっくり。記念日にも', hotel: 24000, day: 12000, per: 2}
+];
+function schedule(o, st, mv, n) {
+  const p = o.to, P = pool(p).filter(x => !o.seed || clean(x.name) !== clean(o.seed.name));
+  const rot = (a, k) => a.length ? a.slice(k % a.length).concat(a.slice(0, k % a.length)) : a;
+  const S = rot(P.filter(x => x.kind === 'date'), st.k), F = rot(P.filter(x => x.kind === 'food'), st.k), stays = P.filter(x => x.kind === 'stay');
+  const stayArea = o.seed && o.seed.kind === 'stay' ? o.seed.name
+    : st.key === 'treat' ? ((stays.find(s => /温泉|旅館|宿/.test(s.name)) || stays[0] || {}).name || stayAreas(p)[0][0])
+    : ((stays[st.k % Math.max(1, stays.length)] || {}).name || stayAreas(p)[0][0]);
+  let si = 0, fi = 0, seedLeft = !!(o.seed && o.seed.kind !== 'stay');
+  const days = [], away = o.from !== p;
+  for (let d = 0; d <= n; d++) {
+    const stops = [], last = d === n;
+    let t = d === 0 ? 8 : 9, lunch = false, sights = 0;
+    const add = (name, kind, x = {}) => stops.push({id: uid(), name, kind, time: fmtT(t), memo: '', desc: x.desc || '', url: x.url || ''});
+    if (d === 0) { add(`${fullName(o.from)}を出発（${mv.label}・約${hh(mv.h)}）`, 'move'); t += mv.h; }
+    const end = last ? Math.max(12, Math.min(17, 20.5 - (away ? mv.h : 0.5))) : (st.key === 'treat' ? 16.5 : 18.5);
+    while (t + 1 <= end) {
+      if (!lunch && t >= 11.5) {
+        const f = seedLeft && o.seed.kind === 'food' ? (seedLeft = false, o.seed) : F[fi++];
+        add(f ? `昼ごはん：${f.name}` : `昼ごはん：${fullName(p)}のご当地グルメ`, 'food', f || {}); lunch = true; t += 1.2; continue;
+      }
+      if (sights >= st.per + (d === 0 || last ? 0 : 1)) break;
+      const s = seedLeft && o.seed.kind !== 'food' ? (seedLeft = false, o.seed) : S[si++];
+      if (!s) { if (!sights) { add(`${fullName(p)}の街歩き・自由時間`, 'date'); t += 2; sights++; } break; }
+      add(s.name, s.kind === 'food' ? 'food' : 'date', s); t += 1.8; sights++;
+    }
+    if (seedLeft && d === n) { add(o.seed.name, o.seed.kind === 'food' ? 'food' : 'date', o.seed); seedLeft = false; }
+    if (!last) {
+      if (st.key === 'treat') { t = Math.max(t, 16); add(`宿：${stayLabel(stayArea)}にチェックイン`, 'stay'); t = 18.5; add('夜ごはん：宿の夕食（記念日プランも確認）', 'food'); }
+      else { t = Math.max(t, 18.5); const f = F[fi++]; add(f ? `夜ごはん：${f.name}` : `夜ごはん：${fullName(p)}の名物`, 'food', f || {}); t += 1.5; add(`宿：${stayLabel(stayArea)}にチェックイン`, 'stay'); }
+    } else if (away) { t = Math.max(t, end); add(`${fullName(p)}を出発して帰り道へ（約${hh(mv.h)}）`, 'move'); }
+    days.push({stops});
+  }
+  return {days, stayArea};
+}
+let proposals = [], planCtx = null;
+function buildPlans(o) {
+  const all = moves(o.from, o.to, o.party);
+  let mv = all.filter(m => o.mode === 'auto' || m.mode === o.mode); if (!mv.length) mv = all;
+  const cheap = mv.slice().sort((a, b) => a.cost - b.cost)[0], fast = mv.slice().sort((a, b) => a.h - b.h)[0];
+  const mid = mv.slice().sort((a, b) => (a.h + a.cost / 8000) - (b.h + b.cost / 8000))[0];
+  const fix = o.nights === 'auto' ? null : Number(o.nights);
+  const stdN = fast.h <= 1.5 ? 0 : fast.h <= 4.5 ? 1 : 2;
+  return STYLES.map(st => {
+    const m = st.key === 'light' ? cheap : st.key === 'std' ? mid : fast;
+    const n = fix ?? (st.key === 'light' ? (m.h <= 2.5 ? 0 : 1) : st.key === 'std' ? stdN : Math.min(3, Math.max(1, stdN + 1)));
+    const {days, stayArea} = schedule(o, st, m, n);
+    const per = m.cost * 2 + st.hotel * n + st.day * (n + 1);
+    const warn = n === 0 && m.h > 3 && o.from !== o.to ? '日帰りだと移動が長め。1泊にすると余裕ができます' : '';
+    return {st, mv: m, n, days, stayArea, per, warn};
+  });
+}
+function openPlanner(seedArgs = {}) {
+  planCtx = seedArgs;
+  const f = $('planForm'), to = seedArgs.to || state.pref || '北海道';
+  f.to.innerHTML = ALL.map(p => `<option${p === to ? ' selected' : ''}>${esc(p)}</option>`).join('');
+  f.from.innerHTML = ALL.map(p => `<option${p === (me.home || '東京') ? ' selected' : ''}>${esc(p)}</option>`).join('');
+  f.party.value = String(me.party || 2); if (!f.start.value) f.start.value = today;
+  $('planSeed').innerHTML = seedArgs.seed ? `<div class="cond"><b>まねする投稿：${esc(seedArgs.seed.name)}</b><span class="small">${esc(fullName(to))}${seedArgs.seed.desc ? ' ・ ' + esc(seedArgs.seed.desc) : ''}</span><p class="small">この場所を必ず入れて、出発地や日数に合わせたプランを3つ提案します。</p></div>` : '<p class="small">行き先と出発地を選ぶと、交通・宿・回り方まで入ったプランを3つ提案します。</p>';
+  $('planOut').innerHTML = '';
+  open('planSheet');
+}
+function renderProposals() {
+  $('planOut').innerHTML = `<h3 style="margin:18px 0 8px">あなたに合うプラン</h3><div class="props">${proposals.map((x, i) => `<article class="prop${i === 1 ? ' rec' : ''}">
+    ${i === 1 ? '<span class="badge-new" style="margin:0 0 6px">いちばん人気の組み方</span>' : ''}<h4>${esc(x.st.name)}</h4><p class="small" style="margin-top:0">${esc(x.st.note)}</p>
+    <dl class="pmeta"><dt>日数</dt><dd>${nightsLabel(x.n)}</dd><dt>移動</dt><dd>${esc(x.mv.label)}・片道約${hh(x.mv.h)}</dd>${x.n ? `<dt>泊まる</dt><dd>${esc(x.stayArea)}</dd>` : ''}<dt>ひとり</dt><dd><b>約${yen(x.per)}</b></dd></dl>
+    ${x.warn ? `<p class="small" style="color:var(--sun)">${esc(x.warn)}</p>` : ''}
+    <ol class="pmini">${x.days.map((d, di) => `<li><b>${di + 1}日目</b> ${d.stops.filter(s => s.kind === 'date' || (s.kind === 'food' && s.url)).map(s => esc(s.name)).slice(0, 3).join(' → ') || esc(d.stops.map(s => s.name)[1] || '移動')}</li>`).join('')}</ol>
+    <button class="cta" type="button" data-pick="${i}" style="width:100%">このプランにする</button></article>`).join('')}</div>
+    <p class="small">移動時間と費用は、距離から出したおおよその目安です（交通費は往復、宿は1部屋2人で泊まったときの1人分）。実際の料金は予約サイトで確認してください。</p>`;
+  $('planOut').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+$('planForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const o = {to: f.get('to'), from: f.get('from'), start: f.get('start'), nights: f.get('nights'), party: Number(f.get('party')) || 2, mode: f.get('mode'), seed: planCtx && planCtx.to === f.get('to') ? planCtx.seed : null};
+  me = {home: o.from, party: o.party}; keep('buzztabi-me', me);
+  planCtx = {...(planCtx || {}), opts: o};
+  proposals = buildPlans(o); renderProposals();
+});
+function pickPlan(i) {
+  const x = proposals[i], o = planCtx.opts; if (!x) return;
+  const t = {id: uid(), title: `${fullName(o.to)} ${nightsLabel(x.n)}（${x.st.name.replace('プラン', '')}）`, pref: o.to, from: o.from, start: o.start, party: o.party,
+    mode: x.mv.mode, modeLabel: x.mv.label, moveH: x.mv.h, style: x.st.key, stayArea: x.stayArea, per: x.per, days: x.days, books: {}, status: 'plan', seed: o.seed ? o.seed.name : '', created: Date.now()};
+  trips.unshift(t); saveTrips();
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
+  state.trip = t.id; renderTrips(); go('trip');
+}
+/* ---------- 予約チェックリスト（交通・宿・体験） ---------- */
+function bookItems(t) {
+  const n = t.days.length - 1, L = [], big = ['北海道', '沖縄', '長野', '石川', '鹿児島', '長崎', '宮崎', '高知', '島根', '鳥取', '岩手', '秋田', '青森'].includes(t.pref);
+  const gmap = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(fullName(t.from))}&destination=${encodeURIComponent(fullName(t.pref))}`;
+  if (t.from !== t.pref) {
+    if (t.mode === 'rail') L.push({key: 'move', title: '行き帰りの電車・新幹線', links: (n ? [['楽天トラベルで新幹線＋宿（JR楽パック）', 'https://travel.rakuten.co.jp/package/jr/', '交通と宿をまとめて予約。宿も同時に決まります']] : []).concat([['えきねっと（JR東日本・北海道など）', 'https://www.eki-net.com/', 'きっぷだけ予約'], ['スマートEX（東海道・山陽・九州新幹線）', 'https://smart-ex.jp/', 'きっぷだけ予約']])});
+    if (t.mode === 'air') L.push({key: 'move', title: '行き帰りの飛行機', links: n ? [['楽天トラベルで航空券＋宿（ANA楽パック）', 'https://travel.rakuten.co.jp/package/ana/', '交通と宿をまとめて予約'], ['楽天トラベルで航空券＋宿（JAL楽パック）', 'https://travel.rakuten.co.jp/package/jal/', '交通と宿をまとめて予約']] : [['ANA', 'https://www.ana.co.jp/', '航空券だけ予約'], ['JAL', 'https://www.jal.co.jp/', '航空券だけ予約']]});
+    if (t.mode === 'car') L.push({key: 'move', title: '車の道順と駐車場', links: [['Googleマップで道順を見る', gmap, `${fullName(t.from)}から${fullName(t.pref)}まで`], ['akippa（駐車場の予約）', 'https://www.akippa.com/', '人気スポットは事前予約が安心']]});
+  }
+  if (t.mode !== 'car' && (big || t.mode === 'air')) L.push({key: 'car', title: '現地のレンタカー（あると便利）', links: [['楽天トラベルでレンタカー', 'https://travel.rakuten.co.jp/cars/', '空港・駅で借りて返せる']]});
+  if (n) L.push({key: 'stay', title: `宿（${stayLabel(t.stayArea)}・${n}泊）`, links: [['楽天トラベルで宿をさがす', 'https://travel.rakuten.co.jp/', `${fullName(t.pref)}の宿一覧。「${t.stayArea}」で絞り込み`], ['じゃらんで宿をさがす', 'https://www.jalan.net/', '温泉宿・旅館に強い']], note: t.mode !== 'car' && t.from !== t.pref ? '「交通＋宿」のセットで予約した場合は、ここもチェックしてOK' : ''});
+  L.push({key: 'play', title: '体験・チケット（必要なら）', links: [['アソビューで体験をさがす', 'https://www.asoview.com/', 'デートの体験・入場チケット']]});
+  return L;
+}
+const bookLink = (t, [label, u, sub]) => { const href = partnerUrl(u, t.pref), ad = href.includes('hb.afl.'); return `<a class="cta" href="${esc(href)}" target="_blank" rel="noopener${ad ? ' sponsored' : ''}">${esc(label)}<span>${esc(sub)}</span></a>`; };
+const findStop = (t, id) => { for (let d = 0; d < t.days.length; d++) { const i = t.days[d].stops.findIndex(s => s.id === id); if (i >= 0) return [d, i]; } return [-1, -1]; };
+const curTrip = () => trips.find(x => x.id === state.trip);
+const KICON = {move: '移動', date: '観光', food: 'ごはん', stay: '宿'};
+function stopRow(t, s, di) {
+  const map = s.kind === 'food' || s.kind === 'date' ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullName(t.pref) + ' ' + s.name.replace(/^(昼|夜)ごはん：/, ''))}` : '';
+  return `<li class="stop k-${esc(s.kind)}"><div class="st-top"><input type="time" value="${esc(s.time)}" data-f="${esc(s.id)}|time" aria-label="時間"><span class="kb">${KICON[s.kind] || '予定'}</span>
+      <input class="st-name" value="${esc(s.name)}" data-f="${esc(s.id)}|name" aria-label="予定の名前" maxlength="60"></div>
+    <input class="st-memo" value="${esc(s.memo)}" data-f="${esc(s.id)}|memo" placeholder="メモ（予約番号・持ち物・行きたい理由など）" maxlength="120">
+    <div class="st-act">${map ? `<a class="mini" href="${esc(map)}" target="_blank" rel="noopener">地図</a>` : ''}${s.url ? `<a class="mini" href="${esc(s.url)}" target="_blank" rel="noopener">元のリール</a>` : ''}
+      <button class="mini" type="button" data-mv="${esc(s.id)}|up" aria-label="上へ">↑</button><button class="mini" type="button" data-mv="${esc(s.id)}|down" aria-label="下へ">↓</button>
+      ${di > 0 ? `<button class="mini" type="button" data-mv="${esc(s.id)}|prev">前の日へ</button>` : ''}${di < t.days.length - 1 ? `<button class="mini" type="button" data-mv="${esc(s.id)}|next">次の日へ</button>` : ''}
+      <button class="mini del" type="button" data-mv="${esc(s.id)}|del">消す</button></div></li>`;
+}
+function renderEditor(t) {
+  const items = bookItems(t), done = items.filter(i => t.books[i.key]).length, n = t.days.length - 1;
+  const used = new Set(t.days.flatMap(d => d.stops.map(s => clean(s.name.replace(/^(昼|夜)ごはん：/, '')))));
+  const cands = pool(t.pref).filter(x => x.kind !== 'stay' && !used.has(clean(x.name))).slice(0, 10);
+  const per = t.per || 0;
+  return `<div class="trip-head"><button class="ghost" type="button" data-tback>← 旅プラン一覧</button><span class="small">${t.status === 'done' ? '思い出' : '計画中'}</span></div>
+    <label class="tlabel">旅の名前<input class="ttitle" value="${esc(t.title)}" data-tf="title" maxlength="40"></label>
+    <div class="tgrid"><label>出発日<input type="date" value="${esc(t.start || '')}" data-tf="start"></label><label>人数<input type="number" min="1" max="20" value="${esc(t.party)}" data-tf="party" inputmode="numeric"></label></div>
+    <div class="total" style="margin:12px 0 6px"><span>${esc(fullName(t.from))} → ${esc(fullName(t.pref))} ・ ${esc(t.modeLabel)}・片道約${hh(t.moveH)} ・ ${nightsLabel(n)}</span><b>ひとり約${yen(per)}</b><span>${esc(t.party)}人で約${yen(per * t.party)}（目安）</span></div>
+    <section class="blk"><h3>予約チェックリスト <span class="small">${done}/${items.length} 完了</span></h3>
+      <p class="small" style="margin-top:-6px">上から順に予約すると、交通と宿の時間がずれにくくなります。終わったら「予約した」にチェック。</p>
+      ${items.map(i => `<div class="bk${t.books[i.key] ? ' ok' : ''}"><label class="bkchk"><input type="checkbox" data-bk="${i.key}"${t.books[i.key] ? ' checked' : ''}> <b>${esc(i.title)}</b><span class="small">${t.books[i.key] ? '予約した' : 'まだ'}</span></label>
+        <div class="books">${i.links.map(l => bookLink(t, l)).join('')}</div>${i.note ? `<p class="small">${esc(i.note)}</p>` : ''}</div>`).join('')}
+      <p class="small">楽天トラベルへのリンクには広告（アフィリエイト）が含まれます。</p></section>
+    <section class="blk"><h3>旅のしおり</h3><p class="small" style="margin-top:-6px">回る順番は提案です。地図で位置を確かめて、ふたりに合わせて組みかえてください。時間・名前・メモは直接書きかえられます。順番は ↑↓、日をまたぐ移動は「前の日へ／次の日へ」。</p>
+      <div class="days">${t.days.map((d, di) => `<div class="day"><h4>${di + 1}日目 <span class="small">${esc(dayLabel(t.start, di))}</span></h4>
+        <ol class="stops">${d.stops.map(s => stopRow(t, s, di)).join('')}</ol>
+        <div class="addrow"><input data-newstop="${di}" placeholder="予定を追加（例：○○カフェ、ホテルで休憩）" maxlength="60"><button class="ghost" type="button" data-addstop="${di}">追加</button></div>
+        ${cands.length ? `<div class="cands"><span class="small">候補から追加：</span>${cands.map(c => `<button class="chip" type="button" data-addcand="${di}|${esc(c.name)}|${esc(c.kind)}">${esc(c.name)}</button>`).join('')}</div>` : ''}</div>`).join('')}</div>
+      <div class="btnrow"><button class="ghost" type="button" data-addday>＋ 1日ふやす</button>${n > 0 ? '<button class="ghost" type="button" data-delday>最終日をけずる</button>' : ''}<button class="ghost" type="button" data-tshare>しおりをLINE用にコピー</button></div></section>
+    <section class="blk"><div class="wip"><h3 style="margin-top:0">旅が終わったら</h3><p style="margin:0 0 10px">写真・ひとこと・評価を残して、ふたりのアルバムにできます。日本地図とレベルにも反映されます。</p>
+      <button class="cta" type="button" data-tdone>思い出アルバムにする</button></div>
+      <button class="ghost" type="button" data-tdel style="margin-top:14px">このプランを消す</button></section>`;
+}
+function renderAlbum(t) {
+  const photos = t.days.flatMap(d => d.stops).filter(s => s.photo), cover = photos[0];
+  const rated = t.days.flatMap(d => d.stops).filter(s => s.rate), avg = rated.length ? Math.round(rated.reduce((a, s) => a + s.rate, 0) / rated.length) : 0;
+  return `<div class="trip-head"><button class="ghost" type="button" data-tback>← 旅プラン一覧</button><button class="ghost" type="button" data-treopen>しおりにもどす</button></div>
+    <div class="album-cover">${cover ? `<img data-photo="${esc(cover.photo)}" alt="">` : '<div class="noimg"></div>'}<div class="ac-txt"><b>${esc(t.title)}</b><span>${esc(t.start ? t.start.replace(/-/g, '.') : '')} ・ ${esc(fullName(t.pref))} ・ ${nightsLabel(t.days.length - 1)}</span>${avg ? `<span class="hearts">${'★'.repeat(avg)}${'☆'.repeat(5 - avg)}</span>` : ''}</div></div>
+    <label class="tlabel">旅のひとこと<input value="${esc(t.memo || '')}" data-tf="memo" placeholder="例：はじめての北海道。夜景がきれいすぎた" maxlength="80"></label>
+    ${t.days.map((d, di) => `<section class="blk"><h3>${di + 1}日目 <span class="small">${esc(dayLabel(t.start, di))}</span></h3><div class="tl">${d.stops.filter(s => s.kind !== 'move').map(s => `<article class="mem">
+      <div class="mem-ph">${s.photo ? `<img data-photo="${esc(s.photo)}" alt="${esc(s.name)}">` : ''}<label class="mini">${s.photo ? '写真を変える' : '＋ 写真'}<input type="file" accept="image/*" data-ph="${esc(s.id)}" hidden></label></div>
+      <div><span class="small">${esc(s.time)}</span><b>${esc(s.name)}</b>
+        <div class="rate2">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-rate="${esc(s.id)}|${v}" aria-label="星${v}" aria-pressed="${(s.rate || 0) >= v}">★</button>`).join('')}</div>
+        <input value="${esc(s.note2 || s.memo || '')}" data-f="${esc(s.id)}|note2" placeholder="思い出をひとこと" maxlength="80"></div></article>`).join('')}</div></section>`).join('')}
+    <button class="ghost" type="button" data-tshare>思い出をLINE用にコピー</button>`;
+}
+function renderTrips() {
+  const t = curTrip();
+  if (t) { $('tripBody').innerHTML = t.status === 'done' ? renderAlbum(t) : renderEditor(t); fillPhotos(); renderAlbums(); return; }
+  const plans = trips.filter(x => x.status !== 'done');
+  $('tripBody').innerHTML = plans.length ? `<div class="tcards">${plans.map(x => { const it = bookItems(x), dn = it.filter(i => x.books[i.key]).length; return `<button class="tcard" type="button" data-topen="${esc(x.id)}"><b>${esc(x.title)}</b><span class="small">${esc(dayLabel(x.start, 0))}出発 ・ ${esc(fullName(x.from))}から ・ ${esc(x.modeLabel)}</span><span class="prog"><i style="width:${Math.round(dn / it.length * 100)}%"></i></span><span class="small">予約 ${dn}/${it.length} 完了${x.seed ? ` ・ まねした投稿：${esc(x.seed)}` : ''}</span></button>`; }).join('')}</div>`
+    : `<div class="wip"><p style="margin:0">まだプランはありません。気になるリールの「まねする」か、上のボタンから作れます。</p></div>`;
+  renderAlbums();
+}
+function renderAlbums() {
+  const done = trips.filter(x => x.status === 'done');
+  $('albums').innerHTML = done.length ? `<div class="tcards">${done.map(x => { const ph = x.days.flatMap(d => d.stops).find(s => s.photo); return `<button class="tcard alb" type="button" data-topen="${esc(x.id)}">${ph ? `<img data-photo="${esc(ph.photo)}" alt="">` : '<div class="noimg"></div>'}<b>${esc(x.title)}</b><span class="small">${esc(x.start ? x.start.replace(/-/g, '.') : '')} ・ ${esc(fullName(x.pref))}${x.memo ? ' ・ ' + esc(x.memo) : ''}</span></button>`; }).join('')}</div>`
+    : '<p class="small">旅プランを「思い出アルバムにする」と、ここに写真つきで並びます。</p>';
+  fillPhotos();
+}
+function shareText(t) {
+  if (t.status === 'done') return `【${t.title}】の思い出\n${t.memo ? t.memo + '\n' : ''}` + t.days.map((d, i) => `${i + 1}日目 ${dayLabel(t.start, i)}\n` + d.stops.filter(s => s.kind !== 'move').map(s => `・${s.name}${s.rate ? ' ' + '★'.repeat(s.rate) : ''}${s.note2 ? '　' + s.note2 : ''}`).join('\n')).join('\n') + '\n（バズたびで記録）';
+  return `【${t.title}】\n${fullName(t.from)}→${fullName(t.pref)}（${t.modeLabel}）\n` + t.days.map((d, i) => `\n${i + 1}日目 ${dayLabel(t.start, i)}\n` + d.stops.map(s => `${s.time} ${s.name}${s.memo ? '（' + s.memo + '）' : ''}`).join('\n')).join('\n') + `\n\nひとり約${yen(t.per || 0)}（目安）\nhttps://buzz-tabi.com/`;
+}
+/* ---------- 写真（この端末の中だけに保存） ---------- */
+let dbp;
+const idb = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open('buzztabi', 1); r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+const idbDo = (mode, fn) => idb().then(db => new Promise((res, rej) => { const tx = db.transaction('photos', mode), st = tx.objectStore('photos'), rq = fn(st); tx.oncomplete = () => res(rq && rq.result); tx.onerror = () => rej(tx.error); }));
+const photoUrls = {};
+function fillPhotos() {
+  document.querySelectorAll('img[data-photo]').forEach(img => {
+    const k = img.dataset.photo; if (photoUrls[k]) { img.src = photoUrls[k]; return; }
+    idbDo('readonly', st => st.get(k)).then(b => { if (b) { photoUrls[k] = URL.createObjectURL(b); document.querySelectorAll(`img[data-photo="${CSS.escape(k)}"]`).forEach(i => { i.src = photoUrls[k]; }); } }).catch(() => {});
+  });
+}
+async function shrink(file) {
+  const bmp = await createImageBitmap(file), s = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.82));
+}
+function toMemories(t) {
+  const ym = (t.start || today).slice(0, 7), n = t.days.length - 1;
+  if (!logs.some(l => l.id === 't' + t.id)) logs.push({id: 't' + t.id, pref: t.pref, place: t.title, kind: '観光・デート', ym, heart: 3, memo: t.memo || ''});
+  if (n && !logs.some(l => l.id === 'ts' + t.id)) logs.push({id: 'ts' + t.id, pref: t.pref, place: stayLabel(t.stayArea), kind: 'ホテル・宿', ym, heart: 3, memo: ''});
+  keep('futaripp-logs', logs); renderLog();
+}
+document.addEventListener('click', e => {
+  const tg = e.target;
+  const cp = tg.closest('[data-copy]');
+  if (cp) { const x = feedItems().find(i => i.id === cp.dataset.copy); if (!x) return; closeViewer();
+    openPlanner({to: x.p, seed: {name: x.name, kind: x.kind === 'rainy' || x.kind === 'season' ? 'date' : x.kind, desc: x.desc || '', url: x.url || ''}}); return; }
+  const pw = tg.closest('[data-planpref]'); if (pw) { openPlanner({to: pw.dataset.planpref}); return; }
+  if (tg.closest('#newPlan')) { openPlanner({to: state.pref}); return; }
+  const pk = tg.closest('[data-pick]'); if (pk) { pickPlan(+pk.dataset.pick); return; }
+  const to = tg.closest('[data-topen]'); if (to) { state.trip = to.dataset.topen; renderTrips(); go('trip'); return; }
+  if (!tg.closest('#tripBody')) return;
+  const t = curTrip();
+  if (tg.closest('[data-tback]')) { state.trip = null; renderTrips(); return; }
+  if (!t) return;
+  const mv = tg.closest('[data-mv]');
+  if (mv) { const [id, op] = mv.dataset.mv.split('|'), [d, i] = findStop(t, id); if (d < 0) return; const L = t.days[d].stops, s = L[i];
+    if (op === 'up' && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
+    if (op === 'down' && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+    if (op === 'prev' && d > 0) { L.splice(i, 1); t.days[d - 1].stops.push(s); }
+    if (op === 'next' && d < t.days.length - 1) { L.splice(i, 1); t.days[d + 1].stops.unshift(s); }
+    if (op === 'del') L.splice(i, 1);
+    saveTrips(); renderTrips(); return; }
+  const as = tg.closest('[data-addstop]');
+  if (as) { const di = +as.dataset.addstop, inp = document.querySelector(`[data-newstop="${di}"]`), v = inp.value.trim(); if (!v) { inp.focus(); return; }
+    const L = t.days[di].stops, lastT = (L.filter(s => s.kind !== 'move' && s.kind !== 'stay').pop() || {}).time || '12:00';
+    L.splice(L.findIndex(s => s.kind === 'stay' || (s.kind === 'move' && di > 0)) >= 0 ? L.findIndex(s => s.kind === 'stay' || (s.kind === 'move' && di > 0)) : L.length, 0, {id: uid(), name: v, kind: /ごはん|ランチ|ディナー|カフェ|食/.test(v) ? 'food' : 'date', time: fmtT(Number(lastT.slice(0, 2)) + 1.5), memo: '', desc: '', url: ''});
+    saveTrips(); renderTrips(); return; }
+  const ac = tg.closest('[data-addcand]');
+  if (ac) { const [di, name, kind] = ac.dataset.addcand.split('|'), c = pool(t.pref).find(x => x.name === name) || {}; const L = t.days[+di].stops;
+    const pos = L.findIndex(s => s.kind === 'stay' || (s.kind === 'move' && +di > 0)), lastT = (L.filter(s => s.kind !== 'move' && s.kind !== 'stay').pop() || {}).time || '12:00';
+    L.splice(pos >= 0 ? pos : L.length, 0, {id: uid(), name: kind === 'food' ? `ごはん：${name}` : name, kind, time: fmtT(Number(lastT.slice(0, 2)) + 1.5), memo: '', desc: c.desc || '', url: c.url || ''});
+    saveTrips(); renderTrips(); return; }
+  if (tg.closest('[data-addday]')) { const last = t.days[t.days.length - 1], back = last.stops.filter(s => s.kind === 'move'); last.stops = last.stops.filter(s => s.kind !== 'move');
+    if (!last.stops.some(s => s.kind === 'stay')) last.stops.push({id: uid(), name: `宿：${stayLabel(t.stayArea)}にチェックイン`, kind: 'stay', time: '20:00', memo: '', desc: '', url: ''});
+    t.days.push({stops: [{id: uid(), name: `${fullName(t.pref)}の街歩き・自由時間`, kind: 'date', time: '10:00', memo: '', desc: '', url: ''}].concat(back)});
+    t.per = (t.per || 0) + ({light: 11500, std: 20000, treat: 36000}[t.style] || 20000); saveTrips(); renderTrips(); return; }
+  if (tg.closest('[data-delday]')) { if (t.days.length < 2) return; const gone = t.days.pop(), last = t.days[t.days.length - 1];
+    last.stops = last.stops.filter(s => s.kind !== 'stay').concat(gone.stops.filter(s => s.kind === 'move'));
+    t.per = Math.max(0, (t.per || 0) - ({light: 11500, std: 20000, treat: 36000}[t.style] || 20000)); saveTrips(); renderTrips(); return; }
+  const sh = tg.closest('[data-tshare]');
+  if (sh) { navigator.clipboard.writeText(shareText(t)).then(() => { sh.textContent = 'コピーしました。LINEに貼れます'; }, () => { sh.textContent = 'コピーできませんでした'; }); return; }
+  if (tg.closest('[data-tdone]')) { t.status = 'done'; saveTrips(); toMemories(t); renderTrips(); go('trip'); return; }
+  if (tg.closest('[data-treopen]')) { t.status = 'plan'; saveTrips(); renderTrips(); return; }
+  if (tg.closest('[data-tdel]')) { if (!confirm('このプランを消しますか？（元に戻せません）')) return; trips = trips.filter(x => x.id !== t.id); state.trip = null; saveTrips(); renderTrips(); return; }
+  const rt = tg.closest('[data-rate]');
+  if (rt) { const [id, v] = rt.dataset.rate.split('|'), [d, i] = findStop(t, id); if (d < 0) return; t.days[d].stops[i].rate = +v; saveTrips(); renderTrips(); }
+});
+document.addEventListener('change', e => {
+  const tg = e.target, t = curTrip(); if (!t || !tg.closest('#tripBody')) return;
+  if (tg.dataset.f) { const [id, k] = tg.dataset.f.split('|'), [d, i] = findStop(t, id); if (d < 0) return; t.days[d].stops[i][k] = tg.value.trim(); saveTrips(); return; }
+  if (tg.dataset.tf) { const k = tg.dataset.tf; t[k] = k === 'party' ? Math.max(1, Number(tg.value) || 2) : tg.value.trim(); saveTrips(); if (k === 'start') renderTrips(); return; }
+  if (tg.dataset.bk) { t.books[tg.dataset.bk] = tg.checked; saveTrips(); renderTrips(); return; }
+  if (tg.dataset.ph && tg.files && tg.files[0]) {
+    const [d, i] = findStop(t, tg.dataset.ph); if (d < 0) return; const s = t.days[d].stops[i], key = `${t.id}:${s.id}`;
+    shrink(tg.files[0]).then(b => idbDo('readwrite', st => st.put(b, key))).then(() => { delete photoUrls[key]; s.photo = key; saveTrips(); renderTrips(); })
+      .catch(() => alert('写真を保存できませんでした。容量の小さい写真でお試しください'));
+  }
+});
+renderTrips();
 
 const sc = document.createElement('script');
 sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
