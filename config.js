@@ -6,6 +6,6 @@ window.FUTARIPP_CONFIG = {
   rakuten: {
     applicationId: '',  // アプリID
     accessKey: '',      // アクセスキー
-    affiliateId: ''     // 楽天アフィリエイトID（入れると宿へのリンクが報酬対象になります）
+    affiliateId: '5b45d6a1.5b6879ab.5b45d6a2.bed6c188'     // 楽天アフィリエイトID（入れると宿へのリンクが報酬対象になります）
   }
 };

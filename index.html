@@ -595,11 +595,20 @@ const PTABS = [['stay','宿泊'],['air','航空券＋宿'],['rail','新幹線＋
 const KODAWARI = ['温泉','露天風呂付き客室','貸切風呂','部屋食・個室食','夕食付き','夜景が見える','記念日プラン','駐車場あり','駅から近い','禁煙'];
 const PARTNER = {
   stay: [['楽天トラベルで宿をさがす','https://travel.rakuten.co.jp/','ポイントがたまる'],['じゃらんで宿をさがす','https://www.jalan.net/','温泉宿・旅館に強い']],
-  air: [['楽天トラベルで航空券＋宿','https://travel.rakuten.co.jp/','ANA・JALの楽パック'],['じゃらんパックで航空券＋宿','https://www.jalan.net/','JAL・ANA＋宿']],
-  rail: [['楽天トラベルで新幹線＋宿','https://travel.rakuten.co.jp/','JR＋宿のセット'],['じゃらんで新幹線＋宿','https://www.jalan.net/','JR＋宿のセット']],
+  air: [['楽天トラベルで航空券＋宿','https://travel.rakuten.co.jp/package/','ANA・JALの楽パック'],['じゃらんパックで航空券＋宿','https://www.jalan.net/','JAL・ANA＋宿']],
+  rail: [['楽天トラベルで新幹線＋宿','https://travel.rakuten.co.jp/package/jr/','JR＋宿のセット'],['じゃらんで新幹線＋宿','https://www.jalan.net/','JR＋宿のセット']],
   play: [['アソビューで体験をさがす','https://www.asoview.com/','デートの体験・チケット']],
-  car: [['楽天トラベルでレンタカー','https://travel.rakuten.co.jp/','各社を比較'],['じゃらんでレンタカー','https://www.jalan.net/','空港・駅で借りる']]
+  car: [['楽天トラベルでレンタカー','https://travel.rakuten.co.jp/cars/','各社を比較'],['じゃらんでレンタカー','https://www.jalan.net/','空港・駅で借りる']]
 };
+/* 楽天トラベルの都道府県別ページ（travel.rakuten.co.jp/yado/○○/） */
+const RT_SLUG = {'北海道':'hokkaido','青森':'aomori','岩手':'iwate','宮城':'miyagi','秋田':'akita','山形':'yamagata','福島':'fukushima','茨城':'ibaraki','栃木':'tochigi','群馬':'gunma','埼玉':'saitama','千葉':'chiba','東京':'tokyo','神奈川':'kanagawa','新潟':'niigata','富山':'toyama','石川':'ishikawa','福井':'fukui','山梨':'yamanashi','長野':'nagano','岐阜':'gifu','静岡':'shizuoka','愛知':'aichi','三重':'mie','滋賀':'shiga','京都':'kyoto','大阪':'osaka','兵庫':'hyogo','奈良':'nara','和歌山':'wakayama','鳥取':'tottori','島根':'shimane','岡山':'okayama','広島':'hiroshima','山口':'yamaguchi','徳島':'tokushima','香川':'kagawa','愛媛':'ehime','高知':'kochi','福岡':'fukuoka','佐賀':'saga','長崎':'nagasaki','熊本':'kumamoto','大分':'oita','宮崎':'miyazaki','鹿児島':'kagoshima','沖縄':'okinawa'};
+/* 楽天トラベルへのリンクを、宿は都道府県ページにし、アフィリエイトIDがあれば報酬対象のリンクにする */
+function partnerUrl(u, p) {
+  if (!/^https:\/\/travel\.rakuten\.co\.jp\//.test(u)) return u;
+  if (u === 'https://travel.rakuten.co.jp/' && p && RT_SLUG[p]) u = `https://travel.rakuten.co.jp/yado/${RT_SLUG[p]}/`;
+  return RK.affiliateId ? `https://hb.afl.rakuten.co.jp/hgc/${RK.affiliateId}/?pc=${encodeURIComponent(u)}&m=${encodeURIComponent(u)}` : u;
+}
+const partnerLink = ([t, u, s], p) => { const href = partnerUrl(u, p), ad = href !== u || href.includes('hb.afl.'); return `<a class="cta" href="${esc(href)}" rel="noopener${ad ? ' sponsored' : ''}">${esc(t)}<span>${esc(s)}</span></a>`; };
 const prefOptions = sel => ALL.map(p => `<option${p === sel ? ' selected' : ''}>${esc(p)}</option>`).join('');
 const today = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
 function renderPanel() {
@@ -719,7 +728,7 @@ function condBox(p) {
   const parts = [fullName(c.pref), c.date && c.date.slice(5).replace('-', '/') + (c.type === 'car' ? '〜' : 'から'), c.night && c.night + '泊', c.adult && '大人' + c.adult + '名', c.room && c.room + '室', c.n && (c.type === 'car' ? c.n + '日間' : c.n + '名'), c.from && c.from + '発'].filter(Boolean);
   return `<div class="cond"><b>検索条件：${esc(label)}</b>${parts.map(esc).join('・')}${c.k && c.k.length ? `<br>こだわり：${c.k.map(esc).join('・')}` : ''}
     <p class="small">提携サイトで同じ条件を入れると、空室と料金を比べられます。</p>
-    <div class="books" style="margin-top:10px">${PARTNER[c.type].map(([t, u, s]) => `<a class="cta" href="${u}" rel="noopener">${esc(t)}<span>${esc(s)}</span></a>`).join('')}</div></div>`;
+    <div class="books" style="margin-top:10px">${PARTNER[c.type].map(x => partnerLink(x, c.pref)).join('')}</div></div>`;
 }
 /* ---------- 楽天トラベル 空室検索API（独自ドメインで公開後、config.js にIDを入れると有効） ---------- */
 const CAPITAL = {'北海道':[43.0687,141.3508],'青森':[40.8285,140.7340],'岩手':[39.7016,141.1364],'宮城':[38.2601,140.8824],'秋田':[39.7170,140.1297],'山形':[38.2484,140.3276],'福島':[37.7543,140.4593],'茨城':[36.3708,140.4763],'栃木':[36.5592,139.8984],'群馬':[36.3833,139.0733],'埼玉':[35.9064,139.6237],'千葉':[35.6130,140.1135],'東京':[35.6812,139.7671],'神奈川':[35.4658,139.6223],'新潟':[37.9123,139.0613],'富山':[36.7013,137.2133],'石川':[36.5780,136.6480],'福井':[36.0623,136.2233],'山梨':[35.6672,138.5689],'長野':[36.6431,138.1889],'岐阜':[35.4096,136.7566],'静岡':[34.9717,138.3890],'愛知':[35.1709,136.8815],'三重':[34.7343,136.5106],'滋賀':[35.0031,135.8645],'京都':[34.9858,135.7588],'大阪':[34.7025,135.4959],'兵庫':[34.6946,135.1955],'奈良':[34.6849,135.8277],'和歌山':[34.2326,135.1912],'鳥取':[35.4941,134.2258],'島根':[35.4646,133.0628],'岡山':[34.6661,133.9180],'広島':[34.3978,132.4753],'山口':[34.1714,131.4800],'徳島':[34.0742,134.5513],'香川':[34.3508,134.0469],'愛媛':[33.8368,132.7536],'高知':[33.5671,133.5435],'福岡':[33.5898,130.4207],'佐賀':[33.2644,130.2974],'長崎':[32.7522,129.8697],'熊本':[32.8031,130.7079],'大分':[33.2332,131.6066],'宮崎':[31.9154,131.4320],'鹿児島':[31.5838,130.5413],'沖縄':[26.2124,127.6809]};
@@ -784,7 +793,7 @@ function tabBody(p, g) {
         <label>交通費（1人往復）円<input type="number" min="0" step="1000" value="40000" data-k="move" inputmode="numeric"></label><label>宿泊費（1人1泊）円<input type="number" min="0" step="1000" value="12000" data-k="stay" inputmode="numeric"></label>
         <label>食事・観光（1人1日）円<input type="number" min="0" step="1000" value="8000" data-k="day" inputmode="numeric"></label></div>
       <div class="total"><span>合計</span><b id="tot">-</b><span id="per"></span></div><p class="small">金額は入力例。予約サイトで見た金額に書き換えて使えます。</p></section>
-    <section class="blk" id="sec-book"><h3>${esc(fullName(p))}の宿・体験を予約</h3><div class="books">${PARTNER.stay.concat(PARTNER.play).map(([t, u, s]) => `<a class="cta" href="${u}" rel="noopener">${esc(t)}<span>${esc(s)}</span></a>`).join('')}</div><p class="small">${RK.affiliateId ? '宿・体験へのリンクには広告（アフィリエイト）が含まれます。' : '提携準備中のため、現在は各サイトのトップに移動します。'}</p></section>`;
+    <section class="blk" id="sec-book"><h3>${esc(fullName(p))}の宿・体験を予約</h3><div class="books">${PARTNER.stay.concat(PARTNER.play).map(x => partnerLink(x, p)).join('')}</div><p class="small">${RK.affiliateId ? '楽天トラベルへのリンクには広告（アフィリエイト）が含まれます。' : '提携準備中のため、現在は各サイトのトップに移動します。'}</p></section>`;
   if (!g) return `<section class="blk wip"><h3>準備ガイドは編集中</h3><p style="margin:0">行き方・旬・失敗しないコツは、人気の県から順に追加しています。</p></section>`;
   const cal = Array.from({length:12}, (_, i) => i + 1).map(m => `<div class="mon${m === nowMonth ? ' now' : ''}"><b>${m}月</b> ${m === nowMonth ? '<span class="now-tag">今月</span>' : ''}<ul>${(g.season[m] || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`).join('');
   return `<section class="blk">${box('失敗しないコツ', list(g.tips), true)}${box('行き方・基本情報', `<dl class="basic">${g.basics.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`)}${box('12か月の旬カレンダー', `<div class="cal">${cal}</div>`)}${g.car ? box('車・駐車場・レンタカー', list(g.car)) : ''}${box('雨の日・寒い日プラン', items(p, g.rainy, '雨の日'))}${g.links ? box('役立つ公式サイト', `<ul class="tips">${g.links.map(([n, u, d]) => `<li><a class="link" href="${esc(u)}" rel="noopener">${esc(n)}</a><br><span class="small">${esc(d)}</span></li>`).join('')}</ul>`) : ''}</section>`;
