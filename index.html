@@ -295,7 +295,7 @@ body.lock{overflow:hidden}
 .st-memo{font-size:14px!important;min-height:40px!important}
 .st-act{display:flex;flex-wrap:wrap;gap:6px}
 .mini{font:inherit;font-size:13px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.mini.del{color:var(--rose)}
-.addrow{display:flex;gap:8px;margin-top:6px}.addrow .ghost{white-space:nowrap;flex:none}.cands{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cands .chip{font-size:13px;min-height:36px;padding:4px 12px}
+.addrow{display:flex;gap:8px;margin-top:6px}.addrow .ghost{white-space:nowrap;flex:none}.cands{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.cands .chip{font-size:13px;min-height:36px;padding:4px 12px}.cands .chip small{color:var(--sub)}.cands .chip.far{opacity:.6;border-style:dashed}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tcards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-bottom:12px}
 .tcard{font:inherit;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:14px;cursor:pointer;display:grid;gap:4px;color:var(--ink)}.tcard b{font-size:17px}
@@ -1180,55 +1180,115 @@ function moves(from, to, party) {
 /* その県で回れる候補（行きたいリスト → 厳選リール → ガイド） */
 function pool(p) {
   const seen = new Set(), out = [];
-  const push = x => { const k = clean(x.name); if (!k || seen.has(k)) return; seen.add(k); out.push(x); };
+  const push = x => { const k = clean(x.name).replace(/の/g, ''); if (!k || seen.has(k)) return; seen.add(k); out.push(x); };
   want.filter(w => w.pref === p).forEach(w => push({name: w.name, kind: /グルメ/.test(w.kind) ? 'food' : /泊|宿|ホテル/.test(w.kind) ? 'stay' : 'date', desc: '', url: ''}));
   feedItems().filter(x => x.p === p && x.kind !== 'season').forEach(x => push({name: x.name, kind: x.kind === 'rainy' ? 'date' : x.kind, desc: x.desc || '', url: x.url || ''}));
   return out.filter(x => !/\d+泊|まとめ|\d+選|スポット$|アクティビティ$|の旅$/.test(x.name));
 }
-const stayLabel = n => /ホテル|リゾート|旅館|宿|イン|荘|館|ヴィラ/.test(n) ? n : `${n}周辺の宿`;
+const stayLabel = n => /ホテル|リゾート|旅館|宿|イン|荘|館|ヴィラ|御花|hotel|suite|resort|nazuna/i.test(n) ? n : /周辺|中心部|エリア|の近く$/.test(n) ? `${n}の宿` : `${n}周辺の宿`;
+const stayLabels = a => String(a).split('、').map(stayLabel).join('、');
 const STYLES = [
   {key: 'light', k: 0, name: 'おてがるプラン', note: '交通費と宿代をおさえて、見たいものに集中', hotel: 6500, day: 5000, per: 2},
   {key: 'std', k: 1, name: '王道プラン', note: '人気スポットとご当地グルメをバランスよく', hotel: 12000, day: 8000, per: 3},
   {key: 'treat', k: 2, name: 'ごほうびプラン', note: '温泉や眺めのいい宿でゆっくり。記念日にも', hotel: 24000, day: 12000, per: 2}
 ];
+/* スポットのおおよその位置（市区町村レベル）。距離の離れすぎた組み合わせを避けるために使う */
+const GEO = {
+  '美瑛 青い池':[43.4936,142.6142],'美瑛の青い池':[43.4936,142.6142],'登別地獄谷':[42.4966,141.1478],'支笏湖氷濤まつり':[42.7745,141.4033],
+  'かにざんまい 札幌本店':[43.055,141.353],'北海道ダイニング ミチノイエ':[43.059,141.353],'回転寿し トリトン 円山店':[43.056,141.318],
+  'ベッセルホテルカンパーナすすきの':[43.0545,141.3545],'緑の風リゾート きたゆざわ':[42.639,140.925],'AUX BACCHANALES 札幌赤れんがテラス店':[43.064,141.351],
+  'musch 札幌すすきの中央店':[43.054,141.355],'函館山の夜景':[41.759,140.704],'小樽運河の夕暮れ':[43.199,140.994],'藻岩山の夜景':[43.021,141.322],
+  '白い恋人パーク':[43.089,141.272],'サッポロビール博物館':[43.071,141.369],
+  '札幌の地下街':[43.062,141.353],'小樽のガラス・オルゴール店':[43.194,141.004],
+  '札幌駅周辺':[43.0687,141.3508],'すすきの':[43.0556,141.353],'定山渓温泉':[42.968,141.16],'登別温泉':[42.496,141.144],'函館ベイエリア':[41.768,140.717],
+  '東京ミッドタウン（六本木）のクリスマス':[35.6655,139.731],'東京ミッドタウン八重洲のクリスマス':[35.68,139.769],'Chill LOUNGE 渋谷店':[35.659,139.701],
+  '青山グランドホテル「Rossi」':[35.672,139.718],'カフェ ラ・ボエム 白金':[35.638,139.727],'ヒルトン東京お台場「シースケープ テラス・ダイニング」':[35.627,139.772],
+  '天然温泉 凌雲の湯 御宿 野乃 浅草':[35.713,139.795],'ホテルメトロポリタン 大井町トラックス':[35.607,139.734],
+  '嵐山・竹林の小径の夜ライトアップ':[35.017,135.672],'伊根の舟屋で絶景朝食':[35.676,135.287],'貴船の川床':[35.122,135.763],'貴船の川床カフェ':[35.122,135.763],
+  '祇園のこたつテラス':[35.0037,135.775],'まるもち家（伏見）':[34.931,135.76],'Nazuna 京都 椿通':[35.001,135.759],'リーガグラン京都':[34.985,135.758],'hotel tou nishinotoin kyoto':[34.993,135.756],
+  'SPA＆SAUNA 水春 服部緑地':[34.777,135.496],'千里中央 SEN℃（センド）':[34.809,135.495],'ジャンボ釣船 つり吉':[34.668,135.501],'Cafe+82 大阪店':[34.666,135.5],
+  'フルーツカフェ ひかり（本町）':[34.683,135.501],'musch 梅田曽根崎店':[34.7,135.501],'喫茶室 陸カフェ fika':[34.69,135.5],'アンダの森 大阪天王寺タワー':[34.646,135.513],'アルモニーアンブラッセ大阪':[34.694,135.496],
+  '北谷・アメリカンビレッジの夜':[26.316,127.757],'島唄DINING 道ジュネー（国際通り）':[26.215,127.687],'The SUNSETFIELD BISE（本部町・備瀬）':[26.702,127.879],
+  'バンタカフェ by 星野リゾート（読谷村）':[26.429,127.724],'サニーキッチン（古宇利島が見えるカフェ）':[26.695,128.02],'レクー沖縄北谷スパ＆リゾート':[26.314,127.756],'Yuki Suite Kourijima（古宇利島）':[26.702,128.023],
+  'うお田（博多）':[33.59,130.42],'AGITO HIRAO（平尾）':[33.577,130.404],'博多もつ鍋 前田屋 総本店':[33.59,130.415],'福岡の屋台はしご':[33.592,130.402],'だんごあん（朝倉市・秋月）':[33.465,130.687],
+  '花カフェ Kokia（北九州）':[33.883,130.875],'カフェスタンド10.8（久留米）':[33.319,130.508],'玄海旅館（宗像）':[33.837,130.515],'星野リゾートの門司港のホテル':[33.946,130.962],'柳川藩主立花邸 御花':[33.16,130.406]
+};
+/* どこでも食べられる名物（場所を決めずに、その日の近くで食べる） */
+const ANYWHERE = /^(ジンギスカン|スープカレー|味噌ラーメン|塩ラーメン|海鮮丼・ウニ|豚丼|カニ|お土産の定番)$/;
+const geoOf = x => x && (x.geo || GEO[x.name]) || null;
+const kmLL = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 6371 * 2 * Math.asin(Math.sqrt(x)); };
+/* 現地での動き方：車（レンタカー含む）なら広め、電車・バスなら狭めに組む */
+const localCar = (mv, p) => mv.mode === 'car' || (mv.mode === 'air' && ['北海道', '沖縄'].includes(p));
+const hopH = (a, b, car) => { const d = kmLL(a, b) * 1.3; return d < 1.5 ? 0.2 : d / (car ? 45 : 30) + 0.25; };
 function schedule(o, st, mv, n) {
-  const p = o.to, P = pool(p).filter(x => !o.seed || clean(x.name) !== clean(o.seed.name));
-  const rot = (a, k) => a.length ? a.slice(k % a.length).concat(a.slice(0, k % a.length)) : a;
-  const S = rot(P.filter(x => x.kind === 'date'), st.k), F = rot(P.filter(x => x.kind === 'food'), st.k), stays = P.filter(x => x.kind === 'stay');
-  const stayArea = o.seed && o.seed.kind === 'stay' ? o.seed.name
-    : st.key === 'treat' ? ((stays.find(s => /温泉|旅館|宿/.test(s.name)) || stays[0] || {}).name || stayAreas(p)[0][0])
-    : ((stays[st.k % Math.max(1, stays.length)] || {}).name || stayAreas(p)[0][0]);
-  let si = 0, fi = 0, seedLeft = !!(o.seed && o.seed.kind !== 'stay');
+  const p = o.to, car = localCar(mv, p), HOP = car ? 70 : 25, entry = CAPITAL[p];
+  const P = pool(p).filter(x => !o.seed || clean(x.name).replace(/の/g, '') !== clean(o.seed.name).replace(/の/g, ''));
+  const sights = P.filter(x => x.kind === 'date' && geoOf(x)), foodsAt = P.filter(x => x.kind === 'food' && geoOf(x)), foodsAny = P.filter(x => x.kind === 'food' && ANYWHERE.test(x.name));
+  const stayOpts = P.filter(x => x.kind === 'stay' && geoOf(x)).concat(stayAreas(p).filter(([nm, ll]) => ll && !P.some(x => x.name === nm)).map(([nm, ll]) => ({name: nm, kind: 'stay', geo: ll})));
+  const seed = o.seed ? {...o.seed, geo: geoOf(o.seed) || entry} : null;
+  const used = new Set();
+  const pickNear = (list, pos, lim, skip = 0) => { const c = list.filter(x => !used.has(x.name)).map(x => [x, kmLL(pos, geoOf(x))]).filter(([, d]) => d <= lim).sort((a, b) => a[1] - b[1]); const hit = c[Math.min(skip, c.length - 1)]; return hit ? hit[0] : null; };
+  const chooseStay = pos => {
+    if (seed && seed.kind === 'stay') return seed;
+    if (stayX && geoOf(stayX) && kmLL(pos, geoOf(stayX)) < 12) return stayX;
+    const c = stayOpts.map(x => [x, kmLL(pos, geoOf(x))]).filter(([, d]) => d <= HOP * 1.2).sort((a, b) => a[1] - b[1]);
+    const pref = st.key === 'treat' ? c.find(([x]) => /温泉|旅館|リゾート|宿|ヴィラ|御花/.test(x.name)) : null;
+    if (pref || c[0]) return (pref || c[0])[0];
+    const near = stops0 => (stops0.filter(s => s.geo && s.kind !== 'move').pop() || {}).name;
+    return {name: `${near(curStops) || fullName(p)}の近く`, geo: pos};
+  };
   const days = [], away = o.from !== p;
+  let pos = entry, stayX = null, seedLeft = !!(seed && seed.kind !== 'stay'), curStops = [];
+  const stayNames = [];
   for (let d = 0; d <= n; d++) {
-    const stops = [], last = d === n;
-    let t = d === 0 ? 8 : 9, lunch = false, sights = 0;
-    const add = (name, kind, x = {}) => stops.push({id: uid(), name, kind, time: fmtT(t), memo: '', desc: x.desc || '', url: x.url || ''});
-    if (d === 0) { add(`${fullName(o.from)}を出発（${mv.label}・約${hh(mv.h)}）`, 'move'); t += mv.h; }
+    const stops = [], last = d === n; curStops = stops;
+    let t = d === 0 ? 8 : 9, lunch = false, cnt = 0;
+    const add = (name, kind, x = {}) => stops.push({id: uid(), name, kind, time: fmtT(t), memo: '', desc: x.desc || '', url: x.url || '', geo: geoOf(x)});
+    const goTo = (x, label) => { const g = geoOf(x); if (!g) return; const h = hopH(pos, g, car); if (h >= 0.9) { add(`移動：${label || x.name}へ（${car ? '車' : '電車・バス'}で約${hh(h)}）`, 'move'); } t += h; pos = g; };
+    if (d === 0) { add(`${fullName(o.from)}を出発（${mv.label}・約${hh(mv.h)}）`, 'move'); t += mv.h; pos = entry; }
+    const backH = last && away ? hopH(pos, entry, car) : 0;
     const end = last ? Math.max(12, Math.min(17, 20.5 - (away ? mv.h : 0.5))) : (st.key === 'treat' ? 16.5 : 18.5);
-    while (t + 1 <= end) {
+    const limit = st.per + (d === 0 || last ? 0 : 1);
+    while (t + 1 <= end - (last ? hopH(pos, entry, car) : 0)) {
+      if (!lunch && t > 14.5) lunch = true;
       if (!lunch && t >= 11.5) {
-        const f = seedLeft && o.seed.kind === 'food' ? (seedLeft = false, o.seed) : F[fi++];
-        add(f ? `昼ごはん：${f.name}` : `昼ごはん：${fullName(p)}のご当地グルメ`, 'food', f || {}); lunch = true; t += 1.2; continue;
+        let f = seedLeft && seed.kind === 'food' && kmLL(pos, seed.geo) <= HOP * 3 ? seed : pickNear(foodsAt, pos, Math.min(HOP, 15));
+        if (f === seed) seedLeft = false;
+        if (!f) f = foodsAny.find(x => !used.has(x.name)) || null;
+        if (f) { used.add(f.name); if (geoOf(f)) goTo(f); }
+        add(f ? `昼ごはん：${f.name}` : `昼ごはん：近くのご当地グルメ`, 'food', f || {}); lunch = true; t += 1.1; continue;
       }
-      if (sights >= st.per + (d === 0 || last ? 0 : 1)) break;
-      const s = seedLeft && o.seed.kind !== 'food' ? (seedLeft = false, o.seed) : S[si++];
-      if (!s) { if (!sights) { add(`${fullName(p)}の街歩き・自由時間`, 'date'); t += 2; sights++; } break; }
-      add(s.name, s.kind === 'food' ? 'food' : 'date', s); t += 1.8; sights++;
+      if (cnt >= limit) break;
+      let s = null;
+      if (seedLeft && seed.kind !== 'food') { s = seed; seedLeft = false; }
+      else s = pickNear(sights, pos, HOP) || (d > 0 && !cnt && t < 11 ? pickNear(sights, pos, HOP * 3.2) : null);
+      if (!s) { if (!cnt) { add(`自由時間：近くを街歩き（行きたい場所を追加できます）`, 'date'); t += 1.5; cnt++; } break; }
+      const sv = [t, pos, stops.length]; used.add(s.name); goTo(s);
+      if (t + 1 > end && s !== seed) { [t, pos] = sv; stops.length = sv[2]; used.delete(s.name); break; }
+      add(s.name, s.kind === 'food' ? 'food' : 'date', s); t += 1.6; cnt++;
     }
-    if (seedLeft && d === n) { add(o.seed.name, o.seed.kind === 'food' ? 'food' : 'date', o.seed); seedLeft = false; }
+    if (seedLeft && last) { goTo(seed); add(seed.name, seed.kind === 'food' ? 'food' : 'date', seed); seedLeft = false; }
     if (!last) {
-      if (st.key === 'treat') { t = Math.max(t, 16); add(`宿：${stayLabel(stayArea)}にチェックイン`, 'stay'); t = 18.5; add('夜ごはん：宿の夕食（記念日プランも確認）', 'food'); }
-      else { t = Math.max(t, 18.5); const f = F[fi++]; add(f ? `夜ごはん：${f.name}` : `夜ごはん：${fullName(p)}の名物`, 'food', f || {}); t += 1.5; add(`宿：${stayLabel(stayArea)}にチェックイン`, 'stay'); }
-    } else if (away) { t = Math.max(t, end); add(`${fullName(p)}を出発して帰り道へ（約${hh(mv.h)}）`, 'move'); }
+      stayX = chooseStay(pos);
+      const label = stayLabel(stayX.name);
+      stayNames.push(stayX.name);
+      if (st.key === 'treat') { t = Math.max(t, 15.5); goTo(stayX, label); t = Math.max(t, 16); add(`宿：${label}にチェックイン`, 'stay', stayX); t = Math.max(t + 0.5, 18.5); add('夜ごはん：宿の夕食（記念日プランも確認）', 'food'); }
+      else {
+        t = Math.max(t, 18); let f = pickNear(foodsAt, geoOf(stayX) || pos, Math.min(HOP, 10)); if (!f) f = foodsAny.find(x => !used.has(x.name)) || null; if (f) used.add(f.name);
+        goTo(stayX, label); t = Math.max(t, 18.5); add(f ? `夜ごはん：${f.name}` : '夜ごはん：宿の近くの名物', 'food', f || {}); t += 1.5; add(`宿：${label}にチェックイン`, 'stay', stayX);
+      }
+      pos = geoOf(stayX) || pos;
+    } else if (away) { t = Math.max(t, end - backH); add(`${fullName(p)}を出発して帰り道へ（約${hh(mv.h + backH)}）`, 'move'); }
     days.push({stops});
   }
-  return {days, stayArea};
+  const uniq = [...new Set(stayNames)];
+  return {days, stayArea: uniq.length ? uniq.join('、') : (seed && seed.kind === 'stay' ? seed.name : stayAreas(p)[0][0])};
 }
 let proposals = [], planCtx = null;
 function buildPlans(o) {
   const all = moves(o.from, o.to, o.party);
   let mv = all.filter(m => o.mode === 'auto' || m.mode === o.mode); if (!mv.length) mv = all;
+  if (o.mode === 'auto') { const best = Math.min(...mv.map(m => m.h)), ok = mv.filter(m => m.h <= Math.max(best * 1.7, best + 1.5) && m.h <= 6.5); if (ok.length) mv = ok; }
   const cheap = mv.slice().sort((a, b) => a.cost - b.cost)[0], fast = mv.slice().sort((a, b) => a.h - b.h)[0];
   const mid = mv.slice().sort((a, b) => (a.h + a.cost / 8000) - (b.h + b.cost / 8000))[0];
   const fix = o.nights === 'auto' ? null : Number(o.nights);
@@ -1288,7 +1348,7 @@ function bookItems(t) {
     if (t.mode === 'car') L.push({key: 'move', title: '車の道順と駐車場', links: [['Googleマップで道順を見る', gmap, `${fullName(t.from)}から${fullName(t.pref)}まで`], ['akippa（駐車場の予約）', 'https://www.akippa.com/', '人気スポットは事前予約が安心']]});
   }
   if (t.mode !== 'car' && (big || t.mode === 'air')) L.push({key: 'car', title: '現地のレンタカー（あると便利）', links: [['楽天トラベルでレンタカー', 'https://travel.rakuten.co.jp/cars/', '空港・駅で借りて返せる']]});
-  if (n) L.push({key: 'stay', title: `宿（${stayLabel(t.stayArea)}・${n}泊）`, links: [['楽天トラベルで宿をさがす', 'https://travel.rakuten.co.jp/', `${fullName(t.pref)}の宿一覧。「${t.stayArea}」で絞り込み`], ['じゃらんで宿をさがす', 'https://www.jalan.net/', '温泉宿・旅館に強い']], note: t.mode !== 'car' && t.from !== t.pref ? '「交通＋宿」のセットで予約した場合は、ここもチェックしてOK' : ''});
+  if (n) L.push({key: 'stay', title: `宿（${stayLabels(t.stayArea)}・${n}泊）`, links: [['楽天トラベルで宿をさがす', 'https://travel.rakuten.co.jp/', `${fullName(t.pref)}の宿一覧。エリアは「${t.stayArea}」`], ['じゃらんで宿をさがす', 'https://www.jalan.net/', '温泉宿・旅館に強い']], note: t.mode !== 'car' && t.from !== t.pref ? '「交通＋宿」のセットで予約した場合は、ここもチェックしてOK' : ''});
   L.push({key: 'play', title: '体験・チケット（必要なら）', links: [['アソビューで体験をさがす', 'https://www.asoview.com/', 'デートの体験・入場チケット']]});
   return L;
 }
@@ -1306,6 +1366,13 @@ function stopRow(t, s, di) {
       ${di > 0 ? `<button class="mini" type="button" data-mv="${esc(s.id)}|prev">前の日へ</button>` : ''}${di < t.days.length - 1 ? `<button class="mini" type="button" data-mv="${esc(s.id)}|next">次の日へ</button>` : ''}
       <button class="mini del" type="button" data-mv="${esc(s.id)}|del">消す</button></div></li>`;
 }
+function candChips(t, d, di, cands) {
+  const car = localCar({mode: t.mode}, t.pref), lim = car ? 70 : 25;
+  const g = (d.stops.filter(s => s.geo).pop() || {}).geo || CAPITAL[t.pref];
+  return cands.map(c => { const cg = geoOf(c), km0 = cg ? Math.round(kmLL(g, cg)) : null, far = km0 !== null && km0 > lim;
+    return [km0 === null ? 9999 : km0, `<button class="chip${far ? ' far' : ''}" type="button" data-addcand="${di}|${esc(c.name)}|${esc(c.kind)}">${esc(c.name)}${km0 !== null ? `<small> 約${km0}km${far ? '・遠い' : ''}</small>` : ''}</button>`]; })
+    .sort((x, y) => x[0] - y[0]).map(x => x[1]).join('');
+}
 function renderEditor(t) {
   const items = bookItems(t), done = items.filter(i => t.books[i.key]).length, n = t.days.length - 1;
   const used = new Set(t.days.flatMap(d => d.stops.map(s => clean(s.name.replace(/^(昼|夜)ごはん：/, '')))));
@@ -1320,11 +1387,11 @@ function renderEditor(t) {
       ${items.map(i => `<div class="bk${t.books[i.key] ? ' ok' : ''}"><label class="bkchk"><input type="checkbox" data-bk="${i.key}"${t.books[i.key] ? ' checked' : ''}> <b>${esc(i.title)}</b><span class="small">${t.books[i.key] ? '予約した' : 'まだ'}</span></label>
         <div class="books">${i.links.map(l => bookLink(t, l)).join('')}</div>${i.note ? `<p class="small">${esc(i.note)}</p>` : ''}</div>`).join('')}
       <p class="small">楽天トラベルへのリンクには広告（アフィリエイト）が含まれます。</p></section>
-    <section class="blk"><h3>旅のしおり</h3><p class="small" style="margin-top:-6px">回る順番は提案です。地図で位置を確かめて、ふたりに合わせて組みかえてください。時間・名前・メモは直接書きかえられます。順番は ↑↓、日をまたぐ移動は「前の日へ／次の日へ」。</p>
+    <section class="blk"><h3>旅のしおり</h3><p class="small" style="margin-top:-6px">近い場所どうしで1日を組んでいます。候補には今の場所からの距離が出るので、遠いものは別の日に入れるのがおすすめ。時間・名前・メモは直接書きかえられます。順番は ↑↓、日をまたぐ移動は「前の日へ／次の日へ」。</p>
       <div class="days">${t.days.map((d, di) => `<div class="day"><h4>${di + 1}日目 <span class="small">${esc(dayLabel(t.start, di))}</span></h4>
         <ol class="stops">${d.stops.map(s => stopRow(t, s, di)).join('')}</ol>
         <div class="addrow"><input data-newstop="${di}" placeholder="予定を追加（例：○○カフェ、ホテルで休憩）" maxlength="60"><button class="ghost" type="button" data-addstop="${di}">追加</button></div>
-        ${cands.length ? `<div class="cands"><span class="small">候補から追加：</span>${cands.map(c => `<button class="chip" type="button" data-addcand="${di}|${esc(c.name)}|${esc(c.kind)}">${esc(c.name)}</button>`).join('')}</div>` : ''}</div>`).join('')}</div>
+        ${cands.length ? `<div class="cands"><span class="small">候補から追加：</span>${candChips(t, d, di, cands)}</div>` : ''}</div>`).join('')}</div>
       <div class="btnrow"><button class="ghost" type="button" data-addday>＋ 1日ふやす</button>${n > 0 ? '<button class="ghost" type="button" data-delday>最終日をけずる</button>' : ''}<button class="ghost" type="button" data-tshare>しおりをLINE用にコピー</button></div></section>
     <section class="blk"><div class="wip"><h3 style="margin-top:0">旅が終わったら</h3><p style="margin:0 0 10px">写真・ひとこと・評価を残して、ふたりのアルバムにできます。日本地図とレベルにも反映されます。</p>
       <button class="cta" type="button" data-tdone>思い出アルバムにする</button></div>
@@ -1381,7 +1448,7 @@ async function shrink(file) {
 function toMemories(t) {
   const ym = (t.start || today).slice(0, 7), n = t.days.length - 1;
   if (!logs.some(l => l.id === 't' + t.id)) logs.push({id: 't' + t.id, pref: t.pref, place: t.title, kind: '観光・デート', ym, heart: 3, memo: t.memo || ''});
-  if (n && !logs.some(l => l.id === 'ts' + t.id)) logs.push({id: 'ts' + t.id, pref: t.pref, place: stayLabel(t.stayArea), kind: 'ホテル・宿', ym, heart: 3, memo: ''});
+  if (n && !logs.some(l => l.id === 'ts' + t.id)) logs.push({id: 'ts' + t.id, pref: t.pref, place: stayLabels(t.stayArea), kind: 'ホテル・宿', ym, heart: 3, memo: ''});
   keep('futaripp-logs', logs); renderLog();
 }
 document.addEventListener('click', e => {
@@ -1413,10 +1480,10 @@ document.addEventListener('click', e => {
   const ac = tg.closest('[data-addcand]');
   if (ac) { const [di, name, kind] = ac.dataset.addcand.split('|'), c = pool(t.pref).find(x => x.name === name) || {}; const L = t.days[+di].stops;
     const pos = L.findIndex(s => s.kind === 'stay' || (s.kind === 'move' && +di > 0)), lastT = (L.filter(s => s.kind !== 'move' && s.kind !== 'stay').pop() || {}).time || '12:00';
-    L.splice(pos >= 0 ? pos : L.length, 0, {id: uid(), name: kind === 'food' ? `ごはん：${name}` : name, kind, time: fmtT(Number(lastT.slice(0, 2)) + 1.5), memo: '', desc: c.desc || '', url: c.url || ''});
+    L.splice(pos >= 0 ? pos : L.length, 0, {id: uid(), name: kind === 'food' ? `ごはん：${name}` : name, kind, time: fmtT(Number(lastT.slice(0, 2)) + 1.5), memo: '', desc: c.desc || '', url: c.url || '', geo: geoOf(c)});
     saveTrips(); renderTrips(); return; }
   if (tg.closest('[data-addday]')) { const last = t.days[t.days.length - 1], back = last.stops.filter(s => s.kind === 'move'); last.stops = last.stops.filter(s => s.kind !== 'move');
-    if (!last.stops.some(s => s.kind === 'stay')) last.stops.push({id: uid(), name: `宿：${stayLabel(t.stayArea)}にチェックイン`, kind: 'stay', time: '20:00', memo: '', desc: '', url: ''});
+    if (!last.stops.some(s => s.kind === 'stay')) last.stops.push({id: uid(), name: `宿：${stayLabel(String(t.stayArea).split('、').pop())}にチェックイン`, kind: 'stay', time: '20:00', memo: '', desc: '', url: ''});
     t.days.push({stops: [{id: uid(), name: `${fullName(t.pref)}の街歩き・自由時間`, kind: 'date', time: '10:00', memo: '', desc: '', url: ''}].concat(back)});
     t.per = (t.per || 0) + ({light: 11500, std: 20000, treat: 36000}[t.style] || 20000); saveTrips(); renderTrips(); return; }
   if (tg.closest('[data-delday]')) { if (t.days.length < 2) return; const gone = t.days.pop(), last = t.days[t.days.length - 1];
