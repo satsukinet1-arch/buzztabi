@@ -414,7 +414,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
   </form>
 </div>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 {
 // 公開リール：運営チームが厳選して追記（url, pref, cat, spot, note, account）
@@ -608,7 +608,7 @@ function partnerUrl(u, p) {
   if (u === 'https://travel.rakuten.co.jp/' && p && RT_SLUG[p]) u = `https://travel.rakuten.co.jp/yado/${RT_SLUG[p]}/`;
   return RK.affiliateId ? `https://hb.afl.rakuten.co.jp/hgc/${RK.affiliateId}/?pc=${encodeURIComponent(u)}&m=${encodeURIComponent(u)}` : u;
 }
-const partnerLink = ([t, u, s], p) => { const href = partnerUrl(u, p), ad = href !== u || href.includes('hb.afl.'); return `<a class="cta" href="${esc(href)}" rel="noopener${ad ? ' sponsored' : ''}">${esc(t)}<span>${esc(s)}</span></a>`; };
+const partnerLink = ([t, u, s], p) => { const href = partnerUrl(u, p), ad = href.includes('hb.afl.'); return `<a class="cta" href="${esc(href)}" rel="noopener${ad ? ' sponsored' : ''}">${esc(t)}<span>${esc(s)}</span></a>`; };
 const prefOptions = sel => ALL.map(p => `<option${p === sel ? ' selected' : ''}>${esc(p)}</option>`).join('');
 const today = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
 function renderPanel() {
