@@ -455,6 +455,10 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
   </form>
   <div id="planOut"></div>
 </div>
+<div class="sheet" id="recvSheet" role="dialog" aria-label="届いた旅プラン">
+  <div class="row"><h3 style="margin:0">旅プランが届きました</h3><button class="ghost" type="button" data-close>閉じる</button></div>
+  <div id="recvBody"></div>
+</div>
 <div class="sheet" id="logSheet" role="dialog" aria-label="旅を記録する">
   <div class="row"><h3 style="margin:0">ふたりの旅を記録</h3><button class="ghost" type="button" data-close>閉じる</button></div>
   <form id="logForm">
@@ -1392,7 +1396,8 @@ function renderEditor(t) {
         <ol class="stops">${d.stops.map(s => stopRow(t, s, di)).join('')}</ol>
         <div class="addrow"><input data-newstop="${di}" placeholder="予定を追加（例：○○カフェ、ホテルで休憩）" maxlength="60"><button class="ghost" type="button" data-addstop="${di}">追加</button></div>
         ${cands.length ? `<div class="cands"><span class="small">候補から追加：</span>${candChips(t, d, di, cands)}</div>` : ''}</div>`).join('')}</div>
-      <div class="btnrow"><button class="ghost" type="button" data-addday>＋ 1日ふやす</button>${n > 0 ? '<button class="ghost" type="button" data-delday>最終日をけずる</button>' : ''}<button class="ghost" type="button" data-tshare>しおりをLINE用にコピー</button></div></section>
+      <div class="btnrow"><button class="ghost" type="button" data-addday>＋ 1日ふやす</button>${n > 0 ? '<button class="ghost" type="button" data-delday>最終日をけずる</button>' : ''}<button class="ghost" type="button" data-tshare>しおりを文章でコピー</button></div>
+      <div class="wip" style="margin-top:14px"><b>恋人にプランを送る</b><p class="small" style="margin-top:2px">リンクを開くと、同じプランが相手のスマホにも入ります。直したら、もう一度送ると相手のプランも更新できます。</p><button class="cta" type="button" data-tlink style="margin-top:8px">プランのリンクを送る</button></div></section>
     <section class="blk"><div class="wip"><h3 style="margin-top:0">旅が終わったら</h3><p style="margin:0 0 10px">写真・ひとこと・評価を残して、ふたりのアルバムにできます。日本地図とレベルにも反映されます。</p>
       <button class="cta" type="button" data-tdone>思い出アルバムにする</button></div>
       <button class="ghost" type="button" data-tdel style="margin-top:14px">このプランを消す</button></section>`;
@@ -1509,6 +1514,58 @@ document.addEventListener('change', e => {
   }
 });
 renderTrips();
+
+/* ---------- プランをリンクで送る（サーバーなし：URLの中にプランを入れる） ---------- */
+const b64u = bytes => { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = str => { const s = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+async function packTrip(t) {
+  const slim = {v: 1, src: t.src || t.id, title: t.title, pref: t.pref, from: t.from, start: t.start, party: t.party, mode: t.mode, modeLabel: t.modeLabel, moveH: t.moveH, style: t.style, stayArea: t.stayArea, per: t.per, seed: t.seed,
+    days: t.days.map(d => d.stops.map(s => [s.time, s.name, s.kind, s.memo || '', s.url || '', s.geo || 0]))};
+  const raw = new TextEncoder().encode(JSON.stringify(slim));
+  if (window.CompressionStream) { const buf = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + b64u(new Uint8Array(buf)); }
+  return 'j' + b64u(raw);
+}
+async function unpackTrip(code) {
+  let bytes = unb64u(code.slice(1));
+  if (code[0] === 'z') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  const o = JSON.parse(new TextDecoder().decode(bytes));
+  if (!o || o.v !== 1 || !ALL.includes(o.pref) || !Array.isArray(o.days)) throw new Error('bad');
+  const str = (v, n) => String(v ?? '').slice(0, n);
+  return {id: uid(), src: str(o.src, 40), title: str(o.title, 40), pref: o.pref, from: ALL.includes(o.from) ? o.from : o.pref, start: /^\d{4}-\d{2}-\d{2}$/.test(o.start) ? o.start : today,
+    party: Math.max(1, Math.min(20, Number(o.party) || 2)), mode: ['rail', 'car', 'air'].includes(o.mode) ? o.mode : 'rail', modeLabel: str(o.modeLabel, 20), moveH: Number(o.moveH) || 1, style: str(o.style, 10),
+    stayArea: str(o.stayArea, 120), per: Number(o.per) || 0, seed: str(o.seed, 60), books: {}, status: 'plan', created: Date.now(), shared: true,
+    days: o.days.slice(0, 10).map(d => ({stops: (Array.isArray(d) ? d : []).slice(0, 30).map(a => ({id: uid(), time: /^\d{2}:\d{2}$/.test(a[0]) ? a[0] : '10:00', name: str(a[1], 60), kind: ['move', 'date', 'food', 'stay'].includes(a[2]) ? a[2] : 'date', memo: str(a[3], 120), url: /^https:\/\/www\.instagram\.com\//.test(a[4] || '') ? a[4] : '', desc: '', geo: Array.isArray(a[5]) ? a[5].slice(0, 2).map(Number) : null}))}))};
+}
+async function sharePlan(btn, t) {
+  try {
+    if (!t.src) { t.src = t.id; saveTrips(); }
+    const url = `https://buzz-tabi.com/#plan=${await packTrip(t)}`;
+    const text = `旅プランを作ったよ！\n【${t.title}】\n下のリンクを開くと、同じプランがスマホに入るよ\n${url}`;
+    if (navigator.share && /iPhone|Android/i.test(navigator.userAgent)) { await navigator.share({title: t.title, text}); btn.textContent = '送りました'; return; }
+    await navigator.clipboard.writeText(text); btn.textContent = 'コピーしました。LINEに貼って送れます';
+  } catch (e) { if (e && e.name === 'AbortError') return; btn.textContent = 'うまく作れませんでした'; }
+}
+async function receivePlan() {
+  const m = location.hash.match(/^#plan=([A-Za-z0-9_-]+)$/); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  let t; try { t = await unpackTrip(m[1]); } catch (e) { alert('プランのリンクを読み込めませんでした。リンクが途中で切れていないか確認してください'); return; }
+  const same = trips.find(x => x.src && x.src === t.src && x.status !== 'done');
+  $('recvBody').innerHTML = `<div class="cond"><b>${esc(t.title)}</b><span class="small">${esc(fullName(t.from))} → ${esc(fullName(t.pref))} ・ ${esc(t.modeLabel)} ・ ${nightsLabel(t.days.length - 1)} ・ ${esc(dayLabel(t.start, 0))}出発</span></div>
+    <ol class="pmini">${t.days.map((d, i) => `<li><b>${i + 1}日目</b> ${d.stops.filter(s => s.kind !== 'move').map(s => esc(s.name)).slice(0, 4).join(' → ')}</li>`).join('')}</ol>
+    <div class="btnrow">${same ? `<button class="cta" type="button" data-recv="update">届いた内容で今のプランを更新</button><button class="ghost" type="button" data-recv="new">別のプランとして保存</button>` : '<button class="cta" type="button" data-recv="new">このプランを保存する</button>'}<button class="ghost" type="button" data-close>保存しない</button></div>
+    ${same ? '<p class="small">同じプランがこのスマホにもあります。更新すると、予約チェックはそのままで、しおりの中身が届いた内容になります。</p>' : ''}`;
+  receivePlan.t = t; receivePlan.same = same; open('recvSheet');
+}
+document.addEventListener('click', e => {
+  const rv = e.target.closest('[data-recv]'); if (!rv) return;
+  const t = receivePlan.t, same = receivePlan.same; if (!t) return;
+  if (rv.dataset.recv === 'update' && same) { Object.assign(same, {title: t.title, start: t.start, party: t.party, days: t.days, stayArea: t.stayArea, per: t.per}); state.trip = same.id; }
+  else { trips.unshift(t); state.trip = t.id; }
+  saveTrips(); $('recvSheet').classList.remove('on'); renderTrips(); go('trip');
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-tlink]'); if (!b) return; const t = curTrip(); if (t) sharePlan(b, t); });
+window.addEventListener('hashchange', receivePlan);
+receivePlan();
 
 const sc = document.createElement('script');
 sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
