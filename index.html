@@ -383,10 +383,10 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 
 <section class="sec" id="trip" style="background:var(--peach)"><div class="wrap">
   <h2>ふたりの旅プラン</h2>
-  <p class="sub" style="margin-top:-8px">いいなと思ったリールを「まねする」と、住んでいる場所や日数に合わせたプランを3つ提案。選んだら予約・当日のしおり・思い出アルバムまでここで完結</p>
+  <p class="sub" style="margin-top:-8px">いいなと思ったリールを「まねする」と、住んでいる場所や日数に合わせたプランを3つ提案。選んだら予約・当日の予定表・思い出アルバムまでここで完結</p>
   <button class="cta" type="button" id="newPlan" style="width:100%;margin-bottom:16px">＋ 旅プランをつくる</button>
   <div id="tripBody"></div>
-  <p class="small">プランと写真はこの端末（ブラウザ）の中だけに保存されます。恋人にはしおりをLINEで送って共有できます。</p>
+  <p class="small">プランと写真はこの端末（ブラウザ）の中だけに保存されます。恋人にはプランのリンクをLINEで送って共有できます。</p>
 </div></section>
 
 <section class="sec" id="log"><div class="wrap">
@@ -1152,7 +1152,7 @@ document.addEventListener('click', e => {
   const dl = t.closest('[data-dellog]'); if (dl) { logs = logs.filter(l => l.id !== dl.dataset.dellog); keep('futaripp-logs', logs); renderLog(); renderPage(); }
 });
 
-/* ===================== 旅プラン：まねする → 提案 → 予約 → しおり → 思い出 ===================== */
+/* ===================== 旅プラン：まねする → 提案 → 予約 → 予定表 → 思い出 ===================== */
 let me = load('buzztabi-me', {home: '', party: 2});
 let trips = load('buzztabi-trips', []);
 const saveTrips = () => keep('buzztabi-trips', trips);
@@ -1391,12 +1391,12 @@ function renderEditor(t) {
       ${items.map(i => `<div class="bk${t.books[i.key] ? ' ok' : ''}"><label class="bkchk"><input type="checkbox" data-bk="${i.key}"${t.books[i.key] ? ' checked' : ''}> <b>${esc(i.title)}</b><span class="small">${t.books[i.key] ? '予約した' : 'まだ'}</span></label>
         <div class="books">${i.links.map(l => bookLink(t, l)).join('')}</div>${i.note ? `<p class="small">${esc(i.note)}</p>` : ''}</div>`).join('')}
       <p class="small">楽天トラベルへのリンクには広告（アフィリエイト）が含まれます。</p></section>
-    <section class="blk"><h3>旅のしおり</h3><p class="small" style="margin-top:-6px">近い場所どうしで1日を組んでいます。候補には今の場所からの距離が出るので、遠いものは別の日に入れるのがおすすめ。時間・名前・メモは直接書きかえられます。順番は ↑↓、日をまたぐ移動は「前の日へ／次の日へ」。</p>
+    <section class="blk"><h3>旅の予定表</h3><p class="small" style="margin-top:-6px">近い場所どうしで1日を組んでいます。候補には今の場所からの距離が出るので、遠いものは別の日に入れるのがおすすめ。時間・名前・メモは直接書きかえられます。順番は ↑↓、日をまたぐ移動は「前の日へ／次の日へ」。</p>
       <div class="days">${t.days.map((d, di) => `<div class="day"><h4>${di + 1}日目 <span class="small">${esc(dayLabel(t.start, di))}</span></h4>
         <ol class="stops">${d.stops.map(s => stopRow(t, s, di)).join('')}</ol>
         <div class="addrow"><input data-newstop="${di}" placeholder="予定を追加（例：○○カフェ、ホテルで休憩）" maxlength="60"><button class="ghost" type="button" data-addstop="${di}">追加</button></div>
         ${cands.length ? `<div class="cands"><span class="small">候補から追加：</span>${candChips(t, d, di, cands)}</div>` : ''}</div>`).join('')}</div>
-      <div class="btnrow"><button class="ghost" type="button" data-addday>＋ 1日ふやす</button>${n > 0 ? '<button class="ghost" type="button" data-delday>最終日をけずる</button>' : ''}<button class="ghost" type="button" data-tshare>しおりを文章でコピー</button></div>
+      <div class="btnrow"><button class="ghost" type="button" data-addday>＋ 1日ふやす</button>${n > 0 ? '<button class="ghost" type="button" data-delday>最終日をけずる</button>' : ''}<button class="ghost" type="button" data-tshare>予定表を文章でコピー</button></div>
       <div class="wip" style="margin-top:14px"><b>恋人にプランを送る</b><p class="small" style="margin-top:2px">リンクを開くと、同じプランが相手のスマホにも入ります。直したら、もう一度送ると相手のプランも更新できます。</p><button class="cta" type="button" data-tlink style="margin-top:8px">プランのリンクを送る</button></div></section>
     <section class="blk"><div class="wip"><h3 style="margin-top:0">旅が終わったら</h3><p style="margin:0 0 10px">写真・ひとこと・評価を残して、ふたりのアルバムにできます。日本地図とレベルにも反映されます。</p>
       <button class="cta" type="button" data-tdone>思い出アルバムにする</button></div>
@@ -1405,7 +1405,7 @@ function renderEditor(t) {
 function renderAlbum(t) {
   const photos = t.days.flatMap(d => d.stops).filter(s => s.photo), cover = photos[0];
   const rated = t.days.flatMap(d => d.stops).filter(s => s.rate), avg = rated.length ? Math.round(rated.reduce((a, s) => a + s.rate, 0) / rated.length) : 0;
-  return `<div class="trip-head"><button class="ghost" type="button" data-tback>← 旅プラン一覧</button><button class="ghost" type="button" data-treopen>しおりにもどす</button></div>
+  return `<div class="trip-head"><button class="ghost" type="button" data-tback>← 旅プラン一覧</button><button class="ghost" type="button" data-treopen>予定表にもどす</button></div>
     <div class="album-cover">${cover ? `<img data-photo="${esc(cover.photo)}" alt="">` : '<div class="noimg"></div>'}<div class="ac-txt"><b>${esc(t.title)}</b><span>${esc(t.start ? t.start.replace(/-/g, '.') : '')} ・ ${esc(fullName(t.pref))} ・ ${nightsLabel(t.days.length - 1)}</span>${avg ? `<span class="hearts">${'★'.repeat(avg)}${'☆'.repeat(5 - avg)}</span>` : ''}</div></div>
     <label class="tlabel">旅のひとこと<input value="${esc(t.memo || '')}" data-tf="memo" placeholder="例：はじめての北海道。夜景がきれいすぎた" maxlength="80"></label>
     ${t.days.map((d, di) => `<section class="blk"><h3>${di + 1}日目 <span class="small">${esc(dayLabel(t.start, di))}</span></h3><div class="tl">${d.stops.filter(s => s.kind !== 'move').map(s => `<article class="mem">
@@ -1553,7 +1553,7 @@ async function receivePlan() {
   $('recvBody').innerHTML = `<div class="cond"><b>${esc(t.title)}</b><span class="small">${esc(fullName(t.from))} → ${esc(fullName(t.pref))} ・ ${esc(t.modeLabel)} ・ ${nightsLabel(t.days.length - 1)} ・ ${esc(dayLabel(t.start, 0))}出発</span></div>
     <ol class="pmini">${t.days.map((d, i) => `<li><b>${i + 1}日目</b> ${d.stops.filter(s => s.kind !== 'move').map(s => esc(s.name)).slice(0, 4).join(' → ')}</li>`).join('')}</ol>
     <div class="btnrow">${same ? `<button class="cta" type="button" data-recv="update">届いた内容で今のプランを更新</button><button class="ghost" type="button" data-recv="new">別のプランとして保存</button>` : '<button class="cta" type="button" data-recv="new">このプランを保存する</button>'}<button class="ghost" type="button" data-close>保存しない</button></div>
-    ${same ? '<p class="small">同じプランがこのスマホにもあります。更新すると、予約チェックはそのままで、しおりの中身が届いた内容になります。</p>' : ''}`;
+    ${same ? '<p class="small">同じプランがこのスマホにもあります。更新すると、予約チェックはそのままで、予定表の中身が届いた内容になります。</p>' : ''}`;
   receivePlan.t = t; receivePlan.same = same; open('recvSheet');
 }
 document.addEventListener('click', e => {
