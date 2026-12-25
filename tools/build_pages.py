@@ -90,8 +90,11 @@ def page(p, g, reels, prefs, access, plans):
         (f'{fp}で雨の日のデートは？', '、'.join(f'{a}（{b}）' for a, b in g['rainy'][:3]) + 'など、屋内で楽しめる場所があります。'),
     ]
     faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
-    toc = [('spots', '定番デートスポット'), ('reels', '話題のリール'), ('course', 'モデルコース'), ('access', 'アクセスと交通費の目安'), ('plans', '自動プランの例'), ('food', 'ご当地グルメ'), ('stay', '泊まるエリア'), ('season', '月ごとの見どころ'), ('tips', '失敗しないコツ'), ('faq', 'よくある質問')]
+    toc = [('spots', '定番デートスポット'), ('islands', '島めぐり'), ('reels', '話題のリール'), ('course', 'モデルコース'), ('access', 'アクセスと交通費の目安'), ('plans', '自動プランの例'), ('food', 'ご当地グルメ'), ('stay', '泊まるエリア'), ('season', '月ごとの見どころ'), ('tips', '失敗しないコツ'), ('faq', 'よくある質問')]
     if not reels: toc = [t for t in toc if t[0] != 'reels']
+    if not g.get('islands'): toc = [t for t in toc if t[0] != 'islands']
+    else: faq.append((f'{fp}でカップルにおすすめの島は？', '、'.join(f'{a}（{b}）' for a, b in g['islands'][:3]) + 'などがあります。'))
+    faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     toc_html = '<nav class="toc"><b>このページの内容</b><ol>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc) + '</ol></nav>'
     ld = [
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -123,6 +126,7 @@ def page(p, g, reels, prefs, access, plans):
 {toc_html}
 <h2 id="spots">{e(fp)}の定番デートスポット</h2><ol class="spots">{li(g["date"])}</ol>
 
+{f'<h2 id="islands">{e(fp)}の島めぐり</h2><p class="note">船や橋で渡れる島々。日帰りでも、島に泊まってゆっくり過ごすのもおすすめです。船の時刻は事前に確認してください。</p><ul class="list">' + li(g['islands']) + '</ul>' if g.get('islands') else ''}
 {f'<h2 id="reels">Instagramで話題の{e(fp)}のリール</h2><p class="note">実際に投稿されて人気になったリールを、ジャンル別に集めました。投稿者の方の作品はInstagramでご覧ください。</p>' + reel_html if reel_html else ''}
 
 <h2 id="course">モデルコース：{e(course["name"])}</h2>{days}<p class="note">{e(course.get("note", ""))}</p>
