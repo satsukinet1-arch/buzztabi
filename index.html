@@ -447,6 +447,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 <div class="sheet" id="planSheet" role="dialog" aria-label="旅プランをつくる">
   <div class="row"><h3 style="margin:0">旅プランをつくる</h3><button class="ghost" type="button" data-close>閉じる</button></div>
   <div id="planSeed"></div>
+  <div id="planCombo"></div>
   <form id="planForm" class="form pform">
     <label>行き先<select name="to"></select></label>
     <label>出発地（住んでいる県）<select name="from"></select></label>
@@ -540,7 +541,7 @@ const REELS = [
   {"pref": "福岡", "cat": "food", "spot": "博多もつ鍋 前田屋 総本店", "note": "福岡に来たら食べたい、人気のもつ鍋専門店。基本は予約がおすすめ", "url": "https://www.instagram.com/reel/DcLJPl4Sz9A/", "account": "masaki.gurume"},
   {"pref": "福岡", "cat": "food", "spot": "福岡の屋台はしご", "note": "中洲・天神・長浜の屋台で、夜風にあたりながら飲み歩き", "url": "https://www.instagram.com/reel/Dc3WDB6h_FV/", "account": "ayatabi.log"},
   {"pref": "福岡", "cat": "food", "spot": "だんごあん（朝倉市・秋月）", "note": "自然に囲まれた古民家で食事ができる人気店。行列ができることも", "url": "https://www.instagram.com/reel/DYrRci0hNnv/", "account": "mi_suke_trip"},
-  {"pref": "福岡", "cat": "cafe", "spot": "森のカフェ 緑の詩", "note": "森の自然に溶け込むような、緑に囲まれたカフェ", "url": "https://www.instagram.com/reel/DditsvGRS0X/", "account": "wata_living"},
+  {"pref": "福岡", "cat": "cafe", "spot": "森のカフェ 緑の詩", "note": "糸島・白糸の滝の近く、体験型農園「白糸の森」の中にあるツリーハウスのカフェ（車が便利）", "url": "https://www.instagram.com/reel/DditsvGRS0X/", "account": "wata_living"},
   {"pref": "福岡", "cat": "cafe", "spot": "花カフェ Kokia（北九州）", "note": "お花に囲まれた空間で、あまおうのスイーツが楽しめるカフェ", "url": "https://www.instagram.com/reel/DUfoMoEkl8n/", "account": "chippachapus"},
   {"pref": "福岡", "cat": "cafe", "spot": "カフェスタンド10.8（久留米）", "note": "ふわふわの大福パンケーキが人気。西鉄久留米駅の近く", "url": "https://www.instagram.com/reel/DghXGD7NCBa/", "account": "gourmet_uni_japan"},
   {"pref": "福岡", "cat": "stay", "spot": "玄海旅館（宗像）", "note": "海を望む客室露天風呂。縁日やバーなど無料のお楽しみが多い宿（PR投稿）", "url": "https://www.instagram.com/reel/DXRxKqcEsCp/", "account": "travel_lifeman"},
@@ -559,7 +560,7 @@ const REELS = [
   {"pref": "兵庫", "cat": "cafe", "spot": "摩耶山・掬星台の夜景", "note": "宝石を散らしたような神戸の夜景。冬は空気が澄んでさらにきれい", "url": "https://www.instagram.com/reel/DDmYCFPyfQ2/", "account": "achadayoo_"},
   {"pref": "兵庫", "cat": "cafe", "spot": "ビーナスブリッジ", "note": "神戸の街を見下ろす無料の夜景スポット。三宮から市バスと徒歩で", "url": "https://www.instagram.com/reel/Db2xDwohkQm/", "account": "films_pindy"},
   {"pref": "香川", "cat": "view", "spot": "高屋神社（天空の鳥居）", "note": "観音寺市・稲積山の山頂にある神社。鳥居の向こうに瀬戸内海と街並みが広がる", "url": "https://www.instagram.com/reel/DbzrWXiSAgg/", "account": "hay4te.s7"},
-  {"pref": "香川", "cat": "view", "spot": "海へ飛び込む道", "note": "海に向かってまっすぐ下っていくように見える、香川の海沿いの坂道", "url": "https://www.instagram.com/reel/Dc5FL7tpa6U/", "account": "daiki_tabinoyoin"},
+  {"pref": "香川", "cat": "view", "spot": "豊島・海へ飛び込む道", "note": "豊島の唐櫃港から豊島美術館へ向かう県道。棚田の先に瀬戸内海へ飛び込むような坂道が続く（レンタサイクルで約10分）", "url": "https://www.instagram.com/reel/Dc5FL7tpa6U/", "account": "daiki_tabinoyoin"},
   {"pref": "愛媛", "cat": "view", "spot": "下灘駅", "note": "ホームの目の前に海が広がる駅。のんびりした列車と夕暮れの景色が人気", "url": "https://www.instagram.com/reel/C16wRa4veWw/", "account": "kenken_photo"},
   {"pref": "愛媛", "cat": "stay", "spot": "道後温泉本館", "note": "明治時代に建てられた木造三層の温泉。夕方から夜の明かりがともる姿が美しい", "url": "https://www.instagram.com/reel/DYpACgjT0wD/", "account": "mytabi_travel"},
   {"pref": "高知", "cat": "view", "spot": "柏島の透明な海", "note": "船が宙に浮いて見えるほど透明な海。夏はシュノーケリングや海水浴でにぎわう", "url": "https://www.instagram.com/reel/DbX0fxlzaDC/", "account": "yuu_sonyphotos"},
@@ -2285,7 +2286,7 @@ function postCard(x) {
     : `<button class="media k${k}" type="button" data-view="${esc(x.id)}"><span class="pt">${esc(fullName(x.p))} ・ ${esc(kname)}</span><span class="ttl">${esc(x.name)}</span><span class="play">続けて見る</span></button>`;
   return `<article class="post"><header><span class="av">${esc(x.p.slice(0, 1))}</span><div><b>${x.acc ? esc(x.acc) : 'バズたび厳選'}</b><small>${esc(fullName(x.p))} ・ ${esc(kname)}</small></div></header>
     ${media}
-    <div class="acts">${wantBtnP(x.p, x.name, kname)}<button type="button" data-copy="${esc(x.id)}">まねする</button><button type="button" data-share="${esc(x.id)}">送る</button><button class="more" type="button" data-spot="${esc(x.id)}">詳しく</button></div>
+    <div class="acts">${wantBtnP(x.p, x.name, kname)}<button type="button" data-copy="${esc(x.id)}">まねする</button>${x.kind !== 'season' && spotGeo(x.p, x.name) ? `<button type="button" data-spot="${esc(x.id)}">＋近くと組み合わせ</button>` : ''}<button type="button" data-share="${esc(x.id)}">送る</button><button class="more" type="button" data-spot="${esc(x.id)}">詳しく</button></div>
     ${x.desc ? `<p class="cap"><b>${esc(x.name)}</b>${esc(x.desc)}</p>` : ''}
     <div class="htags">${x.tags.map(t => `<a href="${tagUrl(t)}" rel="noopener">#${esc(t)}</a>`).join('')}</div>
     <div class="pcta">${bookCta(x)}</div></article>`;
@@ -2303,6 +2304,13 @@ function renderFeed() {
   $('feed').innerHTML = list.map(postCard).join('');
   if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
 }
+function comboBox(x) {
+  const ns = nearbyCombos(x); if (!ns.length) return '';
+  const KL = {date: '見どころ', food: 'グルメ', stay: '宿・温泉', rainy: '雨の日もOK'};
+  return `<div class="cond" style="margin-top:14px"><b>近くでいっしょに行ける</b><p class="small" style="margin:2px 0 6px">チェックして「この組み合わせでプランを作る」を押すと、${esc(x.name)}と合わせて回れるプランを組みます。</p>
+    ${ns.map(o => `<label class="small" style="display:block;margin:6px 0"><input type="checkbox" name="near" value="${esc(o.i.id)}"> <b>${esc(o.i.name)}</b> <span style="color:var(--mute)">${KL[o.i.kind] || ''}・${o.i.p !== x.p ? esc(fullName(o.i.p)) + '・' : ''}車で約${driveMin(o.km)}分${o.i.url ? '・リールあり' : ''}</span></label>`).join('')}
+    <button class="cta" type="button" data-combo="${esc(x.id)}" style="width:100%;margin-top:6px">この組み合わせでプランを作る</button></div>`;
+}
 function openSpot(id) {
   const x = feedItems().find(i => i.id === id); if (!x) return;
   const g = GUIDE[x.p], [kname] = KINDS_FEED[x.kind];
@@ -2313,7 +2321,7 @@ function openSpot(id) {
       <a class="ghost" href="${x.url ? esc(x.url) : tagUrl(x.tags[0])}" rel="noopener">Instagramでリールを見る</a>
       <button class="ghost" type="button" data-book="${esc(x.p)}">${esc(fullName(x.p))}の宿・空室を見る</button>
       <button class="ghost" type="button" data-guide="${esc(x.p)}">${esc(fullName(x.p))}のデート・グルメ・コツ</button>
-      <div class="acts" style="padding:0">${wantBtnP(x.p, x.name, kname)}</div></div></div>`;
+      <div class="acts" style="padding:0">${wantBtnP(x.p, x.name, kname)}</div></div>${comboBox(x)}</div>`;
   open('spotSheet');
 }
 document.addEventListener('click', e => {
@@ -2525,7 +2533,7 @@ function moves(from, to, party) {
 const SEASONAL = [[/川床/, [5,6,7,8,9]], [/クリスマス/, [11,12]], [/イルミネーション|ライトアップ/, [11,12,1,2]], [/桜|花見/, [3,4]], [/紅葉/, [10,11,12]], [/花火/, [7,8]], [/氷濤|流氷|雪まつり|雪見/, [12,1,2,3]], [/アイスリンク|スケート/, [12,1,2]], [/雪吊り/, [12,1,2]], [/光のページェント/, [12]], [/御釜/, [5,6,7,8,9,10]], [/（夏）/, [6,7,8]], [/ラベンダー|花畑/, [6,7,8]], [/海水浴|ナイトプール/, [7,8,9]]];
 /* 旅行者が最初に着く場所（県庁所在地と違う県だけ） */
 /* 船で渡る島（同じ島どうしは船なし） */
-const ISLES = [['宮島', /宮島(?!口)|厳島|弥山/], ['大久野島', /大久野島/], ['五島', /五島/], ['田代島', /田代島/], ['直島', /直島|地中美術館/], ['豊島', /豊島/], ['小豆島', /小豆島|エンジェルロード/], ['柏島', /柏島/], ['宮古島', /宮古島/], ['石垣島', /石垣島/], ['伊豆大島', /伊豆大島/], ['神津島', /神津島/]];
+const ISLES = [['壱岐', /壱岐|辰の島|辰ノ島/], ['宮島', /宮島(?!口)|厳島|弥山/], ['大久野島', /大久野島/], ['五島', /五島/], ['田代島', /田代島/], ['直島', /直島|地中美術館/], ['豊島', /豊島/], ['小豆島', /小豆島|エンジェルロード/], ['柏島', /柏島/], ['宮古島', /宮古島/], ['石垣島', /石垣島/], ['伊豆大島', /伊豆大島/], ['神津島', /神津島/]];
 const ISL_RE = new RegExp(ISLES.map(([, r]) => r.source).join('|'));
 const sameIsle = (a, b) => ISLES.some(([, r]) => r.test(a) && r.test(b));
 /* 新幹線から特急に乗り継ぐなど、距離より時間がかかる行き先（時間） */
@@ -2550,6 +2558,7 @@ const STYLES = [
 ];
 /* スポットのおおよその位置（市区町村レベル）。距離の離れすぎた組み合わせを避けるために使う */
 const GEO = {
+  '森のカフェ 緑の詩': [33.5050, 130.1770], '豊島・海へ飛び込む道': [34.4905, 134.0745], '壱岐・辰の島クルーズ': [33.8560, 129.7120],
   '宮島・厳島神社の大鳥居':[34.2959,132.3199],'干潮の大鳥居と宮島の鹿':[34.2959,132.3199],'松島の島めぐり':[38.3700,141.0620],'白川郷の合掌造り集落（夏）':[36.2580,136.9060],'白川郷ライトアップ':[36.2580,136.9060],
   '宮島・厳島神社':[34.2959,132.3199],'弥山':[34.2790,132.3190],'平和記念公園・原爆ドーム':[34.3940,132.4535],'尾道の千光寺と坂道':[34.4110,133.2040],'竹原の町並み':[34.3450,132.9060],'鞆の浦':[34.3830,133.3810],'広島平和記念資料館':[34.3916,132.4520],'大和ミュージアム':[34.2410,132.5560],'宮島水族館':[34.2930,132.3150],'広島の商店街':[34.3930,132.4590],
   '稲佐山の夜景':[32.7550,129.8510],'グラバー園と大浦天主堂':[32.7342,129.8696],'眼鏡橋':[32.7470,129.8800],'軍艦島クルーズ':[32.7446,129.8686],'ハウステンボス':[33.0850,129.7880],'九十九島':[33.1730,129.6900],'長崎原爆資料館':[32.7720,129.8640],'長崎ペンギン水族館':[32.7810,129.9330],'出島':[32.7440,129.8730],'浜町アーケード':[32.7440,129.8800],
@@ -2595,21 +2604,55 @@ const GEO = {
 /* どこでも食べられる名物（場所を決めずに、その日の近くで食べる） */
 const ANYWHERE = /^(ジンギスカン|スープカレー|味噌ラーメン|塩ラーメン|海鮮丼・ウニ|豚丼|カニ|もんじゃ焼き|江戸前寿司|天ぷら・天丼|ラーメン|食べ歩きスイーツ|湯豆腐|抹茶スイーツ|おばんざい|にしんそば|京都ラーメン|たこ焼き|お好み焼き|串カツ|豚まん|きつねうどん|博多ラーメン|もつ鍋|水炊き|明太子|屋台グルメ|沖縄そば|ゴーヤーチャンプルー|タコライス|ブルーシールアイス|海ぶどう|家系ラーメン|鎌倉の和スイーツ|静岡おでん|浜松餃子|うなぎ|桜えび・しらす|富士宮やきそば|信州そば|おやき|山賊焼き|りんご|野沢菜|海鮮丼|のどぐろ|金沢おでん|金沢カレー|神戸牛|明石焼き|神戸スイーツ|讃岐うどん|骨付鳥|小豆島のそうめん|鯛めし|じゃこ天|焼豚玉子飯|かつおのたたき|鍋焼きラーメン|徳島ラーメン|祖谷そば|フィッシュカツ|お好み焼き|牡蠣|尾道ラーメン|汁なし担担麺|ちゃんぽん|皿うどん|トルコライス|角煮まんじゅう|佐世保バーガー|牛タン|笹かまぼこ|松島の牡蠣|はらこ飯|飛騨牛|高山ラーメン|朴葉味噌|五平餅)$/;
 const geoOf = x => x && (x.geo || GEO[x.name]) || null;
+/* 組み合わせプラン用：場所の位置（宿はエリアの位置も使う） */
+const spotGeo = (p, name) => GEO[name] || (GUIDE[p] && GUIDE[p].stayGeo && GUIDE[p].stayGeo[name]) || null;
+const kindOf = k => /グルメ|food/.test(k) ? 'food' : /泊|宿|ホテル|stay/.test(k) ? 'stay' : 'date';
+const driveMin = km => Math.max(5, Math.round(km * 1.3 / 40 * 60 / 5) * 5);
+/* ある場所の近くで一緒に回れる場所（ほかの県も含む） */
+function nearbyCombos(x, max = 6) {
+  const g = spotGeo(x.p, x.name); if (!g) return [];
+  const seen = new Set([clean(x.name)]);
+  return feedItems().filter(i => i.kind !== 'season' && !/まとめ|\d+選|\d+泊/.test(i.name)).map(i => ({i, g: spotGeo(i.p, i.name)})).filter(o => o.g)
+    .map(o => ({...o, km: kmLL(g, o.g)})).filter(o => o.km <= 35 && !seen.has(clean(o.i.name)) && seen.add(clean(o.i.name)))
+    .sort((a, b) => (a.i.url ? 0 : 1) - (b.i.url ? 0 : 1) || a.km - b.km).slice(0, 40)
+    .sort((a, b) => a.km - b.km).reduce((acc, o) => { const n = acc.filter(a => a.i.kind === o.i.kind).length; if (n < 3 && acc.length < max) acc.push(o); return acc; }, []);
+}
+/* 行き先の近くにある「行きたい」リストの場所（県をまたいでもOK） */
+function comboCands(to) {
+  const base = GATE[to] || CAPITAL[to], out = [];
+  want.forEach(w => { const g = spotGeo(w.pref, w.name); if (w.pref === to) out.push({...w, geo: g, km: 0}); else if (g && base && kmLL(base, g) <= 90) out.push({...w, geo: g, km: Math.round(kmLL(base, g))}); });
+  ((planCtx && planCtx.combo) || []).forEach(c => { if (!out.some(o => o.name === c.name)) out.push({...c, km: c.pref === to ? 0 : Math.round(kmLL(base, c.geo || base))}); });
+  return out;
+}
+function renderCombo() {
+  const f = $('planForm'), to = f.to.value, seedN = planCtx && planCtx.seed ? planCtx.seed.name : '';
+  const cs = comboCands(to).filter(c => c.name !== seedN), pre = new Set(((planCtx && planCtx.combo) || []).map(c => c.name));
+  const auto = cs.filter(c => c.pref === to).length <= 6;
+  $('planCombo').innerHTML = cs.length ? `<div class="cond"><b>いっしょに回りたい場所</b><p class="small" style="margin:2px 0 6px">チェックした場所は必ずプランに入れて、回りきれる日数・順番に組み直します。</p>
+    ${cs.map((c, i) => `<label class="small" style="display:block;margin:4px 0"><input type="checkbox" name="cmb" value="${i}"${pre.has(c.name) || (auto && c.pref === to) ? ' checked' : ''}> ${esc(c.name)}<span style="color:var(--mute)">（${c.pref === to ? esc(fullName(c.pref)) : esc(fullName(c.pref)) + '・約' + c.km + 'km'}）</span></label>`).join('')}</div>` : '';
+  $('planCombo').dataset.list = JSON.stringify(cs);
+}
 const kmLL = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return 6371 * 2 * Math.asin(Math.sqrt(x)); };
 /* 現地での動き方：車（レンタカー含む）なら広め、電車・バスなら狭めに組む */
 const localCar = (mv, p) => mv.mode === 'car' || (mv.mode === 'air' && ['北海道', '沖縄'].includes(p));
-const hopH = (a, b, car) => { const d = kmLL(a, b) * 1.3; return d < 1.5 ? 0.2 : d / (car ? 45 : 30) + 0.25; };
+const hopH = (a, b, car) => { const d = kmLL(a, b) * 1.3; return d < 1.5 ? 0.2 : !car && d > 60 ? d / 65 + 0.6 : d / (car ? 45 : 30) + 0.25; };
 function schedule(o, st, mv, n) {
   const p = o.to, car = localCar(mv, p), HOP = car ? 70 : 25, entry = GATE[p] || CAPITAL[p];
   const mon = Number(String(o.start || '').slice(5, 7)) || nowMonth;
-  const P = pool(p).filter(x => inSeason(x.name, mon)).filter(x => !o.seed || clean(x.name).replace(/の/g, '') !== clean(o.seed.name).replace(/の/g, ''));
+  const MK = n => clean(n).replace(/の/g, ''), mustKeys = new Set([o.seed, ...(o.musts || [])].filter(Boolean).map(m => MK(m.name)));
+  const mk = [...mustKeys].filter(k => k.length >= 2), P = pool(p).filter(x => inSeason(x.name, mon)).filter(x => { const k = MK(x.name); return !mustKeys.has(k) && !mk.some(m => k.includes(m) || (k.length >= 2 && m.includes(k))); });
   const sights = P.filter(x => x.kind === 'date' && geoOf(x)), foodsAt = P.filter(x => x.kind === 'food' && geoOf(x)), foodsAny = P.filter(x => x.kind === 'food' && ANYWHERE.test(x.name));
   const SG = Object.fromEntries(stayAreas(p)), stayOpts = P.filter(x => x.kind === 'stay').map(x => geoOf(x) || !SG[x.name] ? x : {...x, geo: SG[x.name]}).filter(x => geoOf(x)).concat(stayAreas(p).filter(([nm, ll]) => ll && !P.some(x => x.name === nm)).map(([nm, ll]) => ({name: nm, kind: 'stay', geo: ll})));
-  const seed = o.seed ? {...o.seed, geo: geoOf(o.seed) || entry} : null;
+  const seed = o.seed ? {...o.seed, geo: geoOf(o.seed) || o.seed.geo || spotGeo(p, o.seed.name) || entry} : null;
+  const extra = (o.musts || []).filter(m => !seed || MK(m.name) !== MK(seed.name)).map(m => ({...m, geo: geoOf(m) || m.geo || spotGeo(m.pref || p, m.name) || entry}));
+  const allM = [seed, ...extra].filter(Boolean), stayM = allM.filter(m => m.kind === 'stay');
+  /* 「この温泉と組み合わせたい」：温泉地を選んだら、その温泉地に泊まる */
+  allM.filter(m => m.kind !== 'stay' && /温泉|湯/.test(m.name)).forEach(m => { const sg = GUIDE[m.pref || p] && GUIDE[m.pref || p].stayGeo; const k = sg && Object.keys(sg).find(n => n.includes(m.name.replace(/(街|の湯めぐり|本館)$/, '')) || m.name.includes(n.replace(/周辺|エリア/g, ''))); if (k && !stayM.some(x => x.name === k)) { stayM.push({name: k, kind: 'stay', geo: sg[k], onsen: m.name}); m.asStay = true; } });
+  let mLeft = allM.filter(m => m.kind !== 'stay' && !m.asStay);
   const used = new Set();
   const pickNear = (list, pos, lim, skip = 0) => { const c = list.filter(x => !used.has(x.name)).map(x => [x, kmLL(pos, geoOf(x))]).filter(([, d]) => d <= lim).sort((a, b) => a[1] - b[1]); const hit = c[Math.min(skip, c.length - 1)]; return hit ? hit[0] : null; };
   const chooseStay = pos => {
-    if (seed && seed.kind === 'stay') return seed;
+    if (stayM.length) return stayM[Math.min(stayNames.length, stayM.length - 1)];
     if (stayX && geoOf(stayX) && kmLL(pos, geoOf(stayX)) < 12) return stayX;
     const c = stayOpts.map(x => [x, kmLL(pos, geoOf(x))]).filter(([, d]) => d <= HOP * 1.2).sort((a, b) => a[1] - b[1]);
     const pref = st.key === 'treat' ? c.find(([x]) => /温泉|旅館|リゾート|宿|ヴィラ|御花/.test(x.name)) : null;
@@ -2618,7 +2661,7 @@ function schedule(o, st, mv, n) {
     return {name: `${near(curStops) || fullName(p)}の近く`, geo: pos};
   };
   const days = [], away = o.from !== p;
-  let posName = '', pos = entry, stayX = null, seedLeft = !!(seed && seed.kind !== 'stay'), curStops = [];
+  let posName = '', pos = entry, stayX = null, curStops = [];
   const stayNames = [];
   for (let d = 0; d <= n; d++) {
     const stops = [], last = d === n; curStops = stops;
@@ -2632,39 +2675,51 @@ function schedule(o, st, mv, n) {
     while (t + 1 <= end - (last ? hopH(pos, entry, car) : 0)) {
       if (!lunch && t > 14.5) lunch = true;
       if (!lunch && t >= 11.5) {
-        let f = seedLeft && seed.kind === 'food' && kmLL(pos, seed.geo) <= HOP * 3 ? seed : pickNear(foodsAt, pos, Math.min(HOP, 15));
-        if (f === seed) seedLeft = false;
+        const fm = mLeft.filter(m => m.kind === 'food' && kmLL(pos, m.geo) <= HOP * 3).sort((a, b) => kmLL(pos, a.geo) - kmLL(pos, b.geo))[0];
+        let f = fm || pickNear(foodsAt, pos, Math.min(HOP, 15));
+        if (fm) mLeft = mLeft.filter(m => m !== fm);
         if (!f) f = foodsAny.find(x => !used.has(x.name)) || null;
         if (f) { used.add(f.name); if (geoOf(f)) goTo(f); }
         add(f ? `昼ごはん：${f.name}` : `昼ごはん：近くのご当地グルメ`, 'food', f || {}); lunch = true; t += 1.1; continue;
       }
       if (cnt >= limit) break;
       let s = null;
-      if (seedLeft && seed.kind !== 'food') { s = seed; seedLeft = false; }
+      const onIsle = ISL_RE.test(posName), isl = n => onIsle && ISL_RE.test(n) && sameIsle(n, posName) ? 0 : 1;
+      const sm = mLeft.filter(m => m.kind !== 'food' && (t >= 16 || !NIGHT.test(m.name))).sort((a, b) => isl(a.name) - isl(b.name) || kmLL(pos, a.geo) - kmLL(pos, b.geo))[0];
+      /* 島にいるあいだは、同じ島の見どころを先に回ってから次の島へ */
+      const here = onIsle && (!sm || isl(sm.name)) ? sights.find(x => !used.has(x.name) && !isl(x.name) && geoOf(x) && kmLL(pos, geoOf(x)) <= 8 && (t >= 16 || !NIGHT.test(x.name))) : null;
+      if (here) s = here;
+      else if (sm) { s = sm; mLeft = mLeft.filter(m => m !== sm); }
       else { const sv0 = sights.filter(x => (t >= 16 || !NIGHT.test(x.name)) && (t < 11 || !/朝市/.test(x.name))), dry = sv0.filter(x => !x.rain); s = pickNear(dry, pos, HOP) || pickNear(sv0, pos, Math.min(HOP, 15)) || (d > 0 && !cnt && t < 11 ? pickNear(dry, pos, HOP * 3.2) : null); }
       if (!s) { if (!cnt) { add(`自由時間：近くを街歩き（行きたい場所を追加できます）`, 'date'); t += 1.5; cnt++; } break; }
       const sv = [t, pos, stops.length, posName]; used.add(s.name); goTo(s);
-      if (t + 1 > end && s !== seed) { [t, pos] = sv; stops.length = sv[2]; posName = sv[3]; used.delete(s.name); break; }
+      if (t + 1 > end && !allM.includes(s)) { [t, pos] = sv; stops.length = sv[2]; posName = sv[3]; used.delete(s.name); break; }
       add(s.name, s.kind === 'food' ? 'food' : 'date', s); t += 1.6; cnt++;
     }
-    if (seedLeft && last) { goTo(seed); add(seed.name, seed.kind === 'food' ? 'food' : 'date', seed); seedLeft = false; }
+    if (last && mLeft.length) { mLeft.slice().sort((a, b) => kmLL(pos, a.geo) - kmLL(pos, b.geo)).forEach(m => { goTo(m); add(m.name, m.kind === 'food' ? 'food' : 'date', m); t += 1; }); mLeft = []; }
     if (!last) {
       stayX = chooseStay(pos);
       const label = stayLabel(stayX.name);
       stayNames.push(stayX.name);
-      if (st.key === 'treat') { t = Math.max(t, 15.5); goTo(stayX, label); t = Math.max(t, 16); add(`宿：${label}にチェックイン`, 'stay', stayX); t = Math.max(t + 0.5, 18.5); add('夜ごはん：宿の夕食（記念日プランも確認）', 'food'); }
+      if (st.key === 'treat') { t = Math.max(t, 15.5); goTo(stayX, label); t = Math.max(t, 16); add(`宿：${label}にチェックイン${stayX.onsen ? `（${stayX.onsen}で湯めぐり・温泉街さんぽ）` : ''}`, 'stay', stayX); t = Math.max(t + 0.5, 18.5); add('夜ごはん：宿の夕食（記念日プランも確認）', 'food'); }
       else {
-        t = Math.max(t, 18); let f = pickNear(foodsAt, geoOf(stayX) || pos, Math.min(HOP, 10)); if (!f) f = foodsAny.find(x => !used.has(x.name)) || null; if (f) used.add(f.name);
-        goTo(stayX, label); t = Math.max(t, 18.5); add(f ? `夜ごはん：${f.name}` : '夜ごはん：宿の近くの名物', 'food', f || {}); t += 1.5; add(`宿：${label}にチェックイン`, 'stay', stayX);
+        t = Math.max(t, 18); const dm = mLeft.find(m => m.kind === 'food' && kmLL(geoOf(stayX) || pos, m.geo) <= HOP); if (dm) mLeft = mLeft.filter(m => m !== dm); let f = dm || pickNear(foodsAt, geoOf(stayX) || pos, Math.min(HOP, 10)); if (!f) f = foodsAny.find(x => !used.has(x.name)) || null; if (f) used.add(f.name);
+        goTo(stayX, label); t = Math.max(t, 18.5); add(f ? `夜ごはん：${f.name}` : '夜ごはん：宿の近くの名物', 'food', f || {}); t += 1.5; add(`宿：${label}にチェックイン${stayX.onsen ? `（${stayX.onsen}で湯めぐり・温泉街さんぽ）` : ''}`, 'stay', stayX);
       }
       pos = geoOf(stayX) || pos;
     } else if (away) { t = Math.max(t, end - backH); add(`${ISL_RE.test(posName) ? '船で港に戻り、' : ''}${fullName(p)}を出発して帰り道へ（約${hh(mv.h + backH + (ISL_RE.test(posName) ? 0.5 : 0))}）`, 'move'); }
     days.push({stops});
   }
   const uniq = [...new Set(stayNames)];
-  return {days, stayArea: uniq.length ? uniq.join('、') : (seed && seed.kind === 'stay' ? seed.name : stayAreas(p)[0][0])};
+  return {days, stayArea: uniq.length ? uniq.join('、') : (stayM.length ? stayM[0].name : stayAreas(p)[0][0])};
 }
 let proposals = [], planCtx = null;
+/* 組み合わせた場所が多いときは、回りきれる日数にする */
+function mustNights(o, st) {
+  const ms = [o.seed, ...(o.musts || [])].filter(Boolean), stays = new Set(ms.filter(m => m.kind === 'stay').map(m => m.name)).size;
+  const w = ms.filter(m => m.kind !== 'stay').reduce((a, m) => a + (ISL_RE.test(m.name) ? 1.5 : m.pref && m.pref !== o.to ? 1.3 : 1), 0);
+  return Math.max(stays, Math.ceil(w / (st.per + 1)) - 1, 0);
+}
 function buildPlans(o) {
   const all = moves(o.from, o.to, o.party);
   let mv = all.filter(m => o.mode === 'auto' || m.mode === o.mode); if (!mv.length) mv = all;
@@ -2675,7 +2730,8 @@ function buildPlans(o) {
   const stdN = fast.h <= 1.5 ? 0 : fast.h <= 4.5 ? 1 : 2;
   return STYLES.map(st => {
     const m = st.key === 'light' ? cheap : st.key === 'std' ? mid : fast;
-    const n = fix ?? (st.key === 'light' ? (m.h <= 2.5 ? 0 : 1) : st.key === 'std' ? stdN : Math.min(3, Math.max(1, stdN + 1)));
+    const n0 = fix ?? (st.key === 'light' ? (m.h <= 2.5 ? 0 : 1) : st.key === 'std' ? stdN : Math.min(3, Math.max(1, stdN + 1)));
+    const n = fix ?? Math.min(4, Math.max(n0, mustNights(o, st)));
     const {days, stayArea} = schedule(o, st, m, n);
     const per = m.cost * 2 + st.hotel * n + st.day * (n + 1);
     const warn = n === 0 && m.h > 3 && o.from !== o.to ? '日帰りだと移動が長め。1泊にすると余裕ができます' : '';
@@ -2689,6 +2745,7 @@ function openPlanner(seedArgs = {}) {
   f.from.innerHTML = ALL.map(p => `<option${p === (me.home || '東京') ? ' selected' : ''}>${esc(p)}</option>`).join('');
   f.party.value = String(me.party || 2); if (!f.start.value) f.start.value = today;
   $('planSeed').innerHTML = seedArgs.seed ? `<div class="cond"><b>まねする投稿：${esc(seedArgs.seed.name)}</b><span class="small">${esc(fullName(to))}${seedArgs.seed.desc ? ' ・ ' + esc(seedArgs.seed.desc) : ''}</span><p class="small">この場所を必ず入れて、出発地や日数に合わせたプランを3つ提案します。</p></div>` : '<p class="small">行き先と出発地を選ぶと、交通・宿・回り方まで入ったプランを3つ提案します。</p>';
+  renderCombo();
   $('planOut').innerHTML = '';
   open('planSheet');
 }
@@ -2702,10 +2759,12 @@ function renderProposals() {
     <p class="small">移動時間と費用は、距離から出したおおよその目安です（交通費は往復、宿は1部屋2人で泊まったときの1人分）。実際の料金は予約サイトで確認してください。</p>`;
   $('planOut').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
+$('planForm').to.addEventListener('change', renderCombo);
 $('planForm').addEventListener('submit', e => {
   e.preventDefault();
   const f = new FormData(e.target);
   const o = {to: f.get('to'), from: f.get('from'), start: f.get('start'), nights: f.get('nights'), party: Number(f.get('party')) || 2, mode: f.get('mode'), seed: planCtx && planCtx.to === f.get('to') ? planCtx.seed : null};
+  try { const cl = JSON.parse($('planCombo').dataset.list || '[]'); o.musts = [...e.target.querySelectorAll('[name=cmb]:checked')].map(c => cl[+c.value]).filter(Boolean).map(c => ({name: c.name, kind: kindOf(c.kind), pref: c.pref, geo: c.geo || spotGeo(c.pref, c.name), desc: c.desc || '', url: c.url || ''})).filter(m => m.pref === o.to || m.geo); } catch (_) { o.musts = []; }
   me = {home: o.from, party: o.party}; keep('buzztabi-me', me);
   planCtx = {...(planCtx || {}), opts: o};
   proposals = buildPlans(o); renderProposals();
@@ -2834,6 +2893,12 @@ function toMemories(t) {
 }
 document.addEventListener('click', e => {
   const tg = e.target;
+  const cb = tg.closest('[data-combo]');
+  if (cb) { const all = feedItems(), x = all.find(i => i.id === cb.dataset.combo); if (!x) return;
+    const ids = [...document.querySelectorAll('#spotBody [name=near]:checked')].map(c => c.value);
+    const combo = ids.map(id => all.find(i => i.id === id)).filter(Boolean).map(i => ({pref: i.p, name: i.name, kind: i.kind === 'rainy' ? 'date' : i.kind, geo: spotGeo(i.p, i.name), desc: i.desc || '', url: i.url || ''}));
+    document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); closeViewer();
+    openPlanner({to: x.p, seed: {name: x.name, kind: x.kind === 'rainy' ? 'date' : x.kind, desc: x.desc || '', url: x.url || '', geo: spotGeo(x.p, x.name)}, combo}); return; }
   const cp = tg.closest('[data-copy]');
   if (cp) { const x = feedItems().find(i => i.id === cp.dataset.copy); if (!x) return; closeViewer();
     openPlanner({to: x.p, seed: {name: x.name, kind: x.kind === 'rainy' || x.kind === 'season' ? 'date' : x.kind, desc: x.desc || '', url: x.url || ''}}); return; }
