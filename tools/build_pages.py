@@ -53,7 +53,33 @@ footer{max-width:860px;margin:0 auto;padding:20px max(4vw,16px) 40px;font-size:1
 .tw{overflow-x:auto}table.acc{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}table.acc th,table.acc td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
 .pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pc small{display:block;color:var(--sub)}.pc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0;font-size:14px}.pc dt{color:var(--sub)}.pc dd{margin:0}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0}
-.others a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px}"""
+.others a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px}
+/* 2026-12 リノベーション */
+body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;padding-bottom:0}
+header{max-width:1000px}.logo{display:flex;align-items:center;gap:4px}
+header .hbtn{font-size:14px;font-weight:700;text-decoration:none;color:#fff;background:#d24a22;border-radius:999px;padding:8px 16px}
+.phero{color:#fff;background:radial-gradient(60% 80% at 90% 0%,rgba(255,170,90,.35),transparent 60%),linear-gradient(160deg,#0a2f36,#0e5561 60%,#13707c);padding:22px 0 26px}
+.phero .in{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px)}
+.phero nav.bc,.phero nav.bc a{color:rgba(255,255,255,.75)}
+.phero h1{color:#fff;font-size:clamp(26px,4.6vw,40px);margin:8px 0 10px}
+.phero .catch{font-size:clamp(15px,2vw,17px);line-height:1.8;color:rgba(255,255,255,.9);margin:0 0 14px;max-width:40em;font-weight:700}
+.phero .glance{margin-top:0}.phero .glance div{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18)}.phero .glance small{color:rgba(255,255,255,.7)}
+.phero .cta a{background:#d24a22;font-size:16px;padding:14px}.phero .cta a.sub{background:#fff;color:#0e5561;border:0}
+main{max-width:1000px}
+h2{font-size:22px;border-top:0;padding-top:8px;margin-top:42px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--brand);flex:none}
+ol.spots{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+ol.spots li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 50px;margin:0;position:relative;font-size:14px;color:var(--sub);line-height:1.6}
+ol.spots li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+ol.spots li b.n{color:var(--ink);font-size:16px;margin-bottom:2px}
+.reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.reel{border-radius:18px;padding:0;overflow:hidden;margin:0}.reel .rt{padding:12px 14px}
+.reel blockquote.instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important}
+.reel .ig{display:block;background:linear-gradient(160deg,#0e5561,#0a2f36);color:#fff;padding:40px 16px;text-align:center;font-weight:700;text-decoration:none}
+.day{border-radius:16px}.toc{border-radius:16px}
+.mbar{position:fixed;inset:auto 0 0 0;z-index:20;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none}
+.mbar a{display:block;text-align:center;background:#d24a22;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:13px}
+@media(max-width:760px){.mbar{display:block}body{padding-bottom:76px}.toc ol{columns:1}header .hbtn{display:none}}"""
 
 
 def page(p, g, reels, prefs, access, plans):
@@ -67,8 +93,8 @@ def page(p, g, reels, prefs, access, plans):
     for cat in ['view', 'food', 'cafe', 'stay']:
         rs = [r for r in reels if r['cat'] == cat]
         if not rs: continue
-        reel_html += f'<h3>{CATN[cat]}</h3>' + ''.join(
-            f'<div class="reel"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>投稿：@{e(r.get("account", ""))}</small> ・ <a href="{e(r["url"])}" rel="noopener" target="_blank">Instagramでリールを見る</a></div>' for r in rs)
+        reel_html += f'<h3>{CATN[cat]}</h3><div class="reels">' + ''.join(
+            f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>投稿：@{e(r.get("account", ""))}</small></div></div>' for r in rs) + '</div>'
     course = g['course']
     days = ''.join(f'<div class="day"><b>{i + 1}日目</b><ol>' + ''.join(f'<li>{e(s)}</li>' for s in d) + '</ol></div>' for i, d in enumerate(course['days']))
     cal = ''.join(f'<tr><th>{m}月</th><td>{"、".join(e(x) for x in g["season"][str(m)])}</td></tr>' for m in range(1, 13))
@@ -115,13 +141,15 @@ def page(p, g, reels, prefs, access, plans):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
 <p class="pr">#アフィリエイト広告　このページには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
-<header><a class="logo" href="/">バズたび</a><a href="{app}" style="font-weight:700">リールで見る</a></header>
-<main>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="{plan}">無料でプランを作る</a></header>
+<div class="phero"><div class="in">
 <nav class="bc"><a href="/">トップ</a> ＞ <a href="/guide/">旅先ガイド</a> ＞ {e(region_of(p))} ＞ {e(fp)}</nav>
 <h1>{e(fp)}のカップル旅行・デートガイド</h1>
-<div class="lead">{e(g["catch"])}
-<div class="glance"><div><small>ベストシーズン</small>{e(gl["best"])}</div><div><small>おすすめ日数</small>{e(gl["days"])}</div><div><small>こんなふたりに</small>{e(gl["who"])}</div></div></div>
+<p class="catch">{e(g["catch"])}</p>
+<div class="glance"><div><small>ベストシーズン</small>{e(gl["best"])}</div><div><small>おすすめ日数</small>{e(gl["days"])}</div><div><small>こんなふたりに</small>{e(gl["who"])}</div></div>
 <div class="cta"><a href="{plan}">このエリアで旅行プランを作る（無料）</a><a class="sub" href="{e(rakuten(p))}" rel="sponsored noopener">楽天トラベルで{e(fp)}の宿を見る</a></div>
+</div></div>
+<main>
 
 {toc_html}
 <h2 id="spots">{e(fp)}の定番デートスポット</h2><ol class="spots">{li(g["date"])}</ol>
@@ -160,7 +188,9 @@ def page(p, g, reels, prefs, access, plans):
 
 <h2>ほかの旅先</h2><div class="others">{others}</div>
 </main>
-<footer><a href="/">バズたび トップ</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer>
+<footer><a href="/">バズたび トップ</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer>
+<div class="mbar"><a href="{plan}">{e(fp)}の旅プランを無料で作る</a></div>
+{'<script async src="https://www.instagram.com/embed.js"></script>' if reel_html else ''}
 </body></html>
 '''
 

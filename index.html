@@ -322,32 +322,152 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 @media(max-width:820px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.reel .ph b{font-size:15px}.areas{grid-template-columns:minmax(0,1fr)}.gl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gl div:last-child{grid-column:1/-1}.seg button{font-size:13px}dl.basic{grid-template-columns:6em minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.pcard,.reel,.hot{transition:transform .2s}.pcard:hover,.reel:hover,.hot:hover{transform:translateY(-3px)}}
+
+/* ===== 2026-12 リノベーション ===== */
+html{scroll-padding-top:76px}
+.top .wrap{padding-top:8px;padding-bottom:8px;min-height:58px}
+nav.gnav{padding:0;margin:0 0 0 18px;max-width:none;gap:0}
+nav.gnav a{padding:6px 10px;min-height:auto;border-bottom:0;border-radius:999px;font-size:14px}
+nav.gnav a:hover{background:var(--blush);color:var(--ink)}
+@media(max-width:900px){nav.gnav{display:none}}
+.fchips,.seg{top:58px}
+.eyebrow{margin:0 0 4px;font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--brand)}
+.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:4px 24px;margin-bottom:14px}
+.shead h2{margin:0}.shead .sub{margin:0;max-width:30em}
+section.sec{padding:44px 0}
+/* ヒーロー */
+.hero2{position:relative;overflow:hidden;color:#fff;background:
+  radial-gradient(60% 70% at 88% 8%,rgba(255,170,90,.38),transparent 60%),
+  radial-gradient(50% 60% at 0% 100%,rgba(63,179,193,.35),transparent 60%),
+  linear-gradient(160deg,#0a2f36 0%,#0e5561 55%,#13707c 100%);padding:40px 0 46px}
+.hero2::after{content:"";position:absolute;inset:auto 0 0 0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,.12))}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;position:relative;z-index:1}
+.hero2 .eyebrow{color:#ffcf9c;letter-spacing:.12em}
+.hero2 h1{font-size:clamp(30px,4.2vw,48px);line-height:1.15;margin:6px 0 14px;font-weight:900;letter-spacing:.01em}
+.hlead{font-size:clamp(15px,1.8vw,17px);line-height:1.8;margin:0 0 20px;color:rgba(255,255,255,.88);max-width:30em}
+.qplan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;background:#fff;border-radius:22px;padding:10px;box-shadow:0 18px 40px rgba(0,20,25,.35);color:#14262a}
+.qplan label{display:grid;gap:0;background:#f3f7f6;border-radius:14px;padding:6px 12px 4px}
+.qplan label span{font-size:11px;font-weight:700;color:#566a6d}
+.qplan select{font:inherit;font-size:16px;font-weight:700;border:0;background:transparent;color:#14262a;min-height:34px;padding:0;width:100%;cursor:pointer}
+.qplan .cta{border-radius:14px;padding:8px 20px;min-height:56px;font-size:16px;white-space:nowrap}
+.hstats{list-style:none;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 28px;margin:20px 0 0;padding:0;font-size:13px;color:rgba(255,255,255,.8)}
+.hstats b{display:block;font-size:28px;line-height:1.1;color:#fff;font-weight:900}
+/* チケット */
+.tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tkhead{grid-column:1/-1;margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;color:#ffcf9c}
+.ticket{font:inherit;text-align:left;cursor:pointer;border:0;color:#14262a;background:#fffdf8;border-radius:18px;padding:14px 16px 12px 22px;position:relative;display:grid;gap:2px;box-shadow:0 10px 26px rgba(0,20,25,.28);overflow:hidden;min-height:132px}
+.ticket::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--tc)}
+.ticket::after{content:"";position:absolute;right:52px;top:-8px;bottom:-8px;border-right:2px dashed #e3e0d6}
+.tk0{--tc:#d24a22}.tk1{--tc:#3f8fd6}.tk2{--tc:#c23b3b}.tk3{--tc:#0e6b78}.tk4{--tc:#c66a1e}.tk5{--tc:#5b7f3a}
+.tkpref{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--tc)}
+.ticket b{font-size:17px;line-height:1.3;padding-right:56px}
+.tkn{font-size:12px;color:#566a6d;line-height:1.5;padding-right:56px}
+.tkgo{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(90deg);font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--tc);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.ticket{transition:transform .25s,box-shadow .25s}.ticket:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 16px 34px rgba(0,20,25,.35)}
+  .tickets .ticket{animation:tkin .6s both}.tickets .ticket:nth-child(3){animation-delay:.08s}.tickets .ticket:nth-child(4){animation-delay:.16s}.tickets .ticket:nth-child(5){animation-delay:.24s}.tickets .ticket:nth-child(6){animation-delay:.32s}.tickets .ticket:nth-child(7){animation-delay:.4s}}
+@keyframes tkin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* 3ステップ */
+.steps{padding:18px 0 0}
+.step3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step3 li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.step3 i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:900;display:grid;place-items:center}
+.step3 b{display:block;font-size:16px}.step3 span{font-size:13px;color:var(--sub);line-height:1.5;display:block}
+/* フィード */
+.home{padding:40px 0 10px}
+.post{border-radius:22px;box-shadow:0 2px 10px rgba(20,50,60,.05)}
+@media(prefers-reduced-motion:no-preference){.post{transition:transform .2s,box-shadow .2s}.post:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(20,50,60,.12)}}
+.post .acts{display:grid;grid-template-columns:auto auto minmax(0,1fr);padding:10px 12px 4px}.post .acts button{padding:4px 10px;font-size:12.5px;white-space:nowrap}.post .acts .more{justify-self:end}
+.feedmore{grid-column:1/-1;display:flex;justify-content:center;padding:8px 0}
+.feedmore .ghost{flex-direction:column;min-width:260px;min-height:56px;font-size:16px;border-color:var(--ink);gap:0}
+.feedmore small{font-size:12px;font-weight:500;color:var(--sub)}
+.season{background:var(--blush)}
+.tripsec{background:var(--peach)}
+.hot{background:var(--card);box-shadow:0 2px 10px rgba(20,50,60,.06)}
+@media(max-width:900px){
+  .hgrid{grid-template-columns:minmax(0,1fr);gap:26px}
+  .tickets{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(4vw,16px));padding:4px max(4vw,16px) 10px}
+  .tkhead{display:none}
+  .ticket{flex:0 0 250px;scroll-snap-align:start}
+}
+@media(max-width:600px){
+  .hero2{padding:26px 0 30px}
+  .qplan{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .qplan .cta{grid-column:1/-1}
+  .hstats{gap:4px 16px;font-size:11px}.hstats b{font-size:22px}
+  .step3{grid-template-columns:minmax(0,1fr);gap:8px}.step3 li{padding:10px 14px}
+  section.sec{padding:34px 0}.home{padding:30px 0 6px}
+}
 </style>
 </head>
 <body>
 <p class="prnote">#アフィリエイト広告　当サイトは、楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を掲載しています。</p>
 <div class="top">
   <div class="wrap">
-    <a class="logo" href="#home">バズたび<svg viewBox="0 0 16 22" aria-hidden="true" style="width:14px;height:20px"><path style="fill:var(--brand)" d="M8 0C3.6 0 0 3.5 0 7.8 0 13.5 8 22 8 22s8-8.5 8-14.2C16 3.5 12.4 0 8 0z"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg></a>
+    <a class="logo" href="#home" aria-label="バズたび トップへ">バズたび<svg viewBox="0 0 16 22" aria-hidden="true" style="width:14px;height:20px"><path style="fill:var(--brand)" d="M8 0C3.6 0 0 3.5 0 7.8 0 13.5 8 22 8 22s8-8.5 8-14.2C16 3.5 12.4 0 8 0z"/><circle cx="8" cy="8" r="3" fill="#fff"/></svg></a>
+    <nav class="gnav" aria-label="メニュー">
+      <a href="#feedTop">リールで探す</a><a href="#reels">いま見頃</a><a href="#areas">地域から</a><a href="#purpose">目的から</a><a href="#find">宿をさがす</a><a href="#trip">旅プラン</a><a href="#log">旅ログ</a>
+    </nav>
     <button class="ghost log" type="button" id="openWant">行きたい <span id="wantN">0</span></button>
   </div>
-  <nav class="gnav" aria-label="メニュー">
-    <a href="#home">ホーム</a><a href="#find">宿・旅先をさがす</a><a href="#areas">地域</a><a href="#purpose">目的</a><a href="#feature">特集</a><a href="#trip">旅プラン</a><a href="#log">ふたりの旅ログ</a><a href="#extras">お役立ち</a>
-  </nav>
 </div>
 
-<section class="home" id="home"><div class="wrap">
-  <p class="slogan">バズった旅とグルメを、見て、決めて、そのまま予約。</p>
+<section class="hero2" id="home"><div class="wrap hgrid">
+  <div class="hcopy">
+    <p class="eyebrow">インスタでバズった旅を、ふたりの旅プランに</p>
+    <h1>見たリールの場所へ、<br>そのまま行ける。</h1>
+    <p class="hlead">人気リールで行き先を見つけて、出発地を選ぶだけ。交通・宿・回る順番まで入ったプランを、その場で3つ提案します。</p>
+    <form class="qplan" id="qplan" aria-label="かんたんプラン作成">
+      <label><span>どこへ行く？</span><select name="to" id="qpTo"></select></label>
+      <label><span>どこから？</span><select name="from" id="qpFrom"></select></label>
+      <button class="cta" type="submit">無料でプランを作る<small>登録なし・30秒</small></button>
+    </form>
+    <ul class="hstats" id="hstats"></ul>
+  </div>
+  <div class="tickets" id="tickets" aria-label="いまバズっている旅先"></div>
+</div></section>
+
+<section class="steps"><div class="wrap">
+  <ol class="step3" aria-label="バズたびの使い方">
+    <li><i>1</i><div><b>リールで見つける</b><span>実際にバズった投稿だけを県・ジャンル別に</span></div></li>
+    <li><i>2</i><div><b>「まねしてプラン」</b><span>出発地と日数に合わせて、回る順番まで自動で</span></div></li>
+    <li><i>3</i><div><b>そのまま予約</b><span>宿・交通・体験をまとめて。恋人にLINEで共有も</span></div></li>
+  </ol>
+</div></section>
+
+<section class="home" id="feedTop"><div class="wrap">
+  <div class="shead"><div><p class="eyebrow">REELS</p><h2>バズったリールから探す</h2></div><p class="sub">気になる県を選ぶと、その県の投稿だけに切り替わります</p></div>
   <div class="stories" id="stories" aria-label="行き先でしぼる"></div>
-  <ol class="flow" aria-label="バズたびの使い方"><li><b>見る</b>リールで発見</li><li><b>保存</b>行きたいに追加</li><li><b>決める</b>行き方・予算</li><li><b>まねする</b>プランを提案</li><li><b>予約</b>宿・交通</li><li><b>記録</b>ふたりの旅ログ</li></ol>
   <div class="fchips" id="fchips"></div>
   <button class="binge" type="button" id="binge"></button>
   <div class="feed" id="feed"></div>
   <p class="small" style="text-align:center;margin-top:14px">リールは投稿者の公開アカウントからInstagram公式の埋め込みで表示しています</p>
 </div></section>
 
+<section class="sec season" id="reels"><div class="wrap">
+  <div class="shead"><div><p class="eyebrow">SEASON</p><h2>いま見頃の旅先</h2></div></div>
+  <p class="small" style="margin:-6px 0 8px;font-weight:700">月をえらぶ <select id="month" aria-label="月を選ぶ" style="font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card);color:var(--ink);min-height:38px;margin-left:4px"></select></p>
+  <div class="hotlist" id="hot"></div>
+</div></section>
+
+<section class="sec" id="areas"><div class="wrap">
+  <div class="shead"><div><p class="eyebrow">AREA</p><h2>地域から探す</h2></div><p class="sub">47都道府県すべてにガイドがあります。県を押すとデート・グルメ・宿の案内が開きます</p></div>
+  <div class="areas" id="areaList"></div>
+</div></section>
+
+<section class="sec" id="purpose"><div class="wrap">
+  <div class="shead"><div><p class="eyebrow">MOOD</p><h2>ふたりの気分で探す</h2></div><p class="sub">選ぶと、合うスポットや宿の探し方が出てきます</p></div>
+  <div class="cards" id="purposeList"></div>
+  <div class="results" id="purposeRes"></div>
+</div></section>
+
+<section class="sec" id="feature"><div class="wrap">
+  <div class="shead"><div><p class="eyebrow">FEATURE</p><h2>ふたり旅の特集</h2></div></div>
+  <div class="cards" id="featureList"></div>
+  <div class="results" id="featureRes"></div>
+</div></section>
+
 <section class="sec find" id="find"><div class="wrap">
-  <h2>宿・旅先をさがす</h2><p class="sub">行きたい場所が決まったら、宿・交通・体験をまとめて探せます</p>
+  <div class="shead"><div><p class="eyebrow">BOOK</p><h2>宿・交通をさがす</h2></div><p class="sub">行き先が決まったら、宿・交通・体験をまとめて探せます</p></div>
   <div class="panel">
     <div class="ptabs" role="tablist" id="ptabs"></div>
     <div class="pbody" id="pbody"></div>
@@ -358,42 +478,19 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
   </form>
 </div></section>
 
-<section class="sec" id="areas"><div class="wrap">
-  <h2>地域から探す</h2><p class="sub">太字は特集あり。県を押すとデート・グルメ・宿の案内が開きます</p>
-  <div class="areas" id="areaList"></div>
-</div></section>
-
-<section class="sec" id="purpose"><div class="wrap">
-  <h2>目的から探す</h2><p class="sub">ふたりの気分で選ぶと、合うスポットや宿の探し方が出てきます</p>
-  <div class="cards" id="purposeList"></div>
-  <div class="results" id="purposeRes"></div>
-</div></section>
-
-<section class="sec" id="reels" style="background:var(--blush)"><div class="wrap">
-  <h2>いま見頃の旅先</h2>
-  <p class="small" style="margin:-6px 0 8px;font-weight:700">月をえらぶ <select id="month" aria-label="月を選ぶ" style="font:inherit;font-size:14px;border:1.5px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--card);color:var(--ink);min-height:38px;margin-left:4px"></select></p>
-  <div class="hotlist" id="hot"></div>
-</div></section>
-
-<section class="sec" id="feature"><div class="wrap">
-  <h2>ふたり旅の特集</h2>
-  <div class="cards" id="featureList"></div>
-  <div class="results" id="featureRes"></div>
-</div></section>
-
 <main class="sec" id="pref"><div class="wrap" id="page"></div></main>
 
-<section class="sec" id="trip" style="background:var(--peach)"><div class="wrap">
-  <h2>ふたりの旅プラン</h2>
-  <p class="sub" style="margin-top:-8px">いいなと思ったリールを「まねする」と、住んでいる場所や日数に合わせたプランを3つ提案。選んだら予約・当日の予定表・思い出アルバムまでここで完結</p>
+<section class="sec tripsec" id="trip"><div class="wrap">
+  <div class="shead"><div><p class="eyebrow">PLAN</p><h2>ふたりの旅プラン</h2></div></div>
+  <p class="sub">いいなと思ったリールを「まねする」と、住んでいる場所や日数に合わせたプランを3つ提案。選んだら予約・当日の予定表・思い出アルバムまでここで完結</p>
   <button class="cta" type="button" id="newPlan" style="width:100%;margin-bottom:16px">＋ 旅プランをつくる</button>
   <div id="tripBody"></div>
   <p class="small">プランと写真はこの端末（ブラウザ）の中だけに保存されます。恋人にはプランのリンクをLINEで送って共有できます。</p>
 </div></section>
 
 <section class="sec" id="log"><div class="wrap">
-  <h2>ふたりの旅ログ</h2>
-  <p class="sub" style="margin-top:-8px">行った場所やホテルを記録すると、日本地図が色づいてレベルアップ</p>
+  <div class="shead"><div><p class="eyebrow">LOG</p><h2>ふたりの旅ログ</h2></div></div>
+  <p class="sub">行った場所やホテルを記録すると、日本地図が色づいてレベルアップ</p>
   <div class="lvcard" id="lvcard"></div>
   <div class="mapwrap"><div class="jmap" id="jmap"></div></div>
   <button class="cta" type="button" id="addLog" style="width:100%;margin-bottom:22px">＋ 旅を記録する</button>
@@ -403,7 +500,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 </div></section>
 
 <section class="sec" id="extras"><div class="wrap">
-  <h2>ふたり旅のお役立ち</h2>
+  <div class="shead"><div><p class="eyebrow">TIPS</p><h2>ふたり旅のお役立ち</h2></div></div>
   <details class="more"><summary>日本の旅カレンダー（月ごとの行きどき）</summary><div><div class="cal" id="yr"></div></div></details>
   <details class="more"><summary>入れておくと便利な旅アプリ</summary><div id="apps"></div></details>
   <details class="more"><summary>カップル旅の知識（もめない・損しない）</summary><div><ul class="tips" id="know"></ul></div></details>
@@ -4295,7 +4392,7 @@ function tabBody(p, g) {
 function renderPage() {
   const p = state.pref, g = GUIDE[p];
   const area = AREAS.find(a => a[1].includes(p))[0];
-  $('page').innerHTML = `<div class="crumb"><button type="button" data-go="home">トップ</button> ＞ ${esc(area)} ＞ ${esc(fullName(p))}</div>
+  $('page').innerHTML = `<p class="eyebrow">GUIDE ・ 旅先ガイド</p><div class="crumb"><button type="button" data-go="home">トップ</button> ＞ ${esc(area)} ＞ ${esc(fullName(p))} <span class="small" style="margin-left:6px">（上の「地域から探す」やリールで県を選ぶと切り替わります）</span></div>
     <div class="phead"><h2>${esc(fullName(p))}のカップル旅行・デート</h2>
       <button class="been" type="button" id="beenBtn" aria-pressed="${visited().has(p)}">${visited().has(p) ? `✓ 行った（記録${logs.filter(l => l.pref === p).length}件）` : '＋ 行ったら記録'}</button></div>
     ${glance(g)}
@@ -4380,7 +4477,7 @@ function postCard(x) {
     : `<button class="media k${k}" type="button" data-view="${esc(x.id)}"><span class="pt">${esc(fullName(x.p))} ・ ${esc(kname)}</span><span class="ttl">${esc(x.name)}</span><span class="play">続けて見る</span></button>`;
   return `<article class="post"><header><span class="av">${esc(x.p.slice(0, 1))}</span><div><b>${x.acc ? esc(x.acc) : 'バズたび厳選'}</b><small>${esc(fullName(x.p))} ・ ${esc(kname)}</small></div></header>
     ${media}
-    <div class="acts">${wantBtnP(x.p, x.name, kname)}<button type="button" data-copy="${esc(x.id)}">まねする</button>${x.kind !== 'season' && spotGeo(x.p, x.name) ? `<button type="button" data-spot="${esc(x.id)}">＋近くと組み合わせ</button>` : ''}<button type="button" data-share="${esc(x.id)}">送る</button><button class="more" type="button" data-spot="${esc(x.id)}">詳しく</button></div>
+    <div class="acts">${wantBtnP(x.p, x.name, kname)}<button type="button" data-copy="${esc(x.id)}">まねしてプラン</button><button class="more" type="button" data-spot="${esc(x.id)}">詳しく・近くも</button></div>
     ${x.desc ? `<p class="cap"><b>${esc(x.name)}</b>${esc(x.desc)}</p>` : ''}
     <div class="htags">${x.tags.map(t => `<a href="${tagUrl(t)}" rel="noopener">#${esc(t)}</a>`).join('')}</div>
     <div class="pcta">${bookCta(x)}</div></article>`;
@@ -4395,9 +4492,13 @@ function renderFeed() {
       ${p ? `<button class="ghost" type="button" data-guide="${esc(p)}" style="margin-top:12px">${esc(fullName(p))}の宿・予算を見る</button>` : ''}</div>`;
     return;
   }
-  $('feed').innerHTML = list.map(postCard).join('');
+  const ord = list.filter(x => x.url).concat(list.filter(x => !x.url));
+  const n = Math.min(ord.length, state.feedN || FEED_STEP);
+  $('feed').innerHTML = ord.slice(0, n).map(postCard).join('')
+    + (n < ord.length ? `<div class="feedmore"><button class="ghost" type="button" id="feedMore">もっと見る<small>あと${ord.length - n}本</small></button></div>` : '');
   if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
 }
+const FEED_STEP = 12;
 function spotsBox(x) {
   if (!x.spots || !x.spots.length) return '';
   const KL = {date: '見どころ', food: 'グルメ', stay: '宿', snack: '食べ歩き'};
@@ -4421,16 +4522,17 @@ function openSpot(id) {
       <a class="ghost" href="${x.url ? esc(x.url) : tagUrl(x.tags[0])}" rel="noopener">Instagramでリールを見る</a>
       <button class="ghost" type="button" data-book="${esc(x.p)}">${esc(fullName(x.p))}の宿・空室を見る</button>
       <button class="ghost" type="button" data-guide="${esc(x.p)}">${esc(fullName(x.p))}のデート・グルメ・コツ</button>
-      <div class="acts" style="padding:0">${wantBtnP(x.p, x.name, kname)}</div></div>${spotsBox(x)}${comboBox(x)}</div>`;
+      <div class="acts" style="padding:0">${wantBtnP(x.p, x.name, kname)}<button type="button" data-share="${esc(x.id)}">恋人に送る</button></div></div>${spotsBox(x)}${comboBox(x)}</div>`;
   open('spotSheet');
 }
 document.addEventListener('click', e => {
   const t = e.target;
-  const st = t.closest('[data-story]'); if (st) { state.feedPref = st.dataset.story || null; if (state.feedPref) choosePref(state.feedPref, false); renderStories(); renderFeed(); return; }
-  const ff = t.closest('[data-ff]'); if (ff) { state.ff = ff.dataset.ff; renderStories(); renderFeed(); return; }
+  const st = t.closest('[data-story]'); if (st) { state.feedN = 0; state.feedPref = st.dataset.story || null; if (state.feedPref) choosePref(state.feedPref, false); renderStories(); renderFeed(); return; }
+  const ff = t.closest('[data-ff]'); if (ff) { state.feedN = 0; state.ff = ff.dataset.ff; renderStories(); renderFeed(); return; }
   const sp = t.closest('[data-spot]'); if (sp) { openSpot(sp.dataset.spot); return; }
   const vw = t.closest('[data-view]'); if (vw) { openViewer(vw.dataset.view); return; }
   if (t.closest('#binge')) { openViewer(); return; }
+  if (t.closest('#feedMore')) { state.feedN = (state.feedN || FEED_STEP) + FEED_STEP; renderFeed(); return; }
   if (t.closest('#vclose')) { closeViewer(); return; }
   const sh = t.closest('[data-share]');
   if (sh) { const x = feedItems().find(i => i.id === sh.dataset.share); if (!x) return;
@@ -5633,12 +5735,35 @@ const prefRoute = () => { const m = location.hash.match(/^#p=([^/]+)(\/plan)?$/)
 window.addEventListener('hashchange', prefRoute); setTimeout(prefRoute, 0);
 receivePlan();
 
+/* ---------- ヒーロー：かんたんプラン作成・数字・いまバズっている旅先 ---------- */
+const TICKET_IDS = ['CjkfEuEO-MN', 'DXP610rEihp', 'C6-6hrNS-sp', 'C7tVbF1PaVJ', 'C3kK1Knv58W', 'DFhkR7Avsgr'];
+function renderHero() {
+  const home = me.home || '東京';
+  $('qpTo').innerHTML = ALL.map(p => `<option value="${esc(p)}"${p === '北海道' ? ' selected' : ''}>${esc(fullName(p))}</option>`).join('');
+  $('qpFrom').innerHTML = ALL.map(p => `<option value="${esc(p)}"${p === home ? ' selected' : ''}>${esc(fullName(p))}</option>`).join('');
+  const nReel = feedItems().filter(x => x.url).length;
+  $('hstats').innerHTML = [[Object.keys(GUIDE).length, '都道府県のガイド'], [nReel, '本のバズったリール'], ['3', 'つのプランを自動提案']].map(([n, t]) => `<li><b>${n}</b>${t}</li>`).join('');
+  const items = feedItems().filter(x => x.url), pick = [];
+  TICKET_IDS.forEach(id => { const x = items.find(i => i.url.includes(id)); if (x) pick.push(x); });
+  items.forEach(x => { if (pick.length < 6 && !pick.some(y => y.p === x.p)) pick.push(x); });
+  $('tickets').innerHTML = `<p class="tkhead">いまバズっている旅先</p>` + pick.slice(0, 6).map((x, i) => `<button class="ticket tk${i % 6}" type="button" data-spot="${esc(x.id)}">
+    <span class="tkpref">${esc(fullName(x.p))}</span><b>${esc(x.name)}</b><span class="tkn">${esc((x.desc || '').split('。')[0].slice(0, 34))}</span><span class="tkgo">見る →</span></button>`).join('');
+}
+$('qplan').addEventListener('submit', e => {
+  e.preventDefault();
+  const to = $('qpTo').value, from = $('qpFrom').value;
+  me = {...me, home: from}; keep('buzztabi-me', me);
+  openPlanner({to});
+  $('planForm').from.value = from;
+  $('planForm').requestSubmit();
+});
+
 const sc = document.createElement('script');
 sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
 sc.onload = () => { window.__igOK = true; renderPage(); renderFeed(); };
 document.body.appendChild(sc);
 
-renderStories(); renderFeed(); renderPanel(); renderAreas(); renderPurpose(); renderHot(); renderFeature(); renderPage(); renderCounts(); renderLog();
+renderHero(); renderStories(); renderFeed(); renderPanel(); renderAreas(); renderPurpose(); renderHot(); renderFeature(); renderPage(); renderCounts(); renderLog();
 }
 </script>
 </body>
