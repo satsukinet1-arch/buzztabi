@@ -428,6 +428,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
 
 <footer><div class="wrap">
   <div class="fl"><a href="#home">宿・ホテル</a><a href="#areas">地域から探す</a><a href="#purpose">目的から探す</a><a href="#reels">リールで探す</a><a href="#log">ふたりの旅ログ</a></div>
+  <div class="fl"><b>旅先ガイド：</b><!--GUIDES--><a href="/hokkaido/">北海道</a><a href="/tokyo/">東京都</a><a href="/kyoto/">京都府</a><a href="/osaka/">大阪府</a><a href="/fukuoka/">福岡県</a><a href="/okinawa/">沖縄県</a><!--/GUIDES--></div>
   <div class="fl"><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a><a href="https://webservice.rakuten.co.jp/" rel="noopener">Supported by Rakuten Developers</a></div>
   バズたび ・ 運営：AI制作所さつき ・ 宿・体験・交通へのリンクには広告（アフィリエイト）を含む場合があります。所要時間や見頃は目安です。お出かけ前に公式情報をご確認ください。Instagramは Meta Platforms, Inc. の商標です。
 </div></footer>
@@ -1927,6 +1928,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-tlink]'); if (!b) return; const t = curTrip(); if (t) sharePlan(b, t); });
 window.addEventListener('hashchange', receivePlan);
+const prefRoute = () => { const m = location.hash.match(/^#p=([^/]+)(\/plan)?$/); if (!m) return; const p = decodeURIComponent(m[1]); if (ALL.includes(p)) { history.replaceState(null, '', location.pathname); choosePref(p); if (m[2]) openPlanner({to: p}); } };
+window.addEventListener('hashchange', prefRoute); setTimeout(prefRoute, 0);
 receivePlan();
 
 const sc = document.createElement('script');
