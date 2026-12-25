@@ -15,6 +15,9 @@ RT_SLUG = dict(re.findall(r"'([^']+)':'([a-z]+)'", re.search(r'const RT_SLUG = \
 RK_ID = re.search(r"affiliateId:\s*'([^']*)'", CFG).group(1)
 A8_JALAN = (re.search(r"jalan:\s*'([^']*)'", CFG) or [None, ''])[1]
 ORDER = ['北海道','青森','岩手','宮城','秋田','山形','福島','茨城','栃木','群馬','埼玉','千葉','東京','神奈川','新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知','三重','滋賀','京都','大阪','兵庫','奈良','和歌山','鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知','福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄']
+REGIONS = [('北海道・東北', ORDER[0:7]), ('関東', ORDER[7:14]), ('中部', ORDER[14:23]), ('近畿', ORDER[23:30]), ('中国・四国', ORDER[30:39]), ('九州・沖縄', ORDER[39:47])]
+region_of = lambda p: next(r for r, ps in REGIONS if p in ps)
+ORGN = {'東京': '東京', '大阪': '大阪', '愛知': '名古屋', '福岡': '福岡'}
 CATN = {'view': 'デートスポット・絶景', 'food': 'ふたりのグルメ', 'stay': '記念日の宿・温泉', 'cafe': 'カフェ・夜景'}
 e = lambda s: html.escape(str(s), quote=True)
 full = lambda p: '北海道' if p == '北海道' else '東京都' if p == '東京' else p + '府' if p in ('京都', '大阪') else p + '県'
@@ -46,14 +49,18 @@ ol.spots,ul.list{padding-left:1.3em}ol.spots li,ul.list li{margin:6px 0}b.n{disp
 table.cal{width:100%;border-collapse:collapse;font-size:14px}table.cal th,table.cal td{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}table.cal th{width:4em;color:var(--sub)}
 .day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0}.note{font-size:14px;color:var(--sub)}
 footer{max-width:860px;margin:0 auto;padding:20px max(4vw,16px) 40px;font-size:13px;color:var(--sub);border-top:1px solid var(--line)}footer a{color:var(--sub)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px 0}.toc ol{margin:6px 0 0;padding-left:1.4em;columns:2;font-size:14px}
+.tw{overflow-x:auto}table.acc{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}table.acc th,table.acc td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pc small{display:block;color:var(--sub)}.pc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 0;font-size:14px}.pc dt{color:var(--sub)}.pc dd{margin:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0}
 .others a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px}"""
 
 
-def page(p, g, reels, prefs):
+def page(p, g, reels, prefs, access, plans):
     fp, slug = full(p), RT_SLUG[p]
     url = f'{SITE}/{slug}/'
-    title = f'{fp}のカップル旅行・デートガイド｜バズったリールとモデルコース｜バズたび'
-    desc = f'{fp}のふたり旅ガイド。{g["catch"]}。定番デートスポット、モデルコース、ご当地グルメ、泊まるエリア、月ごとの見どころ、Instagramで話題のリール{len(reels)}本をまとめました。'
+    title = f'{fp}のカップル旅行・デートガイド｜' + ('バズったリールとモデルコース' if reels else 'モデルコースと交通費の目安') + '｜バズたび'
+    desc = f'{fp}のふたり旅ガイド。{g["catch"]}。定番デートスポット、モデルコース、ご当地グルメ、泊まるエリア、月ごとの見どころ、主要都市からの交通費の目安' + (f'、Instagramで話題のリール{len(reels)}本' if reels else '') + 'をまとめました。'
     gl = g['glance']
     li = lambda arr: ''.join(f'<li><b class="n">{e(a)}</b>{e(b)}</li>' for a, b in arr)
     reel_html = ''
@@ -67,13 +74,33 @@ def page(p, g, reels, prefs):
     cal = ''.join(f'<tr><th>{m}月</th><td>{"、".join(e(x) for x in g["season"][str(m)])}</td></tr>' for m in range(1, 13))
     app = f'/#p={urllib.parse.quote(p)}'
     plan = app + '/plan'
-    others = ''.join(f'<a href="/{RT_SLUG[q]}/">{e(full(q))}</a>' for q in prefs if q != p)
+    near = [q for q in prefs if q != p and region_of(q) == region_of(p)]
+    others = ''.join(f'<a href="/{RT_SLUG[q]}/">{e(full(q))}</a>' for q in near + [q for q in prefs if q != p and q not in near])
+    acc_rows = ''.join(f'<tr><th>{e(ORGN[a["from"]])}から</th>' + ''.join(
+        f'<td>{e(next((m["h"] + "・" + m["cost"] for m in a["modes"] if m["mode"] == mode), "—"))}</td>' for mode in ('rail', 'air', 'car')) + '</tr>' for a in access)
+    rec = plans[1]
+    plan_cards = ''.join(f'<div class="pc"><b>{e(x["style"])}</b><small>{e(x["note"])}</small><dl><dt>日数</dt><dd>{"日帰り" if not x["nights"] else str(x["nights"]) + "泊" + str(x["nights"] + 1) + "日"}</dd><dt>移動</dt><dd>{e(x["move"])}</dd><dt>ひとり</dt><dd>約{e(x["per"])}</dd></dl></div>' for x in plans)
+    rec_days = ''.join(f'<div class="day"><b>{i + 1}日目</b><ol>' + ''.join(f'<li>{e(st)}</li>' for st in d) + '</ol></div>' for i, d in enumerate(rec['days']))
+    faq = [
+        (f'{fp}のカップル旅行は何泊がおすすめ？', f'{gl["days"]}が目安です。' + next((v for k, v in g['basics'] if k == 'おすすめ日数'), '')),
+        (f'{fp}のベストシーズンはいつ？', f'{gl["best"]}がおすすめです。' + next((v for k, v in g['basics'] if k == 'ベストシーズン'), '')),
+        (f'{rec["from"]}から{fp}への行き方は？', '。'.join(v for k, v in g['basics'] if k in ('行き方',) or k.endswith('へ')) + '。'),
+        (f'{fp}でカップルにおすすめのデートスポットは？', '、'.join(a for a, _ in g['date'][:4]) + 'などが定番です。'),
+        (f'{fp}で泊まるならどのエリア？', '、'.join(f'{a}（{b}）' for a, b in g['stay'][:3]) + 'が選びやすいエリアです。'),
+        (f'{fp}で雨の日のデートは？', '、'.join(f'{a}（{b}）' for a, b in g['rainy'][:3]) + 'など、屋内で楽しめる場所があります。'),
+    ]
+    faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    toc = [('spots', '定番デートスポット'), ('reels', '話題のリール'), ('course', 'モデルコース'), ('access', 'アクセスと交通費の目安'), ('plans', '自動プランの例'), ('food', 'ご当地グルメ'), ('stay', '泊まるエリア'), ('season', '月ごとの見どころ'), ('tips', '失敗しないコツ'), ('faq', 'よくある質問')]
+    if not reels: toc = [t for t in toc if t[0] != 'reels']
+    toc_html = '<nav class="toc"><b>このページの内容</b><ol>' + ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc) + '</ol></nav>'
     ld = [
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "バズたび", "item": SITE + '/'},
-            {"@type": "ListItem", "position": 2, "name": f'{fp}のカップル旅行・デート', "item": url}]},
+            {"@type": "ListItem", "position": 2, "name": "旅先ガイド", "item": SITE + '/guide/'},
+            {"@type": "ListItem", "position": 3, "name": f'{fp}のカップル旅行・デート', "item": url}]},
         {"@context": "https://schema.org", "@type": "TouristDestination", "name": fp, "description": g['catch'], "url": url,
          "touristType": "カップル", "includesAttraction": [{"@type": "TouristAttraction", "name": a} for a, _ in g['date']]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
     ]
     return f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -87,33 +114,45 @@ def page(p, g, reels, prefs):
 <p class="pr">#アフィリエイト広告　このページには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
 <header><a class="logo" href="/">バズたび</a><a href="{app}" style="font-weight:700">リールで見る</a></header>
 <main>
-<nav class="bc"><a href="/">トップ</a> ＞ {e(fp)}のカップル旅行・デート</nav>
+<nav class="bc"><a href="/">トップ</a> ＞ <a href="/guide/">旅先ガイド</a> ＞ {e(region_of(p))} ＞ {e(fp)}</nav>
 <h1>{e(fp)}のカップル旅行・デートガイド</h1>
 <div class="lead">{e(g["catch"])}
 <div class="glance"><div><small>ベストシーズン</small>{e(gl["best"])}</div><div><small>おすすめ日数</small>{e(gl["days"])}</div><div><small>こんなふたりに</small>{e(gl["who"])}</div></div></div>
 <div class="cta"><a href="{plan}">このエリアで旅行プランを作る（無料）</a><a class="sub" href="{e(rakuten(p))}" rel="sponsored noopener">楽天トラベルで{e(fp)}の宿を見る</a></div>
 
-<h2>{e(fp)}の定番デートスポット</h2><ol class="spots">{li(g["date"])}</ol>
+{toc_html}
+<h2 id="spots">{e(fp)}の定番デートスポット</h2><ol class="spots">{li(g["date"])}</ol>
 
-<h2>Instagramで話題の{e(fp)}のリール</h2>
-<p class="note">実際に投稿されて人気になったリールを、ジャンル別に集めました。投稿者の方の作品はInstagramでご覧ください。</p>
-{reel_html or '<p>準備中です。</p>'}
+{f'<h2 id="reels">Instagramで話題の{e(fp)}のリール</h2><p class="note">実際に投稿されて人気になったリールを、ジャンル別に集めました。投稿者の方の作品はInstagramでご覧ください。</p>' + reel_html if reel_html else ''}
 
-<h2>モデルコース：{e(course["name"])}</h2>{days}<p class="note">{e(course.get("note", ""))}</p>
-<div class="cta"><a href="{plan}">出発地と日数に合わせてプランを作る</a></div>
+<h2 id="course">モデルコース：{e(course["name"])}</h2>{days}<p class="note">{e(course.get("note", ""))}</p>
 
-<h2>{e(fp)}で食べたいご当地グルメ</h2><ul class="list">{li(g["food"])}</ul>
+<h2 id="access">主要都市からのアクセスと交通費の目安</h2>
+<p class="note">ふたり旅を想定した、往復・ひとりあたりの目安です。バズたびが距離から計算したおおよその数字で、実際の料金は時期や予約先で変わります。車はガソリン代と高速料金をふたりで割った目安です。</p>
+<div class="tw"><table class="acc"><tr><th></th><th>新幹線・電車</th><th>飛行機</th><th>車</th></tr>{acc_rows}</table></div>
+<p class="note">表の見方：片道の所要時間・往復の交通費（ひとり）。</p>
 
-<h2>泊まるならこのエリア</h2><ul class="list">{li(g["stay"])}</ul>
+<h2 id="plans">バズたびの自動プランの例（{e(rec["from"])}発）</h2>
+<p class="note">バズたびのプラン作成で、{e(rec["from"])}から出発した場合に自動で組んだ例です（{e(PLAN_START)}出発で計算）。距離が近いスポット同士をつないで、無理のない順番にしています。</p>
+<div class="pcs">{plan_cards}</div>
+<h3>「{e(rec["style"])}」の流れ</h3>{rec_days}
+<p class="note">泊まるエリア：{e(rec["stay"])}</p>
+<div class="cta"><a href="{plan}">出発地と日数を変えて、自分用のプランを作る</a></div>
+
+<h2 id="food">{e(fp)}で食べたいご当地グルメ</h2><ul class="list">{li(g["food"])}</ul>
+
+<h2 id="stay">泊まるならこのエリア</h2><ul class="list">{li(g["stay"])}</ul>
 <div class="cta"><a href="{e(rakuten(p))}" rel="sponsored noopener">楽天トラベルで宿をさがす</a><a class="sub" href="{e(jalan(p))}" rel="sponsored noopener">じゃらんで宿をさがす</a></div>
 
 <h2>行き方・基本情報</h2><ul class="list">{li(g["basics"])}</ul>
-<h2>月ごとの見どころ</h2><table class="cal">{cal}</table>
-<h2>失敗しないコツ</h2><ul class="list">{li(g["tips"])}</ul>
+<h2 id="season">月ごとの見どころ</h2><table class="cal">{cal}</table>
+<h2 id="tips">失敗しないコツ</h2><ul class="list">{li(g["tips"])}</ul>
 <h2>雨の日のデート</h2><ul class="list">{li(g["rainy"])}</ul>
 <h2>車で回るなら</h2><ul class="list">{li(g["car"])}</ul>
 <h2>公式の情報</h2><ul class="list">{"".join(f'<li><a href="{e(u)}" rel="noopener" target="_blank">{e(n)}</a> — {e(d)}</li>' for n, u, d in g["links"])}</ul>
 <p class="note">所要時間や見頃は目安です。営業時間・料金・イベントの開催は、おでかけ前に公式サイトでご確認ください。</p>
+
+<h2 id="faq">よくある質問</h2>{faq_html}
 
 <h2>ほかの旅先</h2><div class="others">{others}</div>
 </main>
@@ -122,22 +161,52 @@ def page(p, g, reels, prefs):
 '''
 
 
+def hub(G, R, prefs):
+    title = 'カップル旅行・デートの旅先ガイド一覧｜都道府県別のモデルコースと話題のリール｜バズたび'
+    desc = 'ふたり旅の旅先を都道府県別にまとめたガイド一覧。各県の定番デートスポット、モデルコース、ご当地グルメ、泊まるエリア、交通費の目安、Instagramで話題のリールを掲載しています。'
+    body = ''
+    for r, ps in REGIONS:
+        have = [p for p in ps if p in G]
+        if not have: continue
+        body += f'<h2>{e(r)}</h2>' + ''.join(
+            f'<a class="card" href="/{RT_SLUG[p]}/"><b>{e(full(p))}</b><span>{e(G[p]["catch"])}</span><small>ベスト：{e(G[p]["glance"]["best"])} ・ {e(G[p]["glance"]["days"])} {(" ・ リール" + str(sum(1 for x in R if x["pref"] == p)) + "本") if any(x["pref"] == p for x in R) else ""}</small></a>' for p in have)
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f'{SITE}/{RT_SLUG[p]}/', "name": f'{full(p)}のカップル旅行・デートガイド'} for i, p in enumerate(prefs)]}
+    return f'''<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/guide/">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/guide/"><meta property="og:site_name" content="バズたび">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}
+.card{{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;text-decoration:none;color:var(--ink)}}.card b{{font-size:18px;display:block}}.card span{{display:block}}.card small{{color:var(--sub)}}</style></head><body>
+<p class="pr">#アフィリエイト広告　このサイトには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
+<header><a class="logo" href="/">バズたび</a><a href="/" style="font-weight:700">リールで見る</a></header>
+<main><nav class="bc"><a href="/">トップ</a> ＞ 旅先ガイド</nav>
+<h1>カップル旅行・デートの旅先ガイド</h1>
+<p class="lead">ふたり旅の行き先を、都道府県ごとにまとめています。定番デート、モデルコース、交通費の目安、話題のリールまで、1ページで旅の準備ができます。ガイドは人気の旅先から順に増やしています。</p>
+{body}
+</main><footer><a href="/">バズたび トップ</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer></body></html>
+'''
+
+
 def main():
     d = json.load(open(sys.argv[1], encoding='utf-8'))
     G, R = d['GUIDE'], d['REELS']
+    global PLAN_START; PLAN_START = d.get('planStart', '')
     prefs = [p for p in ORDER if p in G]
     for p in prefs:
         out = ROOT / RT_SLUG[p] / 'index.html'
         out.parent.mkdir(exist_ok=True)
-        out.write_text(page(p, G[p], [r for r in R if r['pref'] == p], prefs), encoding='utf-8')
+        out.write_text(page(p, G[p], [r for r in R if r['pref'] == p], prefs, d['access'][p], d['plans'][p]), encoding='utf-8')
         print('wrote', out.relative_to(ROOT))
+    (ROOT / 'guide').mkdir(exist_ok=True)
+    (ROOT / 'guide' / 'index.html').write_text(hub(G, R, prefs), encoding='utf-8'); print('wrote guide/index.html')
     today = datetime.date.today().isoformat()
-    urls = [(SITE + '/', 'weekly', '1.0')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
+    urls = [(SITE + '/', 'weekly', '1.0')] + [(SITE + '/guide/', 'weekly', '0.9')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, c, pr in urls) + '</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
     # トップの「県別ガイド」リンク一覧（クローラーが見つけられるよう、普通のリンクで置く）
-    links = '<!--GUIDES-->' + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
+    links = '<!--GUIDES--><a href="/guide/">すべての旅先</a>' + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
     idx = re.sub(r'<!--GUIDES-->.*?<!--/GUIDES-->', links, IDX, flags=re.S)
     (ROOT / 'index.html').write_text(idx, encoding='utf-8')
 
