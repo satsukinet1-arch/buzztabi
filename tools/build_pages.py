@@ -68,7 +68,7 @@ def page(p, g, reels, prefs, access, plans):
         rs = [r for r in reels if r['cat'] == cat]
         if not rs: continue
         reel_html += f'<h3>{CATN[cat]}</h3>' + ''.join(
-            f'<div class="reel"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + "・".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>投稿：@{e(r.get("account", ""))}</small> ・ <a href="{e(r["url"])}" rel="noopener" target="_blank">Instagramでリールを見る</a></div>' for r in rs)
+            f'<div class="reel"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>投稿：@{e(r.get("account", ""))}</small> ・ <a href="{e(r["url"])}" rel="noopener" target="_blank">Instagramでリールを見る</a></div>' for r in rs)
     course = g['course']
     days = ''.join(f'<div class="day"><b>{i + 1}日目</b><ol>' + ''.join(f'<li>{e(s)}</li>' for s in d) + '</ol></div>' for i, d in enumerate(course['days']))
     cal = ''.join(f'<tr><th>{m}月</th><td>{"、".join(e(x) for x in g["season"][str(m)])}</td></tr>' for m in range(1, 13))
