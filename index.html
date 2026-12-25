@@ -3453,7 +3453,11 @@ const inSeason = (name, m) => SEASONAL.every(([re, ms]) => !re.test(name) || ms.
 /* その県で回れる候補（行きたいリスト → 厳選リール → ガイド） */
 function pool(p) {
   const seen = new Set(), out = [];
-  const push = x => { const k = clean(x.name).replace(/の/g, ''); if (!k || seen.has(k)) return; seen.add(k); out.push(x); };
+  const BT = /遊覧船|観光船|クルーズ|島めぐり|島巡り/;
+  /* 同じ場所の言い換え（「瑞巌寺と五大堂」と「瑞巌寺」、近くの遊覧船どうし）は1つにまとめる */
+  const push = x => { const k = clean(x.name).replace(/の/g, ''); if (!k || seen.has(k)) return;
+    if (out.some(o => { const e = clean(o.name).replace(/の/g, ''); return (k.length >= 2 && e.includes(k)) || (e.length >= 2 && k.includes(e)) || (BT.test(x.name) && BT.test(o.name) && geoOf(x) && geoOf(o) && kmLL(geoOf(x), geoOf(o)) <= 5); })) return;
+    seen.add(k); out.push(x); };
   want.filter(w => w.pref === p).forEach(w => push({name: w.name, kind: /グルメ/.test(w.kind) ? 'food' : /泊|宿|ホテル/.test(w.kind) ? 'stay' : 'date', desc: '', url: ''}));
   feedItems().filter(x => x.p === p && x.kind !== 'season' && !x.spots).forEach(x => push({name: x.name, kind: x.kind === 'rainy' ? 'date' : x.kind, rain: x.kind === 'rainy', desc: x.desc || '', url: x.url || ''}));
   REELS.filter(r => r.pref === p).forEach(r => (r.spots || []).filter(v => v.kind !== 'snack').forEach(v => push({name: v.name, kind: v.kind, lunch: !!v.lunch, dinner: !!v.dinner, desc: '', url: r.url})));
