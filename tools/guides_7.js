@@ -139,8 +139,8 @@
       ['夏の白浜は渋滞','早めの到着がおすすめ']
     ],
     links: [
-      ['わかやま観光情報（和歌山県公式）','https://www.wakayamakanko.com/','県内の観光情報'],
-      ['南紀白浜観光協会','https://www.nanki-shirahama.com/','白浜の観光情報'],
+      ['和歌山県公式観光サイト','https://www.wakayama-kanko.or.jp/','県内の観光情報'],
+      ['南紀白浜観光協会','https://www.nankishirahama.jp/','白浜の観光情報'],
       ['気象庁','https://www.jma.go.jp/','天気・警報']
     ]
   },

@@ -137,7 +137,7 @@
     ],
     links: [
       ['栃木県公式観光サイト とちぎ旅ネット','https://www.tochigiji.or.jp/','県内の観光情報'],
-      ['日光市観光協会','https://www.nikkokan.jp/','日光の観光情報'],
+      ['日光旅ナビ（日光市観光協会）','https://www.nikko-kankou.org/','日光の観光情報'],
       ['気象庁','https://www.jma.go.jp/','天気・警報']
     ]
   },
@@ -208,7 +208,7 @@
       ['温泉街の中は駐車場から歩いて','湯畑周辺は道が狭い']
     ],
     links: [
-      ['ググっとぐんま（群馬県公式観光サイト）','https://gunma-dc.net/','県内の観光情報'],
+      ['心にググっと観光ぐんま（群馬県公式観光サイト）','https://gunma-kanko.jp/','県内の観光情報'],
       ['草津温泉観光協会','https://www.kusatsu-onsen.ne.jp/','草津の観光情報'],
       ['気象庁','https://www.jma.go.jp/','天気・大雪などの警報']
     ]
@@ -280,7 +280,7 @@
     ],
     links: [
       ['おんせん県おおいた（大分県公式観光サイト）','https://www.visit-oita.jp/','県内の観光情報'],
-      ['由布市まちづくり観光局','https://www.yufuin.gr.jp/','湯布院の観光情報'],
+      ['YUFUINFO（由布市まちづくり観光局）','https://yufuin.gr.jp/','湯布院の観光情報'],
       ['気象庁','https://www.jma.go.jp/','天気・警報']
     ]
   }
