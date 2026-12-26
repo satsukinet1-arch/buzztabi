@@ -205,6 +205,9 @@ def hub(G, R, prefs):
 
 import math
 PRI = {}
+STATS = {}
+def man(n):
+    return f'約{n/10000:.1f}万'.replace('.0万', '万') if n >= 10000 else f'{n:,}'
 def code(r): return r['url'].rstrip('/').split('/')[-1]
 def rid(r): return PRI.get(r['stay']['name'], code(r)) if r.get('stay') else code(r)
 def geo_of(r, GEO):
@@ -256,6 +259,11 @@ def stay_page(r, G, S, GEO):
     if near: faq.append((f'{name}の近くでほかに話題の宿は？', '、'.join(f'{x["stay"]["name"]}（約{round(d)}km）' for d, x in near[:3]) + 'などがあります。'))
     if best: faq.append((f'{fp}旅行のベストシーズンは？', f'{best}がおすすめです。' + (f'{MON}月は{season_now}が見どころです。' if season_now else '')))
     if ski: faq.append((f'{name}はスキー・スノーボードに便利？', 'スキー場に近い・ゲレンデに面した宿としてリールで紹介されています。冬（12月〜3月ごろ）のゲレンデの営業期間は公式サイトでご確認ください。'))
+    pts = []
+    for x in [r] + sib:
+        for t in STATS.get(code(x), {}).get('points', []):
+            if t not in pts: pts.append(t)
+    points_html = f'<h2>リールと投稿から分かること</h2><ul class="list">' + ''.join(f'<li>{e(t)}</li>' for t in pts) + '</ul><p class="note">バズたび編集部がリールと投稿文を見てまとめた内容です（投稿時点）。最新の情報は宿の公式サイトでご確認ください。</p>' if pts else ''
     faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
     lodg = {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": name, "url": url, "description": r.get('note', ''), "address": {"@type": "PostalAddress", "addressRegion": fp, "addressCountry": "JP"}}
     if me: lodg["geo"] = {"@type": "GeoCoordinates", "latitude": me[0], "longitude": me[1]}
@@ -289,6 +297,7 @@ def stay_page(r, G, S, GEO):
 <div class="reel one"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br><small>投稿：@{e(r.get("account", ""))}（作品の権利は投稿者の方にあります）</small><a class="near" href="/#s={e(i)}">日付と人数を入れて予約する</a></div></div>
 {''.join(f'<div class="reel one" style="margin-top:14px"><blockquote class="instagram-media" data-instgrm-permalink="{e(x["url"])}" data-instgrm-version="14"><a class="ig" href="{e(x["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><small>{e(x.get("note", ""))}</small><br><small>投稿：@{e(x.get("account", ""))}（作品の権利は投稿者の方にあります）</small></div></div>' for x in sib)}
 
+{points_html}
 <h2>{e(name)}の基本情報</h2>
 <ul class="list"><li><b class="n">エリア</b>{e(fp)}（{e(region_of(p))}）</li><li><b class="n">予約できるサイト</b>{e(sites)}</li>{f'<li><b class="n">{e(fp)}への行き方</b>{e(acc)}</li>' if acc else ''}{f'<li><b class="n">{e(fp)}のベストシーズン</b>{e(best)}</li>' if best else ''}{f'<li><b class="n">{MON}月の{e(fp)}の見どころ</b>{e(season_now)}</li>' if season_now else ''}</ul>
 <p class="note">料金・空室・送迎などの最新情報は、予約サイトや宿の公式サイトでご確認ください。</p>
@@ -326,8 +335,45 @@ def stay_hub(S, prefs):
 <main><nav class="bc"><a href="/">トップ</a> ＞ リールの宿一覧</nav>
 <h1>インスタで話題の宿一覧</h1>
 <p class="lead">Instagramのリールに、泊まる宿がはっきり映っているものだけを集めました（{len(S)}軒）。宿の名前から、リールと予約ページを見られます。⛷はスキー・スノボ向きの宿です。</p>
+{'<p><a href="/ranking/">インスタでバズった宿ランキングを見る</a></p>' if (ROOT / 'ranking' / 'index.html').exists() else ''}
 {body}
 </main><footer><a href="/">バズたび トップ</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer></body></html>
+"""
+
+
+def ranking(U):
+    rows = []
+    for r in U:
+        st = STATS.get(code(r), {})
+        if st.get('likes') and st.get('followers'):
+            rows.append((st['likes'] / st['followers'], st, r))
+    rows.sort(key=lambda t: -t[0])
+    rows = rows[:30]
+    checked = max((st.get('checked', '') for _, st, _ in rows), default='')
+    ym = f'{checked[:4]}年{int(checked[5:7])}月' if checked else ''
+    title = f'インスタでバズった宿ランキング{f"（{ym}版）" if ym else ""}｜リールの反響で選ぶ人気の宿｜バズたび'
+    desc = f'Instagramのリールで本当に反響が大きかった宿を、フォロワー数に対するいいね数（バズ率）で順位付け。バズたびが集めた{len(U)}軒のリールの宿から独自に集計しました。'
+    li = ''.join(f'<li class="rk"><span class="no">{n}</span><div><a href="/stay/{rid(r)}/"><b>{e(r["stay"]["name"])}</b></a><small>{e(full(r["pref"]))} ・ バズ率 {v*100:.1f}% ・ いいね {st["likes"]:,} ・ フォロワー {man(st["followers"])}</small></div></li>' for n, (v, st, r) in enumerate(rows, 1))
+    ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": title, "itemListOrder": "https://schema.org/ItemListOrderDescending", "itemListElement": [{"@type": "ListItem", "position": n, "url": f'{SITE}/stay/{rid(r)}/', "name": r['stay']['name']} for n, (_, _, r) in enumerate(rows, 1)]},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "バズたび", "item": SITE + '/'}, {"@type": "ListItem", "position": 2, "name": "バズった宿ランキング", "item": SITE + '/ranking/'}]}]
+    return f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/ranking/">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{SITE}/ranking/"><meta property="og:site_name" content="バズたび">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}
+.rks{{list-style:none;padding:0;margin:0;display:grid;gap:8px}}.rk{{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}}.rk .no{{flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900}}.rk small{{display:block;color:var(--sub)}}.rk a{{text-decoration:none;color:var(--ink)}}</style></head><body>
+<p class="pr">#アフィリエイト広告　このサイトには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="/">リールで見る</a></header>
+<main><nav class="bc"><a href="/">トップ</a> ＞ バズった宿ランキング</nav>
+<h1>インスタでバズった宿ランキング{f"（{ym}版）" if ym else ""}</h1>
+<p class="lead">いいねの数だけで比べると、フォロワーの多い人の投稿ばかりが上に来てしまいます。そこでバズたびでは、投稿者のフォロワー数に対していいねがどれだけ付いたか（バズ率）で順位を付けました。フォロワーが少ない人の投稿でも、本当に反響が大きかった宿が分かります。</p>
+<ol class="rks">{li}</ol>
+<h2>集計のしかた</h2>
+<ul class="list"><li><b class="n">対象</b>バズたびに載せているリールの宿（泊まる宿がはっきり映っているリールだけ）</li><li><b class="n">バズ率</b>リールのいいね数 ÷ 投稿者のフォロワー数</li><li><b class="n">集計日</b>{e(checked or "-")}（毎月見直します）</li><li><b class="n">同じ宿</b>リールが2本ある宿は、バズ率が高い方で数えています</li></ul>
+<p class="note">数字は集計日の時点のものです。フォロワー数はInstagramの表示（例：1.2万）をもとにしたおおよその数です。</p>
+<p><a href="/stay/">リールの宿一覧を見る</a></p>
+</main><footer><a href="/">バズたび トップ</a> ・ <a href="/stay/">リールの宿一覧</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer></body></html>
 """
 
 
@@ -338,6 +384,9 @@ def main():
     GEO = d.get('GEO', {})
     S = [r for r in R if r and r.get('stay')]
     S.sort(key=lambda r: (ORDER.index(r['pref']) if r['pref'] in ORDER else 99))
+    STATS.clear()
+    sp = ROOT / 'data' / 'reel_stats.json'
+    if sp.exists(): STATS.update(json.load(open(sp, encoding='utf-8')))
     PRI.clear()
     for r in S: PRI.setdefault(r['stay']['name'], code(r))
     U = [r for r in S if PRI[r['stay']['name']] == code(r)]
@@ -355,13 +404,24 @@ def main():
         o.parent.mkdir(parents=True, exist_ok=True)
         o.write_text(stay_page(r, G, S, GEO), encoding='utf-8')
     (ROOT / 'stay' / 'index.html').write_text(stay_hub(U, prefs), encoding='utf-8'); print('wrote stay pages', len(U))
+    def best_rate(r):
+        c = [STATS.get(code(x), {}) for x in S if x['stay']['name'] == r['stay']['name']]
+        c = [t for t in c if t.get('likes') and t.get('followers')]
+        return max(c, key=lambda t: t['likes'] / t['followers']) if c else {}
+    for r in U:
+        b = best_rate(r)
+        if b: STATS.setdefault(code(r), {}); STATS[code(r)] = {**STATS[code(r)], 'likes': b['likes'], 'followers': b['followers'], 'checked': b.get('checked', '')}
+    has_rank = sum(1 for r in U if STATS.get(code(r), {}).get('likes')) >= 100
+    if has_rank:
+        (ROOT / 'ranking').mkdir(exist_ok=True)
+        (ROOT / 'ranking' / 'index.html').write_text(ranking(U), encoding='utf-8'); print('wrote ranking')
     today = datetime.date.today().isoformat()
-    urls = [(SITE + '/', 'weekly', '1.0')] + [(SITE + '/guide/', 'weekly', '0.9')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/stay/', 'weekly', '0.8')] + [(f'{SITE}/stay/{rid(r)}/', 'weekly', '0.7') for r in U] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
+    urls = [(SITE + '/', 'weekly', '1.0')] + [(SITE + '/guide/', 'weekly', '0.9')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/stay/', 'weekly', '0.8')] + ([(SITE + '/ranking/', 'weekly', '0.8')] if has_rank else []) + [(f'{SITE}/stay/{rid(r)}/', 'weekly', '0.7') for r in U] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, c, pr in urls) + '</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
     # トップの「県別ガイド」リンク一覧（クローラーが見つけられるよう、普通のリンクで置く）
-    links = '<!--GUIDES--><a href="/guide/">すべての旅先</a><a href="/stay/">リールの宿一覧</a>' + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
+    links = '<!--GUIDES--><a href="/guide/">すべての旅先</a><a href="/stay/">リールの宿一覧</a>' + ('<a href="/ranking/">バズった宿ランキング</a>' if has_rank else '') + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
     idx = re.sub(r'<!--GUIDES-->.*?<!--/GUIDES-->', links, (ROOT / 'index.html').read_text(encoding='utf-8'), flags=re.S)
     (ROOT / 'index.html').write_text(idx, encoding='utf-8')
 
