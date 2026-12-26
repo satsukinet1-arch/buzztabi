@@ -254,9 +254,15 @@ const REELS = [
   {"pref": "大分", "cat": "stay", "spot": "クアパーク長湯（長湯温泉）", "note": "国内でも珍しい炭酸泉をかけ流しで楽しめる温泉リゾート。水着で入れる歩行湯や露天風呂があり、コテージ風のホテルに泊まれる（宿の公式リール）。", "url": "https://www.instagram.com/reel/DT-mhNrEZrc/", "account": "kur_park.nagayu", "stay": {"name": "クアパーク長湯", "rakuten": 176716}},
   {"pref": "長崎", "cat": "stay", "spot": "ホテルヨーロッパ（ハウステンボス）", "note": "専用クルーザーでチェックインする、ハウステンボス内のヨーロッパ風ホテル。窓からの運河の景色と豪華な朝食ブッフェが人気。", "url": "https://www.instagram.com/reel/DKPJP8YTl09/", "account": "iam_yui_o0", "stay": {"name": "ホテルヨーロッパ ハウステンボス", "rakuten": 9159}},
   {"pref": "奈良", "cat": "stay", "spot": "奈良旅館別館 sweet螢・源", "note": "JR奈良駅から徒歩3分、2室だけの全室スイート。ガラス張りの檜の個室露天風呂でゆっくり過ごせる隠れ家宿。", "url": "https://www.instagram.com/reel/C7MHY-lJSnW/", "account": "tabi_nara", "stay": {"name": "奈良旅館別館 Sweet 螢・源", "rakuten": 189244}},
-  {"pref": "山口", "cat": "stay", "spot": "長門湯本温泉 別邸 音信", "note": "大谷山荘の別邸。全室露天風呂付きの客室で、長門湯本温泉の川沿いの景色を眺めながらゆっくり過ごせる。", "url": "https://www.instagram.com/reel/CiH7SR9DKB2/", "account": "ochika.no.insta", "stay": {"name": "長門湯本温泉 別邸 音信", "rakuten": 80652}}
+  {"pref": "山口", "cat": "stay", "spot": "長門湯本温泉 別邸 音信", "note": "大谷山荘の別邸。全室露天風呂付きの客室で、長門湯本温泉の川沿いの景色を眺めながらゆっくり過ごせる。", "url": "https://www.instagram.com/reel/CiH7SR9DKB2/", "account": "ochika.no.insta", "stay": {"name": "長門湯本温泉 別邸 音信", "rakuten": 80652}},
+  {"pref": "鳥取", "cat": "stay", "spot": "大江戸温泉物語 かいけ", "note": "皆生温泉の海沿いにある宿。和洋のバイキングが豪華で、温泉とあわせて気軽に楽しめる。", "url": "https://www.instagram.com/reel/DcibGzgMjVv/", "account": "luv.shimane", "stay": {"name": "大江戸温泉物語 かいけ", "rakuten": 108907}},
+  {"pref": "大阪", "cat": "stay", "spot": "ホテルエルシエント大阪梅田", "note": "梅田駅近くで1泊5,000円台から。チェックイン前からラウンジが使える、コスパのいい都市ホテル。", "url": "https://www.instagram.com/reel/DYKAKHWRxj0/", "account": "fuu_date", "stay": {"name": "ホテル エルシエント大阪梅田", "rakuten": 178973}},
+  {"pref": "兵庫", "cat": "stay", "spot": "SAN AWAJI（淡路島）", "note": "淡路島のサンセットラインにある一棟貸しヴィラ。全室オーシャンビューで、テラスのジャグジーとサウナから夕日が見える。", "url": "https://www.instagram.com/reel/DZkKC4-T5fq/", "account": "osaka_datelog", "stay": {"name": "SAN AWAJI", "rakuten": 198310}}
 ];
 const GEO = {
+  '大江戸温泉物語 かいけ': [35.4440, 133.3740],
+  'ホテルエルシエント大阪梅田': [34.7006, 135.5005],
+  'SAN AWAJI（淡路島）': [34.4930, 134.8530],
   '長門湯本温泉 別邸 音信': [34.3367, 131.1848],
   'ホテルヨーロッパ（ハウステンボス）': [33.0849, 129.7934],
   '奈良旅館別館 sweet螢・源': [34.6815, 135.8215],
