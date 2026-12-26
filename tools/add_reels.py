@@ -1,7 +1,7 @@
 """リールを REELS に追加する。使い方: python3 tools/add_reels.py reels.json
 reels.json = [{pref, cat, spot, note, id, account, geo?, spots?, walk?}]（geo はスポットの位置、spots はまとめリールの登場スポット）"""
 import json, sys
-p = 'index.html'; s = open(p, encoding='utf-8').read()
+p = 'data/reels.js'; s = open(p, encoding='utf-8').read()
 new = json.load(open(sys.argv[1], encoding='utf-8'))
 i = s.index('const REELS = ['); j = s.index('\n];', i)
 lines, geo = [], {}

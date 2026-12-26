@@ -9,9 +9,8 @@ import json, re, sys, html, datetime, pathlib, urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://buzz-tabi.com'
-IDX = (ROOT / 'index.html').read_text(encoding='utf-8')
 CFG = (ROOT / 'config.js').read_text(encoding='utf-8')
-RT_SLUG = dict(re.findall(r"'([^']+)':'([a-z]+)'", re.search(r'const RT_SLUG = \{(.*?)\};', IDX).group(1)))
+RT_SLUG = dict(re.findall(r"'([^']+)':'([a-z]+)'", re.search(r'const RT_SLUG = \{(.*?)\};', (ROOT / 'tools/consts.js').read_text(encoding='utf-8')).group(1)))
 RK_ID = re.search(r"affiliateId:\s*'([^']*)'", CFG).group(1)
 A8_JALAN = (re.search(r"jalan:\s*'([^']*)'", CFG) or [None, ''])[1]
 ORDER = ['北海道','青森','岩手','宮城','秋田','山形','福島','茨城','栃木','群馬','埼玉','千葉','東京','神奈川','新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知','三重','滋賀','京都','大阪','兵庫','奈良','和歌山','鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知','福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄']
@@ -76,17 +75,18 @@ ol.spots li b.n{color:var(--ink);font-size:16px;margin-bottom:2px}
 .reel{border-radius:18px;padding:0;overflow:hidden;margin:0}.reel .rt{padding:12px 14px}
 .reel blockquote.instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important}
 .reel .ig{display:block;background:linear-gradient(160deg,#0e5561,#0a2f36);color:#fff;padding:40px 16px;text-align:center;font-weight:700;text-decoration:none}
-.day{border-radius:16px}.toc{border-radius:16px}
+.day{border-radius:16px}
+.reel a.near{display:block;margin-top:8px;text-align:center;background:#d24a22;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:10px}.toc{border-radius:16px}
 .mbar{position:fixed;inset:auto 0 0 0;z-index:20;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none}
 .mbar a{display:block;text-align:center;background:#d24a22;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:13px}
 @media(max-width:760px){.mbar{display:block}body{padding-bottom:76px}.toc ol{columns:1}header .hbtn{display:none}}"""
 
 
-def page(p, g, reels, prefs, access, plans):
+def page(p, g, reels, prefs):
     fp, slug = full(p), RT_SLUG[p]
     url = f'{SITE}/{slug}/'
-    title = f'{fp}のカップル旅行・デートガイド｜' + ('バズったリールとモデルコース' if reels else 'モデルコースと交通費の目安') + '｜バズたび'
-    desc = f'{fp}のふたり旅ガイド。{g["catch"]}。定番デートスポット、モデルコース、ご当地グルメ、泊まるエリア、月ごとの見どころ、主要都市からの交通費の目安' + (f'、Instagramで話題のリール{len(reels)}本' if reels else '') + 'をまとめました。'
+    title = f'{fp}のカップル旅行・デートガイド｜' + ('バズったリールと近くの宿' if reels else '定番スポットと泊まるエリア') + '｜バズたび'
+    desc = f'{fp}のふたり旅ガイド。{g["catch"]}。定番デートスポット、モデルコース、ご当地グルメ、泊まるエリア、月ごとの見どころ' + (f'、Instagramで話題のリール{len(reels)}本' if reels else '') + 'をまとめました。'
     gl = g['glance']
     li = lambda arr: ''.join(f'<li><b class="n">{e(a)}</b>{e(b)}</li>' for a, b in arr)
     reel_html = ''
@@ -94,29 +94,23 @@ def page(p, g, reels, prefs, access, plans):
         rs = [r for r in reels if r['cat'] == cat]
         if not rs: continue
         reel_html += f'<h3>{CATN[cat]}</h3><div class="reels">' + ''.join(
-            f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>投稿：@{e(r.get("account", ""))}</small></div></div>' for r in rs) + '</div>'
+            f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>投稿：@{e(r.get("account", ""))}</small><a class="near" href="/#s={e(r["url"].rstrip("/").split("/")[-1])}">この近くの宿を見る</a></div></div>' for r in rs) + '</div>'
     course = g['course']
     days = ''.join(f'<div class="day"><b>{i + 1}日目</b><ol>' + ''.join(f'<li>{e(s)}</li>' for s in d) + '</ol></div>' for i, d in enumerate(course['days']))
     cal = ''.join(f'<tr><th>{m}月</th><td>{"、".join(e(x) for x in g["season"][str(m)])}</td></tr>' for m in range(1, 13))
     app = f'/#p={urllib.parse.quote(p)}'
-    plan = app + '/plan'
     near = [q for q in prefs if q != p and region_of(q) == region_of(p)]
     others = ''.join(f'<a href="/{RT_SLUG[q]}/">{e(full(q))}</a>' for q in near + [q for q in prefs if q != p and q not in near])
-    acc_rows = ''.join(f'<tr><th>{e(ORGN[a["from"]])}から</th>' + ''.join(
-        f'<td>{e(next((m["h"] + "・" + m["cost"] for m in a["modes"] if m["mode"] == mode), "—"))}</td>' for mode in ('rail', 'air', 'car')) + '</tr>' for a in access)
-    rec = plans[1]
-    plan_cards = ''.join(f'<div class="pc"><b>{e(x["style"])}</b><small>{e(x["note"])}</small><dl><dt>日数</dt><dd>{"日帰り" if not x["nights"] else str(x["nights"]) + "泊" + str(x["nights"] + 1) + "日"}</dd><dt>移動</dt><dd>{e(x["move"])}</dd><dt>ひとり</dt><dd>約{e(x["per"])}</dd></dl></div>' for x in plans)
-    rec_days = ''.join(f'<div class="day"><b>{i + 1}日目</b><ol>' + ''.join(f'<li>{e(st)}</li>' for st in d) + '</ol></div>' for i, d in enumerate(rec['days']))
     faq = [
         (f'{fp}のカップル旅行は何泊がおすすめ？', f'{gl["days"]}が目安です。' + next((v for k, v in g['basics'] if k == 'おすすめ日数'), '')),
         (f'{fp}のベストシーズンはいつ？', f'{gl["best"]}がおすすめです。' + next((v for k, v in g['basics'] if k == 'ベストシーズン'), '')),
-        (f'{rec["from"]}から{fp}への行き方は？', '。'.join(v for k, v in g['basics'] if k in ('行き方',) or k.endswith('へ')) + '。'),
+        (f'{fp}への行き方は？', '。'.join(v for k, v in g['basics'] if k in ('行き方',) or k.endswith('へ')) + '。'),
         (f'{fp}でカップルにおすすめのデートスポットは？', '、'.join(a for a, _ in g['date'][:4]) + 'などが定番です。'),
         (f'{fp}で泊まるならどのエリア？', '、'.join(f'{a}（{b}）' for a, b in g['stay'][:3]) + 'が選びやすいエリアです。'),
         (f'{fp}で雨の日のデートは？', '、'.join(f'{a}（{b}）' for a, b in g['rainy'][:3]) + 'など、屋内で楽しめる場所があります。'),
     ]
     faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
-    toc = [('spots', '定番デートスポット'), ('islands', '島めぐり'), ('reels', '話題のリール'), ('course', 'モデルコース'), ('access', 'アクセスと交通費の目安'), ('plans', '自動プランの例'), ('food', 'ご当地グルメ'), ('stay', '泊まるエリア'), ('season', '月ごとの見どころ'), ('tips', '失敗しないコツ'), ('faq', 'よくある質問')]
+    toc = [('spots', '定番デートスポット'), ('islands', '島めぐり'), ('reels', '話題のリール'), ('course', 'モデルコース'), ('food', 'ご当地グルメ'), ('stay', '泊まるエリア'), ('season', '月ごとの見どころ'), ('tips', '失敗しないコツ'), ('faq', 'よくある質問')]
     if not reels: toc = [t for t in toc if t[0] != 'reels']
     if not g.get('islands'): toc = [t for t in toc if t[0] != 'islands']
     else: faq.append((f'{fp}でカップルにおすすめの島は？', '、'.join(f'{a}（{b}）' for a, b in g['islands'][:3]) + 'などがあります。'))
@@ -141,13 +135,13 @@ def page(p, g, reels, prefs, access, plans):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
 <p class="pr">#アフィリエイト広告　このページには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
-<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="{plan}">無料でプランを作る</a></header>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="{app}">リールから宿をさがす</a></header>
 <div class="phero"><div class="in">
 <nav class="bc"><a href="/">トップ</a> ＞ <a href="/guide/">旅先ガイド</a> ＞ {e(region_of(p))} ＞ {e(fp)}</nav>
 <h1>{e(fp)}のカップル旅行・デートガイド</h1>
 <p class="catch">{e(g["catch"])}</p>
 <div class="glance"><div><small>ベストシーズン</small>{e(gl["best"])}</div><div><small>おすすめ日数</small>{e(gl["days"])}</div><div><small>こんなふたりに</small>{e(gl["who"])}</div></div>
-<div class="cta"><a href="{plan}">このエリアで旅行プランを作る（無料）</a><a class="sub" href="{e(rakuten(p))}" rel="sponsored noopener">楽天トラベルで{e(fp)}の宿を見る</a></div>
+<div class="cta"><a href="{app}">{e(fp)}のリールから近くの宿をさがす</a><a class="sub" href="{e(rakuten(p))}" rel="sponsored noopener">楽天トラベルで{e(fp)}の宿を見る</a></div>
 </div></div>
 <main>
 
@@ -158,18 +152,6 @@ def page(p, g, reels, prefs, access, plans):
 {f'<h2 id="reels">Instagramで話題の{e(fp)}のリール</h2><p class="note">実際に投稿されて人気になったリールを、ジャンル別に集めました。投稿者の方の作品はInstagramでご覧ください。</p>' + reel_html if reel_html else ''}
 
 <h2 id="course">モデルコース：{e(course["name"])}</h2>{days}<p class="note">{e(course.get("note", ""))}</p>
-
-<h2 id="access">主要都市からのアクセスと交通費の目安</h2>
-<p class="note">ふたり旅を想定した、往復・ひとりあたりの目安です。バズたびが距離から計算したおおよその数字で、実際の料金は時期や予約先で変わります。車はガソリン代と高速料金をふたりで割った目安です。</p>
-<div class="tw"><table class="acc"><tr><th></th><th>新幹線・電車</th><th>飛行機</th><th>車</th></tr>{acc_rows}</table></div>
-<p class="note">表の見方：片道の所要時間・往復の交通費（ひとり）。</p>
-
-<h2 id="plans">バズたびの自動プランの例（{e(rec["from"])}発）</h2>
-<p class="note">バズたびのプラン作成で、{e(rec["from"])}から出発した場合に自動で組んだ例です（{e(PLAN_START)}出発で計算）。距離が近いスポット同士をつないで、無理のない順番にしています。</p>
-<div class="pcs">{plan_cards}</div>
-<h3>「{e(rec["style"])}」の流れ</h3>{rec_days}
-<p class="note">泊まるエリア：{e(rec["stay"])}</p>
-<div class="cta"><a href="{plan}">出発地と日数を変えて、自分用のプランを作る</a></div>
 
 <h2 id="food">{e(fp)}で食べたいご当地グルメ</h2><ul class="list">{li(g["food"])}</ul>
 
@@ -189,7 +171,7 @@ def page(p, g, reels, prefs, access, plans):
 <h2>ほかの旅先</h2><div class="others">{others}</div>
 </main>
 <footer><a href="/">バズたび トップ</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer>
-<div class="mbar"><a href="{plan}">{e(fp)}の旅プランを無料で作る</a></div>
+<div class="mbar"><a href="{app}">{e(fp)}のリールから宿をさがす</a></div>
 {'<script async src="https://www.instagram.com/embed.js"></script>' if reel_html else ''}
 </body></html>
 '''
@@ -197,7 +179,7 @@ def page(p, g, reels, prefs, access, plans):
 
 def hub(G, R, prefs):
     title = 'カップル旅行・デートの旅先ガイド一覧｜都道府県別のモデルコースと話題のリール｜バズたび'
-    desc = 'ふたり旅の旅先を都道府県別にまとめたガイド一覧。各県の定番デートスポット、モデルコース、ご当地グルメ、泊まるエリア、交通費の目安、Instagramで話題のリールを掲載しています。'
+    desc = 'ふたり旅の旅先を都道府県別にまとめたガイド一覧。各県の定番デートスポット、モデルコース、ご当地グルメ、泊まるエリア、Instagramで話題のリールを掲載しています。'
     body = ''
     for r, ps in REGIONS:
         have = [p for p in ps if p in G]
@@ -216,7 +198,7 @@ def hub(G, R, prefs):
 <header><a class="logo" href="/">バズたび</a><a href="/" style="font-weight:700">リールで見る</a></header>
 <main><nav class="bc"><a href="/">トップ</a> ＞ 旅先ガイド</nav>
 <h1>カップル旅行・デートの旅先ガイド</h1>
-<p class="lead">ふたり旅の行き先を、都道府県ごとにまとめています。定番デート、モデルコース、交通費の目安、話題のリールまで、1ページで旅の準備ができます。ガイドは人気の旅先から順に増やしています。</p>
+<p class="lead">ふたり旅の行き先を、都道府県ごとにまとめています。定番デート、モデルコース、話題のリールと近くの宿まで、1ページで旅の準備ができます。ガイドは人気の旅先から順に増やしています。</p>
 {body}
 </main><footer><a href="/">バズたび トップ</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer></body></html>
 '''
@@ -225,12 +207,11 @@ def hub(G, R, prefs):
 def main():
     d = json.load(open(sys.argv[1], encoding='utf-8'))
     G, R = d['GUIDE'], d['REELS']
-    global PLAN_START; PLAN_START = d.get('planStart', '')
     prefs = [p for p in ORDER if p in G]
     for p in prefs:
         out = ROOT / RT_SLUG[p] / 'index.html'
         out.parent.mkdir(exist_ok=True)
-        out.write_text(page(p, G[p], [r for r in R if r['pref'] == p], prefs, d['access'][p], d['plans'][p]), encoding='utf-8')
+        out.write_text(page(p, G[p], [r for r in R if r['pref'] == p], prefs), encoding='utf-8')
         print('wrote', out.relative_to(ROOT))
     (ROOT / 'guide').mkdir(exist_ok=True)
     (ROOT / 'guide' / 'index.html').write_text(hub(G, R, prefs), encoding='utf-8'); print('wrote guide/index.html')
@@ -241,7 +222,7 @@ def main():
     (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
     # トップの「県別ガイド」リンク一覧（クローラーが見つけられるよう、普通のリンクで置く）
     links = '<!--GUIDES--><a href="/guide/">すべての旅先</a>' + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
-    idx = re.sub(r'<!--GUIDES-->.*?<!--/GUIDES-->', links, IDX, flags=re.S)
+    idx = re.sub(r'<!--GUIDES-->.*?<!--/GUIDES-->', links, (ROOT / 'index.html').read_text(encoding='utf-8'), flags=re.S)
     (ROOT / 'index.html').write_text(idx, encoding='utf-8')
 
 

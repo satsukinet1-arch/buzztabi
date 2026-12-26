@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バズたび｜インスタで見たあの場所の、近くの宿をすぐ予約</title>
+<meta name="description" content="Instagramでバズった旅行リールから行きたい場所を選ぶだけ。日付と人数を入れておけば、そのスポットの近くで空室のある宿（楽天トラベル・じゃらん）にワンタップで進めます。全国47都道府県・リール160本以上。">
+<link rel="canonical" href="https://buzz-tabi.com/">
+<meta property="og:title" content="バズたび｜インスタで見たあの場所の、近くの宿をすぐ予約">
+<meta property="og:description" content="バズった旅行リールを選ぶだけ。そのスポット近くの空室へワンタップ。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buzz-tabi.com/">
+<meta property="og:site_name" content="バズたび">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"バズたび","url":"https://buzz-tabi.com/","description":"インスタでバズった旅行リールから、そのスポット近くの宿を探して予約できるサイト"}</script>
+<style>
+/* 方針：リールを見る → 日付と人数 → 近くの宿へ。迷わせるものは置かない */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#0f1c1f);--card:light-dark(#fff,#162a2d);--ink:light-dark(#14262a,#eef3f1);--sub:light-dark(#566a6d,#a9bbb9);
+--line:light-dark(#dfe5e2,#2a3d40);--brand:light-dark(#0e6b78,#3fb3c1);--soft:light-dark(#e3f0f1,#1b3337);--cta:#d24a22;--cta2:#b83c18;--sand:light-dark(#f6ecd9,#3a3222)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;padding-bottom:84px}
+a{color:var(--brand)}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.prnote{margin:0;padding:4px 12px;font-size:11px;color:var(--sub);text-align:center;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.logo{display:flex;align-items:center;gap:4px;font-weight:900;font-size:22px;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:18px;font-weight:700;font-size:14px}.top nav a{color:var(--ink);text-decoration:none}
+@media(max-width:700px){.top nav a.pc{display:none}}
+
+/* ヒーロー */
+.hero{color:#fff;background:radial-gradient(60% 90% at 95% 0%,rgba(255,170,90,.38),transparent 60%),linear-gradient(160deg,#0a2f36,#0e5561 60%,#13707c);padding:34px 0 30px}
+.hero h1{font-size:clamp(28px,5.4vw,48px);line-height:1.3;margin:0 0 10px;font-weight:900;letter-spacing:.01em}
+.nb{display:inline-block}
+.hero .lead{font-size:clamp(15px,2vw,18px);margin:0 0 20px;color:rgba(255,255,255,.9);max-width:40em}
+.box{background:var(--card);color:var(--ink);border-radius:22px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.22);max-width:780px}
+.box h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.box h2 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.cond{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.cond label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--sub)}
+.cond input,.cond select{margin-top:2px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 10px;font-size:16px;font-weight:700;color:var(--ink)}
+.search{margin-top:14px}
+.search input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);padding:8px 18px 8px 44px;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23779' stroke-width='2.2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center;background-size:20px}
+.how{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;font-weight:700;color:rgba(255,255,255,.92)}
+.how li::before{content:attr(data-n);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#fff;color:#0e5561;font-size:12px;margin-right:6px}
+@media(max-width:560px){.cond{grid-template-columns:1fr 1fr}.cond label:first-child{grid-column:1/-1}.hero{padding:24px 0 22px}}
+
+/* 絞り込み */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 14px}
+.filters select{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:6px 14px;font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font-size:14px;color:var(--sub);margin-left:auto}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:34px}
+.sechead h2{font-size:clamp(22px,3vw,28px);margin:0}
+.clear{border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;text-decoration:underline}
+
+/* リールカード */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.media blockquote.instagram-media{margin:0!important;min-width:0!important;width:100%!important;max-width:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.media iframe{border-radius:0!important}
+.ph{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:4/5;padding:18px;color:#fff;text-decoration:none;background:radial-gradient(70% 60% at 85% 10%,rgba(255,170,90,.45),transparent 60%),linear-gradient(165deg,#13707c,#0a2f36)}
+.ph.food{background:radial-gradient(70% 60% at 85% 10%,rgba(255,220,120,.5),transparent 60%),linear-gradient(165deg,#b5532a,#4a1d0e)}
+.ph.stay{background:radial-gradient(70% 60% at 85% 10%,rgba(255,200,160,.45),transparent 60%),linear-gradient(165deg,#6b4e8a,#24163a)}
+.ph.cafe{background:radial-gradient(70% 60% at 85% 10%,rgba(255,190,120,.5),transparent 60%),linear-gradient(165deg,#2c3e70,#0d1430)}
+.ph b{font-size:26px;line-height:1.35}.ph span{font-size:13px;font-weight:700;opacity:.85}
+.ph em{font-style:normal;align-self:flex-start;margin-top:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.meta{margin:0;font-size:13px;color:var(--sub);font-weight:700;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.ssn{background:var(--sand);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:12px}.ssn.now{background:#d24a22;color:#fff}
+.cb h3{margin:0;font-size:20px;line-height:1.4}
+.note{margin:0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.book{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--cta);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border-radius:16px;padding:12px 14px;margin-top:6px;border:0;cursor:pointer;width:100%;line-height:1.4}
+.book:hover{background:var(--cta2)}.book small{font-weight:700;font-size:12px;opacity:.92;margin-top:2px}
+.subs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:700;justify-content:center;margin-top:2px}
+.subs a{color:var(--brand);text-decoration:none;padding:6px 0}
+.more{display:flex;justify-content:center;margin:22px 0}
+.more button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:12px 28px;font-weight:700;cursor:pointer;min-height:48px}
+.empty{grid-column:1/-1;background:var(--soft);border-radius:18px;padding:20px}
+
+/* 県から */
+.regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:12px}
+.region{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.region b{display:block;margin-bottom:6px}
+.region button{border:0;background:var(--soft);border-radius:999px;padding:4px 12px;margin:3px 3px 3px 0;font-weight:700;font-size:14px;cursor:pointer;min-height:36px}
+.region button small{color:var(--sub);font-weight:500;margin-left:2px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+.faq summary{font-weight:700;cursor:pointer}.faq p{margin:8px 0 0;color:var(--sub)}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:22px 0 30px;font-size:13px;color:var(--sub)}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px}footer a{color:var(--sub)}
+
+/* 条件ピル（どこにいても条件を変えられる） */
+.pill{transition:opacity .2s,translate .2s;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:35;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap;max-width:calc(100vw - 24px)}
+.pill.hide{opacity:0;pointer-events:none;translate:0 20px}
+.pill u{text-decoration:none;background:var(--cta);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+
+/* シート */
+.sheet{position:fixed;inset:auto 0 0 0;max-height:88vh;overflow:auto;background:light-dark(#fbfaf5,#1c3236);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(10,30,35,.25);padding:18px max(5vw,16px) calc(26px + env(safe-area-inset-bottom));z-index:50;display:none}
+.sheet.on{display:block}
+@media(min-width:760px){.sheet{left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);width:560px;border-radius:24px}}
+body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,15,18,.55);z-index:45}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.shead h2{margin:0;font-size:21px;line-height:1.4}.shead p{margin:2px 0 0;font-size:13px;color:var(--sub);font-weight:700}
+.x{flex:none;border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer;line-height:1}
+.slist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.slist li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.slist b{display:block;margin-bottom:4px}
+.hint{font-size:13px;color:var(--sub);margin:10px 0 0}
+</style>
+</head>
+<body>
+<p class="prnote">#アフィリエイト広告　当サイトは、楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を掲載しています。</p>
+<header class="top"><div class="wrap">
+  %%LOGO%%
+  <nav aria-label="メニュー"><a href="#reels">リールから探す</a><a class="pc" href="#prefs">県から探す</a><a class="pc" href="/guide/">旅先ガイド</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1><span class="nb">インスタで見た</span><span class="nb">あの場所の、</span><br><span class="nb">近くの宿が</span><span class="nb">すぐ見つかる。</span></h1>
+  <p class="lead">バズった旅行リールから行きたい場所を選ぶだけ。そのスポットの近くで、空室のある宿にワンタップで進めます。</p>
+  <div class="box">
+    <h2><i>1</i>いつ・何人で泊まる？</h2>
+    <div class="cond" id="condHero"></div>
+    <div class="search"><label class="sr" for="q" style="position:absolute;left:-9999px">場所・県名で探す</label>
+      <input id="q" type="search" placeholder="場所・県名で探す（例：登別、海中鳥居、京都）" autocomplete="off" enterkeyhint="search"></div>
+  </div>
+  <ol class="how"><li data-n="1">日付と人数を入れる</li><li data-n="2">行きたいリールを選ぶ</li><li data-n="3">近くの空室を見て予約</li></ol>
+</div></section>
+
+<main class="wrap">
+  <div class="sechead" id="reels"><h2>バズった旅先リール</h2><button class="clear" type="button" id="clear" hidden>絞り込みを解除</button></div>
+  <div class="filters">
+    <select id="fPref" aria-label="エリア"></select>
+    <div class="chips" id="fCat" role="group" aria-label="ジャンル"></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="more" id="more"></div>
+
+  <div class="sechead" id="prefs"><h2>県から探す</h2></div>
+  <div class="regions" id="regions"></div>
+
+  <section class="faq"><div class="sechead"><h2>よくある質問</h2></div>
+    <details><summary>どうやって宿を探すの？</summary><p>リールの「この近くの空室を見る」を押すと、楽天トラベルでそのスポットから半径5km以内の宿を、入力した日付・人数で表示します。見つからないときは「範囲を広げる」や、じゃらんでも探せます。</p></details>
+    <details><summary>予約はバズたびでするの？</summary><p>予約は楽天トラベル・じゃらんの公式サイトで行います。バズたびは宿の検索ページへご案内するだけで、手数料はかかりません。</p></details>
+    <details><summary>リールの場所は正確？</summary><p>リールの内容と公式情報を照らし合わせて、スポットの位置を登録しています。見頃や営業時間は変わることがあるので、おでかけ前に公式情報もご確認ください。</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fl"><b>旅先ガイド：</b>%%GUIDES%%</div>
+  <div class="fl"><a href="about.html">運営者情報</a><a href="privacy.html">プライバシーポリシー</a></div>
+  バズたび ・ 運営：AI制作所さつき ・ 宿へのリンクには広告（アフィリエイト）を含みます。見頃・料金は目安です。お出かけ前に公式情報をご確認ください。Instagramは Meta Platforms, Inc. の商標です。
+</div></footer>
+
+<button class="pill" type="button" id="pill"></button>
+
+<div class="sheet" id="condSheet" role="dialog" aria-label="日付と人数">
+  <div class="shead"><div><h2>いつ・何人で泊まる？</h2><p>リールの宿ボタンに、この条件が入ります</p></div><button class="x" type="button" data-close aria-label="閉じる">×</button></div>
+  <div class="cond" id="condSheetBody" style="margin-top:14px"></div>
+  <button class="book" type="button" data-close style="margin-top:16px">この条件でリールを見る</button>
+</div>
+<div class="sheet" id="spotSheet" role="dialog" aria-label="近くの宿をさがす"><div id="spotBody"></div></div>
+
+<script src="config.js"></script>
+<script src="data/reels.js"></script>
+<script>
+%%CONSTS%%
+const REGIONS = [
+  ['北海道・東北', ['北海道','青森','岩手','宮城','秋田','山形','福島']],
+  ['関東', ['茨城','栃木','群馬','埼玉','千葉','東京','神奈川']],
+  ['中部', ['新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知']],
+  ['近畿', ['三重','滋賀','京都','大阪','兵庫','奈良','和歌山']],
+  ['中国・四国', ['鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知']],
+  ['九州・沖縄', ['福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄']]
+];
+const ALL = REGIONS.flatMap(r => r[1]);
+const CATS = [['all', 'すべて'], ['view', '絶景・デート'], ['stay', '温泉・宿'], ['food', 'グルメ'], ['cafe', 'カフェ・夜景']];
+const CATN = Object.fromEntries(CATS);
+const FEATURED = ['DFhkR7Avsgr', 'CjkfEuEO-MN', 'C6-6hrNS-sp', 'C7tVbF1PaVJ', 'DXP610rEihp', 'C3kK1Knv58W'];
+const CFG = window.FUTARIPP_CONFIG || {}, RK = CFG.rakuten || {}, A8 = CFG.a8 || {};
+const STEP = 12, KM = 5, KM_WIDE = 15;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fullName = p => p === '北海道' ? '北海道' : p === '東京' ? '東京都' : (p === '京都' || p === '大阪') ? p + '府' : p + '県';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const todayIso = () => isoLocal(new Date());
+const month = new Date().getMonth() + 1;
+
+/* ---------- データ ---------- */
+const codeOf = u => (String(u).match(/\/(?:reel|p)\/([^/?#]+)/) || [])[1] || '';
+const seasonOf = name => { const hit = SEASONAL.find(([re]) => re.test(name)); return hit ? hit[1] : null; };
+const ITEMS = REELS.map((r, i) => {
+  const spots = (r.spots || []).filter(s => s.kind !== 'snack').map(s => ({name: s.name, geo: s.geo || GEO[s.name] || null})).filter(s => s.geo);
+  const geo = GEO[r.spot] || (spots[0] && spots[0].geo) || null;
+  const ssn = seasonOf(r.spot + ' ' + r.note);
+  return {...r, i, id: codeOf(r.url), geo, spots: r.list ? spots : [], ssn, inSeason: ssn ? ssn.includes(month) : null,
+    text: [r.spot, r.note, r.pref, fullName(r.pref), r.account, ...(r.spots || []).map(s => s.name)].join(' ').toLowerCase()};
+});
+const BYID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+/* 並び：おすすめ → 今が見頃 → 県が偏らないように交互 → 見頃でないもの */
+const ORDERED = (() => {
+  const head = FEATURED.map(id => BYID[id]).filter(Boolean), used = new Set(head);
+  const rest = ITEMS.filter(x => !used.has(x));
+  const now = rest.filter(x => x.inSeason === true), off = rest.filter(x => x.inSeason === false), mid = rest.filter(x => x.inSeason === null);
+  const byPref = {}; mid.forEach(x => (byPref[x.pref] = byPref[x.pref] || []).push(x));
+  const rr = []; let k = 0, left = true; while (left) { left = false; for (const p of ALL) { const a = byPref[p]; if (a && a[k]) { rr.push(a[k]); left = true; } } k++; }
+  return head.concat(now, rr, off);
+})();
+const COUNT = ITEMS.reduce((m, x) => (m[x.pref] = (m[x.pref] || 0) + 1, m), {});
+
+/* ---------- 宿の条件 ---------- */
+const nextSat = () => { const d = new Date(); d.setDate(d.getDate() + 1); while (d.getDay() !== 6) d.setDate(d.getDate() + 1); return isoLocal(d); };
+let cond = load('buzztabi-stay', null);
+if (!cond || !cond.ci || cond.ci < todayIso()) cond = {ci: nextSat(), n: (cond && cond.n) || 1, ad: (cond && cond.ad) || 2};
+const ymd = (iso, add = 0) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d + add); return [t.getFullYear(), t.getMonth() + 1, t.getDate()]; };
+const md = (iso, add = 0) => { const [, m, d] = ymd(iso, add); return `${m}/${d}`; };
+const rooms = () => { const n = Math.max(1, cond.ad); const r = n <= 3 ? 1 : Math.ceil(n / 2); return [r, Math.ceil(n / r)]; };
+const condLabel = () => `${md(cond.ci)}〜${cond.n}泊・${cond.ad}名`;
+function rakuten(geo, p, km = KM) {
+  const [r, a] = rooms(), [y1, m1, d1] = ymd(cond.ci), [y2, m2, d2] = ymd(cond.ci, cond.n);
+  const q = new URLSearchParams({f_nen1: y1, f_tuki1: m1, f_hi1: d1, f_nen2: y2, f_tuki2: m2, f_hi2: d2, f_heya_su: r, f_otona_su: a});
+  if (geo) { q.set('f_latitude', geo[0].toFixed(4)); q.set('f_longitude', geo[1].toFixed(4)); q.set('f_km', km.toFixed(1)); q.set('f_datumType', 'WGS'); q.set('f_tab', 'hotel'); }
+  else { q.set('f_dai', 'japan'); q.set('f_chu', RT_SLUG[p]); }
+  const u = 'https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?' + q;
+  return RK.affiliateId ? `https://hb.afl.rakuten.co.jp/hgc/${RK.affiliateId}/?pc=${encodeURIComponent(u)}&m=${encodeURIComponent(u)}` : u;
+}
+function jalan(p) {
+  const [r, a] = rooms(), [y, m, d] = ymd(cond.ci);
+  const u = `https://www.jalan.net/${String((ALL.indexOf(p) + 1) * 10000).padStart(6, '0')}/?` + new URLSearchParams({stayYear: y, stayMonth: m, stayDay: d, stayCount: Math.min(9, cond.n), roomCount: r, adultNum: a, dateUndecided: 0});
+  return A8.jalan ? `https://px.a8.net/svt/ejp?a8mat=${A8.jalan}&a8ejpredirect=${encodeURIComponent(u)}` : u;
+}
+const mapUrl = (name, p) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullName(p) + ' ' + name)}`;
+const ext = (href, label, cls = '') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="${/hb\.afl|a8\.net/.test(href) ? 'sponsored ' : ''}noopener">${label}</a>`;
+
+function condForm(box) {
+  const nOpt = [1, 2, 3, 4, 5].map(n => `<option value="${n}"${n === cond.n ? ' selected' : ''}>${n}泊</option>`).join('');
+  const aOpt = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}"${n === cond.ad ? ' selected' : ''}>大人${n}名</option>`).join('');
+  box.innerHTML = `<label>チェックイン<input type="date" data-c="ci" value="${cond.ci}" min="${todayIso()}"></label><label>泊数<select data-c="n">${nOpt}</select></label><label>人数<select data-c="ad">${aOpt}</select></label>`;
+}
+function setCond(k, v) {
+  if (k === 'ci') { if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v < todayIso()) return; cond.ci = v; } else cond[k] = Number(v);
+  keep('buzztabi-stay', cond); condForm($('condHero')); condForm($('condSheetBody')); renderPill();
+/* 上の入力欄が見えている間は、下の条件ボタンを隠す */
+if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => $('pill').classList.toggle('hide', en.isIntersecting)).observe($('condHero')); renderGrid(false);
+  if ($('spotSheet').classList.contains('on') && state.spot) openSpot(state.spot, false);
+}
+const renderPill = () => { $('pill').innerHTML = `📅 ${esc(condLabel())} <u>変更</u>`; };
+
+/* ---------- 一覧 ---------- */
+const state = {pref: '', cat: 'all', q: '', n: STEP, spot: ''};
+const ssnLabel = x => x.ssn ? `<span class="ssn${x.inSeason ? ' now' : ''}">${x.inSeason ? 'いま見頃' : '見頃'} ${x.ssn[0]}〜${x.ssn[x.ssn.length - 1]}月</span>` : '';
+function card(x) {
+  const media = window.__igOK
+    ? `<div class="media"><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.url)}" data-instgrm-version="14"></blockquote></div>`
+    : `<a class="ph ${esc(x.cat)}" href="${esc(x.url)}" target="_blank" rel="noopener"><span>${esc(fullName(x.pref))}</span><b>${esc(x.spot)}</b><em>▶ リールを見る</em></a>`;
+  const multi = x.spots.length > 1;
+  const btn = multi
+    ? `<button class="book" type="button" data-spot="${esc(x.id)}">このリールの場所の近くに泊まる<small>${x.spots.length}か所から選べます・${esc(condLabel())}</small></button>`
+    : ext(rakuten(x.geo, x.pref), `この近くの空室を見る<small>楽天トラベル・${esc(condLabel())}</small>`, 'book');
+  return `<article class="card" id="r-${esc(x.id)}">${media}<div class="cb">
+    <p class="meta">${esc(fullName(x.pref))} ・ ${esc(CATN[x.cat] || '')} ${ssnLabel(x)}</p>
+    <h3>${esc(x.spot)}</h3><p class="note">${esc(x.note)}</p>${btn}
+    <div class="subs">${ext(jalan(x.pref), 'じゃらんで探す')}<button class="clear" style="text-decoration:none;padding:6px 0" type="button" data-spot="${esc(x.id)}">ほかの探し方</button>${ext(x.url, 'インスタで見る')}</div></div></article>`;
+}
+function filtered() {
+  const q = state.q.trim().toLowerCase().replace(/[県府都]$/, '');
+  return ORDERED.filter(x => (!state.pref || x.pref === state.pref) && (state.cat === 'all' || x.cat === state.cat) && (!q || q.split(/\s+/).every(w => x.text.includes(w))));
+}
+function renderGrid(reset = true) {
+  if (reset) state.n = STEP;
+  const list = filtered(), n = Math.min(state.n, list.length);
+  $('count').textContent = `${list.length}本`;
+  $('clear').hidden = !(state.pref || state.cat !== 'all' || state.q);
+  $('grid').innerHTML = list.length ? list.slice(0, n).map(card).join('')
+    : `<div class="empty"><b>「${esc(state.q || fullName(state.pref))}」のリールはまだありません。</b><p style="margin:6px 0 10px">県全体の宿なら、こちらから日付・人数入りで探せます。</p>${state.pref ? `${ext(rakuten(null, state.pref), `楽天トラベルで${esc(fullName(state.pref))}の宿を見る<small>${esc(condLabel())}</small>`, 'book')}` : '<button class="clear" type="button" data-reset>すべてのリールを見る</button>'}</div>`;
+  $('more').innerHTML = n < list.length ? `<button type="button" id="moreBtn">もっと見る（あと${list.length - n}本）</button>` : '';
+  if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
+}
+function renderFilters() {
+  $('fPref').innerHTML = `<option value="">全国のリール</option>` + REGIONS.map(([r, ps]) => `<optgroup label="${r}">${ps.filter(p => COUNT[p]).map(p => `<option value="${p}"${p === state.pref ? ' selected' : ''}>${fullName(p)}（${COUNT[p]}）</option>`).join('')}</optgroup>`).join('');
+  $('fCat').innerHTML = CATS.map(([k, n]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k === state.cat}">${n}</button>`).join('');
+}
+function renderRegions() {
+  $('regions').innerHTML = REGIONS.map(([r, ps]) => `<div class="region"><b>${r}</b>${ps.map(p => `<button type="button" data-pref="${p}">${fullName(p)}<small>${COUNT[p] || 0}</small></button>`).join('')}</div>`).join('');
+}
+function choosePref(p) { state.pref = p; state.q = ''; $('q').value = ''; renderFilters(); renderGrid(); $('reels').scrollIntoView({behavior: 'smooth'}); }
+
+/* ---------- スポット（ほかの探し方・まとめリール） ---------- */
+function openSpot(id, push = true) {
+  const x = BYID[id]; if (!x) return;
+  state.spot = id;
+  const places = x.spots.length > 1 ? x.spots : [{name: x.spot, geo: x.geo}];
+  $('spotBody').innerHTML = `<div class="shead"><div><h2>${esc(x.spot)}</h2><p>${esc(fullName(x.pref))} ・ ${esc(condLabel())} <button class="clear" type="button" data-cond>変更</button></p></div><button class="x" type="button" data-close aria-label="閉じる">×</button></div>
+    ${places.length > 1 ? '<p class="hint" style="margin-top:12px">このリールに出てくる場所です。泊まりたい場所を選んでください。</p>' : ''}
+    <ul class="slist">${places.map(s => `<li><b>${esc(s.name)}</b>
+      ${ext(rakuten(s.geo, x.pref), `近くの空室を見る（半径${KM}km）<small>楽天トラベル・${esc(condLabel())}</small>`, 'book')}
+      <div class="subs">${s.geo ? ext(rakuten(s.geo, x.pref, KM_WIDE), `範囲を広げる（${KM_WIDE}km）`) : ''}${ext(mapUrl(s.name, x.pref), '地図で場所を見る')}</div></li>`).join('')}
+      <li><b>じゃらんで探す</b>${ext(jalan(x.pref), `${esc(fullName(x.pref))}の宿を見る<small>じゃらん・${esc(condLabel())}</small>`, 'book')}<p class="hint">じゃらんは県全体の宿が出ます。エリアは画面上で選べます。</p></li></ul>
+    <p class="hint">${ext(x.url, 'インスタでリールを見る')}　${RT_SLUG[x.pref] ? `<a href="/${RT_SLUG[x.pref]}/">${esc(fullName(x.pref))}の旅先ガイド</a>` : ''}</p>`;
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
+  $('spotSheet').classList.add('on'); $('spotSheet').scrollTop = 0;
+  if (push && location.hash !== '#s=' + id) history.pushState(null, '', '#s=' + id);
+}
+function closeSheets() {
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
+  if (/^#s=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  state.spot = '';
+}
+function fromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('s=')) { openSpot(h.slice(2), false); return; }
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
+  const m = h.match(/^p=([^/]+)/); if (m && ALL.includes(m[1])) choosePref(m[1]);
+}
+
+/* ---------- 操作 ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const sp = t.closest('[data-spot]'); if (sp) { openSpot(sp.dataset.spot); return; }
+  const c = t.closest('[data-cat]'); if (c) { state.cat = c.dataset.cat; renderFilters(); renderGrid(); return; }
+  const p = t.closest('[data-pref]'); if (p) { choosePref(p.dataset.pref); return; }
+  if (t.closest('#moreBtn')) { state.n += STEP; renderGrid(false); return; }
+  if (t.closest('#clear') || t.closest('[data-reset]')) { state.pref = ''; state.cat = 'all'; state.q = ''; $('q').value = ''; renderFilters(); renderGrid(); return; }
+  if (t.closest('#pill')) state.spot = '';
+  if (t.closest('#pill') || t.closest('[data-cond]')) { document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); $('condSheet').classList.add('on'); return; }
+  if (t.closest('[data-close]')) { if (t.closest('#condSheet') && state.spot) { openSpot(state.spot, false); return; } closeSheets(); return; }
+  if (document.body.matches(':has(.sheet.on)') && !t.closest('.sheet')) closeSheets();
+});
+document.addEventListener('change', e => { const k = e.target.dataset.c; if (k) setCond(k, e.target.value); if (e.target.id === 'fPref') { state.pref = e.target.value; renderGrid(); } });
+let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; renderGrid(); }, 200); });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.q = e.target.value; renderGrid(); $('reels').scrollIntoView({behavior: 'smooth'}); e.target.blur(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+window.addEventListener('popstate', fromHash);
+
+condForm($('condHero')); condForm($('condSheetBody')); renderPill();
+/* 上の入力欄が見えている間は、下の条件ボタンを隠す */
+if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => $('pill').classList.toggle('hide', en.isIntersecting)).observe($('condHero')); renderFilters(); renderRegions(); renderGrid(); fromHash();
+const sc = document.createElement('script');
+sc.async = true; sc.src = 'https://www.instagram.com/embed.js';
+sc.onload = () => { window.__igOK = true; renderGrid(false); };
+document.body.appendChild(sc);
+</script>
+</body>
+</html>
