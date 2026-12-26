@@ -44,6 +44,7 @@ button,input,select{font:inherit;color:inherit}
 .cond{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
 .cond label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--sub)}
 .cond input,.cond select{margin-top:2px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:6px 10px;font-size:16px;font-weight:700;color:var(--ink)}
+.psel{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:6px 14px;font-size:17px;font-weight:700;color:var(--ink)}
 .search{margin-top:14px}
 .search input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);padding:8px 18px 8px 44px;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23779' stroke-width='2.2'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px center;background-size:20px}
 .how{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;font-weight:700;color:rgba(255,255,255,.92)}
@@ -128,10 +129,10 @@ body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,
   <div class="box">
     <h2><i>1</i>いつ・何人で泊まる？</h2>
     <div class="cond" id="condHero"></div>
-    <div class="search"><label class="sr" for="q" style="position:absolute;left:-9999px">場所・県名で探す</label>
-      <input id="q" type="search" placeholder="場所・県名で探す（例：登別、海中鳥居、京都）" autocomplete="off" enterkeyhint="search"></div>
+    <h2 style="margin-top:14px"><i>2</i>どこに行きたい？</h2>
+    <select id="hPref" class="psel" aria-label="行きたい県"></select>
   </div>
-  <ol class="how"><li data-n="1">日付と人数を入れる</li><li data-n="2">行きたいリールを選ぶ</li><li data-n="3">近くの空室を見て予約</li></ol>
+  <ol class="how"><li data-n="1">日付と人数を入れる</li><li data-n="2">県を選んでリールを見る</li><li data-n="3">近くの空室を見て予約</li></ol>
 </div></section>
 
 <main class="wrap">
@@ -258,7 +259,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => $('pill
 const renderPill = () => { $('pill').innerHTML = `📅 ${esc(condLabel())} <u>変更</u>`; };
 
 /* ---------- 一覧 ---------- */
-const state = {pref: '', cat: 'all', q: '', n: STEP, spot: ''};
+const state = {pref: '', cat: 'all', n: STEP, spot: ''};
 const ssnLabel = x => x.ssn ? `<span class="ssn${x.inSeason ? ' now' : ''}">${x.inSeason ? 'いま見頃' : '見頃'} ${x.ssn[0]}〜${x.ssn[x.ssn.length - 1]}月</span>` : '';
 function card(x) {
   const media = window.__igOK
@@ -274,27 +275,29 @@ function card(x) {
     <div class="subs">${ext(jalan(x.pref), 'じゃらんで探す')}<button class="clear" style="text-decoration:none;padding:6px 0" type="button" data-spot="${esc(x.id)}">ほかの探し方</button>${ext(x.url, 'インスタで見る')}</div></div></article>`;
 }
 function filtered() {
-  const q = state.q.trim().toLowerCase().replace(/[県府都]$/, '');
-  return ORDERED.filter(x => (!state.pref || x.pref === state.pref) && (state.cat === 'all' || x.cat === state.cat) && (!q || q.split(/\s+/).every(w => x.text.includes(w))));
+  return ORDERED.filter(x => (!state.pref || x.pref === state.pref) && (state.cat === 'all' || x.cat === state.cat));
 }
 function renderGrid(reset = true) {
   if (reset) state.n = STEP;
   const list = filtered(), n = Math.min(state.n, list.length);
   $('count').textContent = `${list.length}本`;
-  $('clear').hidden = !(state.pref || state.cat !== 'all' || state.q);
+  $('clear').hidden = !(state.pref || state.cat !== 'all');
   $('grid').innerHTML = list.length ? list.slice(0, n).map(card).join('')
-    : `<div class="empty"><b>「${esc(state.q || fullName(state.pref))}」のリールはまだありません。</b><p style="margin:6px 0 10px">県全体の宿なら、こちらから日付・人数入りで探せます。</p>${state.pref ? `${ext(rakuten(null, state.pref), `楽天トラベルで${esc(fullName(state.pref))}の宿を見る<small>${esc(condLabel())}</small>`, 'book')}` : '<button class="clear" type="button" data-reset>すべてのリールを見る</button>'}</div>`;
+    : `<div class="empty"><b>${state.pref ? esc(fullName(state.pref)) + 'の' : ''}${state.cat !== 'all' ? esc(CATN[state.cat]) + 'の' : ''}リールはまだありません。</b><p style="margin:6px 0 10px">県全体の宿なら、こちらから日付・人数入りで探せます。</p>${state.pref ? `${ext(rakuten(null, state.pref), `楽天トラベルで${esc(fullName(state.pref))}の宿を見る<small>${esc(condLabel())}</small>`, 'book')}` : '<button class="clear" type="button" data-reset>すべてのリールを見る</button>'}</div>`;
   $('more').innerHTML = n < list.length ? `<button type="button" id="moreBtn">もっと見る（あと${list.length - n}本）</button>` : '';
   if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
 }
 function renderFilters() {
-  $('fPref').innerHTML = `<option value="">全国のリール</option>` + REGIONS.map(([r, ps]) => `<optgroup label="${r}">${ps.filter(p => COUNT[p]).map(p => `<option value="${p}"${p === state.pref ? ' selected' : ''}>${fullName(p)}（${COUNT[p]}）</option>`).join('')}</optgroup>`).join('');
+  /* 上の「どこに行きたい？」と、一覧の上のエリア選択は同じもの（どちらで選んでも連動） */
+  const opts = REGIONS.map(([r, ps]) => `<optgroup label="${r}">${ps.map(p => `<option value="${p}"${p === state.pref ? ' selected' : ''}>${fullName(p)}（${COUNT[p] || 0}）</option>`).join('')}</optgroup>`).join('');
+  $('fPref').innerHTML = `<option value="">全国のリール</option>` + opts;
+  $('hPref').innerHTML = `<option value="">全国から選ぶ（47都道府県）</option>` + opts;
   $('fCat').innerHTML = CATS.map(([k, n]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k === state.cat}">${n}</button>`).join('');
 }
 function renderRegions() {
   $('regions').innerHTML = REGIONS.map(([r, ps]) => `<div class="region"><b>${r}</b>${ps.map(p => `<button type="button" data-pref="${p}">${fullName(p)}<small>${COUNT[p] || 0}</small></button>`).join('')}</div>`).join('');
 }
-function choosePref(p) { state.pref = p; state.q = ''; $('q').value = ''; renderFilters(); renderGrid(); $('reels').scrollIntoView({behavior: 'smooth'}); }
+function choosePref(p) { state.pref = p; renderFilters(); renderGrid(); $('reels').scrollIntoView({behavior: 'smooth'}); }
 
 /* ---------- スポット（ほかの探し方・まとめリール） ---------- */
 function openSpot(id, push = true) {
@@ -331,15 +334,13 @@ document.addEventListener('click', e => {
   const c = t.closest('[data-cat]'); if (c) { state.cat = c.dataset.cat; renderFilters(); renderGrid(); return; }
   const p = t.closest('[data-pref]'); if (p) { choosePref(p.dataset.pref); return; }
   if (t.closest('#moreBtn')) { state.n += STEP; renderGrid(false); return; }
-  if (t.closest('#clear') || t.closest('[data-reset]')) { state.pref = ''; state.cat = 'all'; state.q = ''; $('q').value = ''; renderFilters(); renderGrid(); return; }
+  if (t.closest('#clear') || t.closest('[data-reset]')) { state.pref = ''; state.cat = 'all'; renderFilters(); renderGrid(); return; }
   if (t.closest('#pill')) state.spot = '';
   if (t.closest('#pill') || t.closest('[data-cond]')) { document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); $('condSheet').classList.add('on'); return; }
   if (t.closest('[data-close]')) { if (t.closest('#condSheet') && state.spot) { openSpot(state.spot, false); return; } closeSheets(); return; }
   if (document.body.matches(':has(.sheet.on)') && !t.closest('.sheet')) closeSheets();
 });
-document.addEventListener('change', e => { const k = e.target.dataset.c; if (k) setCond(k, e.target.value); if (e.target.id === 'fPref') { state.pref = e.target.value; renderGrid(); } });
-let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value; renderGrid(); }, 200); });
-$('q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); state.q = e.target.value; renderGrid(); $('reels').scrollIntoView({behavior: 'smooth'}); e.target.blur(); } });
+document.addEventListener('change', e => { const k = e.target.dataset.c; if (k) setCond(k, e.target.value); if (e.target.id === 'fPref') { state.pref = e.target.value; renderFilters(); renderGrid(); } if (e.target.id === 'hPref') choosePref(e.target.value); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
 window.addEventListener('popstate', fromHash);
 
