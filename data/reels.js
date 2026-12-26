@@ -261,9 +261,13 @@ const REELS = [
   {"pref": "東京", "cat": "stay", "spot": "YUURO Bath-Living Hotel Ryogoku", "note": "両国駅から徒歩3分。1日1組限定で、夜景を見ながらサウナと温浴を貸切で楽しめる「バスリビングルーム」付きのホテル。", "url": "https://www.instagram.com/reel/DEMlsu9Tq9D/", "account": "hama.kantousauna", "stay": {"name": "YUURO Bath-Living Hotel Ryogoku", "rakuten": 193078}},
   {"pref": "滋賀", "cat": "stay", "spot": "ENINARU（琵琶湖のプライベートヴィラ）", "note": "1日2組限定、全室レイクビューのヴィラ。琵琶湖を眺めるプライベートサウナとバスタイム、SUPなどの湖上アクティビティも楽しめる。", "url": "https://www.instagram.com/reel/DgM_40hSN1S/", "account": "achadayoo_", "stay": {"name": "ENINARU", "rakuten": 200754}},
   {"pref": "滋賀", "cat": "stay", "spot": "YANMAR SUNSET MARINA（守山）", "note": "琵琶湖のマリーナにあるオールインクルーシブのホテル。サウナ・水風呂・プールやジャグジーから湖に沈む夕日を眺められる。", "url": "https://www.instagram.com/reel/DfCFqj5BRnV/", "account": "coupleretreat9", "stay": {"name": "YANMAR SUNSET MARINA CLUBHOUSE & HOTEL", "rakuten": 188301}},
-  {"pref": "宮崎", "cat": "stay", "spot": "日南海岸 南郷プリンスホテル", "note": "日南海岸に面したホテル。海の景色と日の出がきれいで、露天風呂や宮崎らしい夕食も楽しめる。1泊2名で約13,000円からのコスパの良さも魅力。", "url": "https://www.instagram.com/reel/DW3zEDqEWe6/", "account": "kawarimono_o0", "stay": {"name": "日南海岸 南郷プリンスホテル", "rakuten": 51210}}
+  {"pref": "宮崎", "cat": "stay", "spot": "日南海岸 南郷プリンスホテル", "note": "日南海岸に面したホテル。海の景色と日の出がきれいで、露天風呂や宮崎らしい夕食も楽しめる。1泊2名で約13,000円からのコスパの良さも魅力。", "url": "https://www.instagram.com/reel/DW3zEDqEWe6/", "account": "kawarimono_o0", "stay": {"name": "日南海岸 南郷プリンスホテル", "rakuten": 51210}},
+  {"pref": "茨城", "cat": "stay", "spot": "大洗ホテル", "note": "大洗の海沿いのホテル。プレミアムバーやラウンジ、アフタヌーンティーなどチェックイン前からチェックアウトまで食べ飲みのサービスが続き、夕食ブッフェはカニや海鮮丼、アンコウ鍋も。", "url": "https://www.instagram.com/reel/DT2JXpUElyD/", "account": "kubo_tabi_", "stay": {"name": "大洗ホテル", "rakuten": 5950}},
+  {"pref": "茨城", "cat": "stay", "spot": "GLAMPING KASHIMA 753（鹿嶋）", "note": "鹿島灘を望むオーシャンビューのグランピング。レストランやBBQスペースがあり、鹿島神宮駅・潮来から無料送迎あり（要予約）。", "url": "https://www.instagram.com/reel/DVLhobYEZdH/", "account": "ayatabi.log", "stay": {"name": "GLAMPING KASHIMA 753", "rakuten": 192627}}
 ];
 const GEO = {
+  '大洗ホテル': [36.3133, 140.5760],
+  'GLAMPING KASHIMA 753（鹿嶋）': [35.9560, 140.6560],
   '日南海岸 南郷プリンスホテル': [31.5390, 131.4030],
   'ENINARU（琵琶湖のプライベートヴィラ）': [35.1000, 135.9300],
   'YANMAR SUNSET MARINA（守山）': [35.1290, 135.9300],
