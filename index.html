@@ -305,7 +305,7 @@ function card(x) {
   return `<article class="card" id="r-${esc(x.id)}">${media}<div class="cb">
     <p class="meta">${esc(fullName(x.pref))} ・ ${esc(CATN[x.cat] || '')} ${ssnLabel(x)}</p>
     <h3>${esc(x.spot)}</h3><p class="note">${esc(x.note)}</p>${lead}${btn}
-    <div class="subs">${sub2}<button class="clear" style="text-decoration:none;padding:6px 0" type="button" data-spot="${esc(x.id)}">${st ? '近くのほかの宿' : 'ほかの探し方'}</button>${ext(x.url, 'インスタで見る')}</div></div></article>`;
+    <div class="subs">${sub2}${st ? '' : `<button class="clear" style="text-decoration:none;padding:6px 0" type="button" data-spot="${esc(x.id)}">ほかの探し方</button>`}${ext(x.url, 'インスタで見る')}</div></div></article>`;
 }
 function filtered() {
   return ORDERED.filter(x => (!state.pref || x.pref === state.pref) && (state.cat === 'all' || x.cat === state.cat));
@@ -316,7 +316,7 @@ function renderGrid(reset = true) {
   $('count').textContent = `${list.length}本`;
   $('clear').hidden = !(state.pref || state.cat !== 'all');
   $('grid').innerHTML = list.length ? list.slice(0, n).map(card).join('')
-    : `<div class="empty"><b>${state.pref ? esc(fullName(state.pref)) + 'の' : ''}宿のリールは、いま集めているところです。</b><p style="margin:6px 0 10px">それまでは、県全体の宿を日付・人数入りで探せます。</p>${state.pref ? `${ext(rakuten(null, state.pref), `楽天トラベルで${esc(fullName(state.pref))}の宿を見る<small>${esc(condLabel())}</small>`, 'book')}` : '<button class="clear" type="button" data-reset>すべてのリールを見る</button>'}</div>`;
+    : `<div class="empty"><b>${state.pref ? esc(fullName(state.pref)) + 'の' : ''}宿のリールは、いま集めているところです。</b><p style="margin:6px 0 10px">宿がはっきり映っていて、その宿を予約できるリールだけを載せています。</p><button class="clear" type="button" data-reset>ほかの県のリールを見る</button></div>`;
   $('more').innerHTML = n < list.length ? `<button type="button" id="moreBtn">もっと見る（あと${list.length - n}本）</button>` : '';
   if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
 }
@@ -343,6 +343,15 @@ function openSpot(id, push = true) {
   const stayLi = st ? `<li class="mine"><b>🏨 このリールの宿：${esc(st.name)}</b>${stayBtn(st)}
       <div class="subs">${st.rakuten && st.jalan ? ext(jlHotel(st.jalan), 'じゃらんで見る') : ''}${st.url && (st.rakuten || st.jalan) ? ext(st.url, '公式サイト') : ''}</div>${st.note ? `<p class="hint">${esc(st.note)}</p>` : ''}</li>` : '';
   const mapRk = (g, km) => { const u = new URL(decodeURIComponent((rakuten(g, x.pref, km).match(/pc=([^&]+)/) || [])[1] || rakuten(g, x.pref, km))); u.searchParams.set('f_tab', 'map'); return rkWrap(u.toString()); };
+  if (st) {
+    $('spotBody').innerHTML = `<div class="shead"><div><h2>${esc(x.spot)}</h2><p>${esc(fullName(x.pref))} ・ ${esc(condLabel())} <button class="clear" type="button" data-cond>変更</button></p></div><button class="x" type="button" data-close aria-label="閉じる">×</button></div>
+    <ul class="slist">${stayLi}</ul>
+    <p class="hint">${ext(x.url, 'インスタでリールを見る')}</p>`;
+    document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
+    $('spotSheet').classList.add('on'); $('spotSheet').scrollTop = 0;
+    if (push && location.hash !== '#s=' + id) history.pushState(null, '', '#s=' + id);
+    return;
+  }
   $('spotBody').innerHTML = `<div class="shead"><div><h2>${esc(x.spot)}</h2><p>${esc(fullName(x.pref))} ・ ${esc(condLabel())} <button class="clear" type="button" data-cond>変更</button></p></div><button class="x" type="button" data-close aria-label="閉じる">×</button></div>
     <ul class="slist">${stayLi}</ul>
     <h3 style="margin:18px 0 0;font-size:16px">${st ? '近くのほかの宿も見る' : places.length > 1 ? 'このリールに出てくる場所の近くに泊まる' : 'この場所の近くに泊まる'}</h3>

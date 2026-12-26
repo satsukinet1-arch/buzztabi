@@ -135,13 +135,13 @@ def page(p, g, reels, prefs):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
 <p class="pr">#アフィリエイト広告　このページには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
-<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="{app}">リールから宿をさがす</a></header>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="/">リールの宿をさがす</a></header>
 <div class="phero"><div class="in">
 <nav class="bc"><a href="/">トップ</a> ＞ <a href="/guide/">旅先ガイド</a> ＞ {e(region_of(p))} ＞ {e(fp)}</nav>
 <h1>{e(fp)}のカップル旅行・デートガイド</h1>
 <p class="catch">{e(g["catch"])}</p>
 <div class="glance"><div><small>ベストシーズン</small>{e(gl["best"])}</div><div><small>おすすめ日数</small>{e(gl["days"])}</div><div><small>こんなふたりに</small>{e(gl["who"])}</div></div>
-<div class="cta"><a href="{app}">{e(fp)}のリールから近くの宿をさがす</a><a class="sub" href="{e(rakuten(p))}" rel="sponsored noopener">楽天トラベルで{e(fp)}の宿を見る</a></div>
+{f'<div class="cta"><a href="#reels">リールに出てくる{e(fp)}の宿を見る</a></div>' if reel_html else ''}
 </div></div>
 <main>
 
@@ -156,7 +156,6 @@ def page(p, g, reels, prefs):
 <h2 id="food">{e(fp)}で食べたいご当地グルメ</h2><ul class="list">{li(g["food"])}</ul>
 
 <h2 id="stay">泊まるならこのエリア</h2><ul class="list">{li(g["stay"])}</ul>
-<div class="cta"><a href="{e(rakuten(p))}" rel="sponsored noopener">楽天トラベルで宿をさがす</a><a class="sub" href="{e(jalan(p))}" rel="sponsored noopener">じゃらんで宿をさがす</a></div>
 
 <h2>行き方・基本情報</h2><ul class="list">{li(g["basics"])}</ul>
 <h2 id="season">月ごとの見どころ</h2><table class="cal">{cal}</table>
@@ -171,7 +170,7 @@ def page(p, g, reels, prefs):
 <h2>ほかの旅先</h2><div class="others">{others}</div>
 </main>
 <footer><a href="/">バズたび トップ</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer>
-<div class="mbar"><a href="{app}">{e(fp)}のリールから宿をさがす</a></div>
+<div class="mbar"><a href="{app if reel_html else "/"}">{e(fp) + "のリールの宿を見る" if reel_html else "リールの宿をさがす"}</a></div>
 {'<script async src="https://www.instagram.com/embed.js"></script>' if reel_html else ''}
 </body></html>
 '''

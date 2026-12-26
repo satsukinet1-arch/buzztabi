@@ -211,9 +211,21 @@ const REELS = [
   {"pref": "茨城", "cat": "view", "spot": "茨城絶景1泊2日（としまや別荘 海と空と…）", "note": "大洗磯前神社、海の見える日立駅、袋田の滝、月待の滝をめぐる茨城1泊2日。泊まるのは海を望む「としまや別荘 海と空と…」", "url": "https://www.instagram.com/reel/DTkaH2lkRg4/", "account": "chiba_yui11", "stay": {"name": "としまや別荘 海と空と・・・", "rakuten": 187335}},
   {"pref": "岡山", "cat": "stay", "spot": "グランピングリゾート Setorini Bizen（日生・頭島）", "note": "瀬戸内の島にサントリーニ島のような白いドームが並ぶグランピング。全8棟オーシャンビューで各棟にプライベートプール付き（PR投稿）", "url": "https://www.instagram.com/reel/De1u6VKymq2/", "account": "koinosuke_h", "stay": {"name": "グランピングリゾート Setorini Bizen", "url": "https://www.glamping-okayama.com/", "note": "楽天・じゃらんでの取り扱いがないため、公式サイトで予約できます"}},
   {"pref": "福島", "cat": "stay", "spot": "会津東山温泉 庄助の宿 瀧の湯", "note": "会津若松・東山温泉の旅館。目の前に滝と川が広がる絶景露天風呂と貸切風呂、夜は懐石料理。会津の日本酒飲み比べも", "url": "https://www.instagram.com/reel/C4aOyj9PckR/", "account": "eita.gourmet_", "stay": {"name": "会津東山温泉 庄助の宿 瀧の湯", "rakuten": 5738}},
-  {"pref": "山形", "cat": "stay", "spot": "小野川温泉 宝寿の湯（米沢）", "note": "米沢の小野川温泉の宿。雪景色の中の貸切露天風呂に入り放題。予算1人1万円以下で楽しめた1泊2日", "url": "https://www.instagram.com/reel/DfuKdXVNYkU/", "account": "ruru_odekeke", "stay": {"name": "小野川温泉 宝寿の湯", "rakuten": 109157}}
+  {"pref": "山形", "cat": "stay", "spot": "小野川温泉 宝寿の湯（米沢）", "note": "米沢の小野川温泉の宿。雪景色の中の貸切露天風呂に入り放題。予算1人1万円以下で楽しめた1泊2日", "url": "https://www.instagram.com/reel/DfuKdXVNYkU/", "account": "ruru_odekeke", "stay": {"name": "小野川温泉 宝寿の湯", "rakuten": 109157}},
+  {"pref": "秋田", "cat": "stay", "spot": "乳頭温泉郷 妙乃湯", "note": "乳頭温泉郷の宿の公式リール。渓流沿いの露天風呂から紅葉や雪景色を眺められる。金の湯・銀の湯の2つの源泉", "url": "https://www.instagram.com/reel/DQN8siYEZts/", "account": "taenoyu_akita", "stay": {"name": "乳頭温泉郷 妙乃湯", "url": "https://www.taenoyu.com/", "note": "楽天・じゃらんでの取り扱いがないため、宿の公式サイトで予約できます"}},
+  {"pref": "山梨", "cat": "stay", "spot": "木花館（忍野）", "note": "富士山の麓、わずか5室の完全プライベートの温泉宿。全室に専用庭園と半露天風呂。忍野八海まで車で約3分", "url": "https://www.instagram.com/reel/DctCa8IhxNC/", "account": "relux_jp", "stay": {"name": "八海木花館", "rakuten": 184256}},
+  {"pref": "香川", "cat": "stay", "spot": "積凪 KITAKEN棟（琴平）", "note": "香川・琴平エリアの一棟貸しの宿。夜は灯りに照らされたプールが美しい", "url": "https://www.instagram.com/reel/Cz5wgjEP8mF/", "account": "relux_jp", "stay": {"name": "積凪KITAKEN棟（泊Rutto）", "rakuten": 188948}},
+  {"pref": "兵庫", "cat": "stay", "spot": "ホテルアナガ（淡路島）", "note": "淡路島の南西、海を見渡すリゾートホテル。海に面したプール", "url": "https://www.instagram.com/reel/C9wq3dWPkq5/", "account": "relux_jp", "stay": {"name": "ホテルアナガ", "rakuten": 183463}},
+  {"pref": "熊本", "cat": "stay", "spot": "熊本ホテルキャッスル", "note": "熊本城のすぐそばのホテル。客室の窓から熊本城を望める", "url": "https://www.instagram.com/reel/DSha8JoEq2W/", "account": "relux_jp", "stay": {"name": "熊本ホテルキャッスル", "rakuten": 841}},
+  {"pref": "愛知", "cat": "stay", "spot": "名古屋プリンスホテル スカイタワー", "note": "高層階の客室から名古屋の夜景を一望できるホテル", "url": "https://www.instagram.com/reel/DgHzC73OHfN/", "account": "relux_jp", "stay": {"name": "名古屋プリンスホテル スカイタワー", "rakuten": 163007}}
 ];
 const GEO = {
+  '乳頭温泉郷 妙乃湯': [39.8000, 140.7860],
+  '木花館（忍野）': [35.4600, 138.8380],
+  '積凪 KITAKEN棟（琴平）': [34.1900, 133.8200],
+  'ホテルアナガ（淡路島）': [34.2410, 134.6530],
+  '熊本ホテルキャッスル': [32.8040, 130.7090],
+  '名古屋プリンスホテル スカイタワー': [35.1690, 136.8840],
   '小野川温泉 宝寿の湯（米沢）': [37.8330, 140.0830],
   '三朝薬師の湯 万翆楼（三朝温泉）': [35.4090, 133.8600],
   '京町温泉 十兵衛の宿（えびの）': [32.0400, 130.7190],
