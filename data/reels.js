@@ -248,9 +248,13 @@ const REELS = [
   {"pref": "佐賀", "cat": "stay", "spot": "太良嶽温泉 蟹御殿", "note": "有明海を望む露天風呂付き客室と、竹崎カニを1人1杯まるごと味わう夕食。海が見えるサウナやフリードリンクも。", "url": "https://www.instagram.com/reel/DEzHqLNzDTZ/", "account": "ochika.no.insta", "stay": {"name": "太良嶽温泉ホテル 蟹御殿", "rakuten": 53097}},
   {"pref": "広島", "cat": "stay", "spot": "宮島 錦水館", "note": "宮島の海を目の前に眺める旅館。半露天風呂付き客室と、景色を楽しみながらくつろげる「宮島テラス」（PR投稿）。", "url": "https://www.instagram.com/reel/DdYCEcbxVpa/", "account": "sakuemi.happy", "stay": {"name": "宮島潮湯温泉 錦水館", "rakuten": 6271}},
   {"pref": "静岡", "cat": "stay", "spot": "食べるお宿 浜の湯（稲取温泉）", "note": "太平洋を望む露天風呂付き客室と、名物の金目鯛の姿煮や伊勢海老などの海の幸。", "url": "https://www.instagram.com/reel/DcgFxxPP8ma/", "account": "gokujou_hotel", "stay": {"name": "伊豆稲取温泉 食べるお宿 浜の湯", "rakuten": 14503}},
-  {"pref": "沖縄", "cat": "stay", "spot": "国頭村森林公園 星のコテージ", "note": "やんばるの森で星空観望ツアーに参加して、そのまま歩いてコテージに泊まる。翌朝は鳥の声で目覚める（星空ツアー・コテージとも要予約）。", "url": "https://www.instagram.com/reel/DdyOf38zj8Y/", "account": "kunigami_okinawa", "stay": {"name": "国頭村森林公園", "rakuten": 182340}}
+  {"pref": "沖縄", "cat": "stay", "spot": "国頭村森林公園 星のコテージ", "note": "やんばるの森で星空観望ツアーに参加して、そのまま歩いてコテージに泊まる。翌朝は鳥の声で目覚める（星空ツアー・コテージとも要予約）。", "url": "https://www.instagram.com/reel/DdyOf38zj8Y/", "account": "kunigami_okinawa", "stay": {"name": "国頭村森林公園", "rakuten": 182340}},
+  {"pref": "広島", "cat": "stay", "spot": "きのえ温泉 ホテル清風館", "note": "瀬戸内の島々を見渡す、温泉絶景部門で全国1位になった露天風呂とサウナ。大崎上島の宿（日帰り入浴もあり）。", "url": "https://www.instagram.com/reel/DDUEF55yOcx/", "account": "ume__gourmet", "stay": {"name": "きのえ温泉 ホテル清風館", "rakuten": 68524}},
+  {"pref": "徳島", "cat": "stay", "spot": "和の宿 ホテル祖谷温泉", "note": "渓谷の断崖に立つ一軒宿。ケーブルカーで5分下りた先に、エメラルドグリーンの清流を望む露天風呂（徳島県公式アカウントのリール）。", "url": "https://www.instagram.com/reel/DR3-R0NEnKH/", "account": "pref.tokushima", "stay": {"name": "和の宿 ホテル祖谷温泉", "rakuten": 13663}}
 ];
 const GEO = {
+  'きのえ温泉 ホテル清風館': [34.2530, 132.8990],
+  '和の宿 ホテル祖谷温泉': [33.8800, 133.8200],
   '国頭村森林公園 星のコテージ': [26.7450, 128.1800],
   '宮島 錦水館': [34.2970, 132.3200],
   '食べるお宿 浜の湯（稲取温泉）': [34.7710, 139.0400],
