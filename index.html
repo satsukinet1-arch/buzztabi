@@ -77,6 +77,8 @@ button,input,select{font:inherit;color:inherit}
 .meta{margin:0;font-size:13px;color:var(--sub);font-weight:700;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
 .ssn{background:var(--sand);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:12px}.ssn.now{background:#d24a22;color:#fff}
 .cb h3{margin:0;font-size:20px;line-height:1.4}
+.tag{margin:2px 0 0;font-size:13px;font-weight:700;color:var(--brand)}.tag.stay{color:#c0461f}
+.near{font-size:12px;color:var(--sub);margin:4px 0 0;line-height:1.6}
 .note{margin:0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .book{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--cta);color:#fff;text-decoration:none;font-weight:900;font-size:17px;border-radius:16px;padding:12px 14px;margin-top:6px;border:0;cursor:pointer;width:100%;line-height:1.4}
 .book:hover{background:var(--cta2)}.book small{font-weight:700;font-size:12px;opacity:.92;margin-top:2px}
@@ -113,6 +115,8 @@ body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,
 .slist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
 .slist li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .slist b{display:block;margin-bottom:4px}
+.slist li.mine{border:2px solid #d24a22}
+.slist:empty{display:none}
 .hint{font-size:13px;color:var(--sub);margin:10px 0 0}
 </style>
 </head>
@@ -149,7 +153,8 @@ body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,
   <div class="regions" id="regions"></div>
 
   <section class="faq"><div class="sechead"><h2>よくある質問</h2></div>
-    <details><summary>どうやって宿を探すの？</summary><p>リールの「この近くの空室を見る」を押すと、楽天トラベルでそのスポットから半径5km以内の宿を、入力した日付・人数で表示します。見つからないときは「範囲を広げる」や、じゃらんでも探せます。</p></details>
+    <details><summary>リールに出てくる宿に泊まれる？</summary><p>リールの投稿者が泊まった宿（ホテル・旅館）がわかるものは「🏨 このリールの宿に泊まれます」と表示し、ボタンからその宿の予約ページ（日付・人数入り）へ直接進めます。</p></details>
+    <details><summary>観光スポットのリールは、どこの宿が出るの？</summary><p>「📍 リールの場所から近い宿」のボタンでは、楽天トラベルでそのスポットを中心に半径5km以内の宿だけを、入力した日付・人数で表示します。楽天の画面には「○○ 周辺」とエリア名が出ますが、表示される宿はスポットの近くのものです。「ほかの探し方」から地図で宿の位置も確かめられます。</p></details>
     <details><summary>予約はバズたびでするの？</summary><p>予約は楽天トラベル・じゃらんの公式サイトで行います。バズたびは宿の検索ページへご案内するだけで、手数料はかかりません。</p></details>
     <details><summary>リールの場所は正確？</summary><p>リールの内容と公式情報を照らし合わせて、スポットの位置を登録しています。見頃や営業時間は変わることがあるので、おでかけ前に公式情報もご確認ください。</p></details>
   </section>
@@ -238,6 +243,23 @@ function rakuten(geo, p, km = KM) {
   const u = 'https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?' + q;
   return RK.affiliateId ? `https://hb.afl.rakuten.co.jp/hgc/${RK.affiliateId}/?pc=${encodeURIComponent(u)}&m=${encodeURIComponent(u)}` : u;
 }
+const pad = n => String(n).padStart(2, '0');
+const rkWrap = u => RK.affiliateId ? `https://hb.afl.rakuten.co.jp/hgc/${RK.affiliateId}/?pc=${encodeURIComponent(u)}&m=${encodeURIComponent(u)}` : u;
+const a8Wrap = u => A8.jalan ? `https://px.a8.net/svt/ejp?a8mat=${A8.jalan}&a8ejpredirect=${encodeURIComponent(u)}` : u;
+/* リールに出てくる宿そのものの予約ページ（日付・人数入り） */
+function rkHotel(no) {
+  const [r, a] = rooms(), [y1, m1, d1] = ymd(cond.ci), [y2, m2, d2] = ymd(cond.ci, cond.n);
+  return rkWrap(`https://hotel.travel.rakuten.co.jp/hotelinfo/plan/${no}?` + new URLSearchParams({f_nen1: y1, f_tuki1: pad(m1), f_hi1: pad(d1), f_nen2: y2, f_tuki2: pad(m2), f_hi2: pad(d2), f_otona_su: a, f_heya_su: r}));
+}
+function jlHotel(id) {
+  const [r, a] = rooms(), [y, m, d] = ymd(cond.ci);
+  return a8Wrap(`https://www.jalan.net/yad${id}/plan/?` + new URLSearchParams({stayYear: y, stayMonth: m, stayDay: d, stayCount: Math.min(9, cond.n), roomCount: r, adultNum: a, dateUndecided: 0}));
+}
+function stayBtn(st, cls = 'book') {
+  if (st.rakuten) return ext(rkHotel(st.rakuten), `このリールの宿を予約する<small>「${esc(st.name)}」の空室・楽天トラベル・${esc(condLabel())}</small>`, cls);
+  if (st.jalan) return ext(jlHotel(st.jalan), `このリールの宿を予約する<small>「${esc(st.name)}」の空室・じゃらん・${esc(condLabel())}</small>`, cls);
+  return ext(st.url, `このリールの宿の公式サイトで予約<small>「${esc(st.name)}」</small>`, cls);
+}
 function jalan(p) {
   const [r, a] = rooms(), [y, m, d] = ymd(cond.ci);
   const u = `https://www.jalan.net/${String((ALL.indexOf(p) + 1) * 10000).padStart(6, '0')}/?` + new URLSearchParams({stayYear: y, stayMonth: m, stayDay: d, stayCount: Math.min(9, cond.n), roomCount: r, adultNum: a, dateUndecided: 0});
@@ -267,14 +289,24 @@ function card(x) {
   const media = window.__igOK
     ? `<div class="media"><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.url)}" data-instgrm-version="14"></blockquote></div>`
     : `<a class="ph ${esc(x.cat)}" href="${esc(x.url)}" target="_blank" rel="noopener"><span>${esc(fullName(x.pref))}</span><b>${esc(x.spot)}</b><em>▶ リールを見る</em></a>`;
-  const multi = x.spots.length > 1;
-  const btn = multi
-    ? `<button class="book" type="button" data-spot="${esc(x.id)}">このリールの場所の近くに泊まる<small>${x.spots.length}か所から選べます・${esc(condLabel())}</small></button>`
-    : ext(rakuten(x.geo, x.pref), `この近くの空室を見る<small>楽天トラベル・${esc(condLabel())}</small>`, 'book');
+  const multi = x.spots.length > 1, st = x.stay;
+  let lead, btn, sub2 = '';
+  if (st) {
+    lead = `<p class="tag stay">🏨 このリールの宿に泊まれます</p>`;
+    btn = stayBtn(st);
+    if (st.rakuten && st.jalan) sub2 = ext(jlHotel(st.jalan), 'じゃらんで見る');
+  } else if (multi) {
+    lead = `<p class="tag">📍 リールに出てくる場所の近くの宿を探せます</p>`;
+    btn = `<button class="book" type="button" data-spot="${esc(x.id)}">泊まりたい場所を選ぶ<small>${x.spots.length}か所から選べます・${esc(condLabel())}</small></button>`;
+  } else {
+    lead = `<p class="tag">📍 リールの場所から近い宿を探せます</p>`;
+    btn = ext(rakuten(x.geo, x.pref), `この場所の近くの宿を見る<small>「${esc(x.spot)}」から${KM}km以内・楽天トラベル・${esc(condLabel())}</small>`, 'book');
+    sub2 = ext(jalan(x.pref), 'じゃらんで探す');
+  }
   return `<article class="card" id="r-${esc(x.id)}">${media}<div class="cb">
     <p class="meta">${esc(fullName(x.pref))} ・ ${esc(CATN[x.cat] || '')} ${ssnLabel(x)}</p>
-    <h3>${esc(x.spot)}</h3><p class="note">${esc(x.note)}</p>${btn}
-    <div class="subs">${ext(jalan(x.pref), 'じゃらんで探す')}<button class="clear" style="text-decoration:none;padding:6px 0" type="button" data-spot="${esc(x.id)}">ほかの探し方</button>${ext(x.url, 'インスタで見る')}</div></div></article>`;
+    <h3>${esc(x.spot)}</h3><p class="note">${esc(x.note)}</p>${lead}${btn}
+    <div class="subs">${sub2}<button class="clear" style="text-decoration:none;padding:6px 0" type="button" data-spot="${esc(x.id)}">${st ? '近くのほかの宿' : 'ほかの探し方'}</button>${ext(x.url, 'インスタで見る')}</div></div></article>`;
 }
 function filtered() {
   return ORDERED.filter(x => (!state.pref || x.pref === state.pref) && (state.cat === 'all' || x.cat === state.cat));
@@ -305,13 +337,18 @@ function choosePref(p) { state.pref = p; renderFilters(); renderGrid(); $('reels
 function openSpot(id, push = true) {
   const x = BYID[id]; if (!x) return;
   state.spot = id;
-  const places = x.spots.length > 1 ? x.spots : [{name: x.spot, geo: x.geo}];
+  const places = x.spots.length > 1 ? x.spots : [{name: x.spot, geo: x.geo}], st = x.stay;
+  const stayLi = st ? `<li class="mine"><b>🏨 このリールの宿：${esc(st.name)}</b>${stayBtn(st)}
+      <div class="subs">${st.rakuten && st.jalan ? ext(jlHotel(st.jalan), 'じゃらんで見る') : ''}${st.url && (st.rakuten || st.jalan) ? ext(st.url, '公式サイト') : ''}</div>${st.note ? `<p class="hint">${esc(st.note)}</p>` : ''}</li>` : '';
+  const mapRk = (g, km) => { const u = new URL(decodeURIComponent((rakuten(g, x.pref, km).match(/pc=([^&]+)/) || [])[1] || rakuten(g, x.pref, km))); u.searchParams.set('f_tab', 'map'); return rkWrap(u.toString()); };
   $('spotBody').innerHTML = `<div class="shead"><div><h2>${esc(x.spot)}</h2><p>${esc(fullName(x.pref))} ・ ${esc(condLabel())} <button class="clear" type="button" data-cond>変更</button></p></div><button class="x" type="button" data-close aria-label="閉じる">×</button></div>
-    ${places.length > 1 ? '<p class="hint" style="margin-top:12px">このリールに出てくる場所です。泊まりたい場所を選んでください。</p>' : ''}
-    <ul class="slist">${places.map(s => `<li><b>${esc(s.name)}</b>
-      ${ext(rakuten(s.geo, x.pref), `近くの空室を見る（半径${KM}km）<small>楽天トラベル・${esc(condLabel())}</small>`, 'book')}
-      <div class="subs">${s.geo ? ext(rakuten(s.geo, x.pref, KM_WIDE), `範囲を広げる（${KM_WIDE}km）`) : ''}${ext(mapUrl(s.name, x.pref), '地図で場所を見る')}</div></li>`).join('')}
+    <ul class="slist">${stayLi}</ul>
+    <h3 style="margin:18px 0 0;font-size:16px">${st ? '近くのほかの宿も見る' : places.length > 1 ? 'このリールに出てくる場所の近くに泊まる' : 'この場所の近くに泊まる'}</h3>
+    <ul class="slist">${places.map(s => `<li><b>📍 ${esc(s.name)}</b>
+      ${ext(rakuten(s.geo, x.pref), `この場所の近くの宿を見る<small>${KM}km以内・楽天トラベル・${esc(condLabel())}</small>`, 'book')}
+      <div class="subs">${s.geo ? ext(mapRk(s.geo, KM), '楽天の地図で宿の位置を確かめる') + ext(rakuten(s.geo, x.pref, KM_WIDE), `範囲を広げる（${KM_WIDE}km）`) : ''}${ext(mapUrl(s.name, x.pref), 'Googleマップで場所を見る')}</div></li>`).join('')}
       <li><b>じゃらんで探す</b>${ext(jalan(x.pref), `${esc(fullName(x.pref))}の宿を見る<small>じゃらん・${esc(condLabel())}</small>`, 'book')}<p class="hint">じゃらんは県全体の宿が出ます。エリアは画面上で選べます。</p></li></ul>
+    <p class="near">※楽天トラベルの画面では「○○ 周辺」とエリア名が表示されますが、上の場所を中心に${KM}km以内の宿だけが出ています。「地図で宿の位置を確かめる」で、場所と宿の近さを地図で見られます。</p>
     <p class="hint">${ext(x.url, 'インスタでリールを見る')}　${RT_SLUG[x.pref] ? `<a href="/${RT_SLUG[x.pref]}/">${esc(fullName(x.pref))}の旅先ガイド</a>` : ''}</p>`;
   document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
   $('spotSheet').classList.add('on'); $('spotSheet').scrollTop = 0;
