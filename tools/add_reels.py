@@ -10,7 +10,7 @@ for r in new:
     if url in s[i:j]: print('skip', r['id']); continue
     o = {k: r[k] for k in ('pref', 'cat', 'spot', 'note')}
     o['url'] = url; o['account'] = r['account']
-    for k in ('walk', 'spots', 'list', 'stay'):
+    for k in ('walk', 'spots', 'list', 'stay', 'ski'):
         if k in r: o[k] = r[k]
     lines.append('  ' + json.dumps(o, ensure_ascii=False))
     if 'geo' in r: geo[r['spot']] = r['geo']

@@ -217,9 +217,21 @@ const REELS = [
   {"pref": "香川", "cat": "stay", "spot": "積凪 KITAKEN棟（琴平）", "note": "香川・琴平エリアの一棟貸しの宿。夜は灯りに照らされたプールが美しい", "url": "https://www.instagram.com/reel/Cz5wgjEP8mF/", "account": "relux_jp", "stay": {"name": "積凪KITAKEN棟（泊Rutto）", "rakuten": 188948}},
   {"pref": "兵庫", "cat": "stay", "spot": "ホテルアナガ（淡路島）", "note": "淡路島の南西、海を見渡すリゾートホテル。海に面したプール", "url": "https://www.instagram.com/reel/C9wq3dWPkq5/", "account": "relux_jp", "stay": {"name": "ホテルアナガ", "rakuten": 183463}},
   {"pref": "熊本", "cat": "stay", "spot": "熊本ホテルキャッスル", "note": "熊本城のすぐそばのホテル。客室の窓から熊本城を望める", "url": "https://www.instagram.com/reel/DSha8JoEq2W/", "account": "relux_jp", "stay": {"name": "熊本ホテルキャッスル", "rakuten": 841}},
-  {"pref": "愛知", "cat": "stay", "spot": "名古屋プリンスホテル スカイタワー", "note": "高層階の客室から名古屋の夜景を一望できるホテル", "url": "https://www.instagram.com/reel/DgHzC73OHfN/", "account": "relux_jp", "stay": {"name": "名古屋プリンスホテル スカイタワー", "rakuten": 163007}}
+  {"pref": "愛知", "cat": "stay", "spot": "名古屋プリンスホテル スカイタワー", "note": "高層階の客室から名古屋の夜景を一望できるホテル", "url": "https://www.instagram.com/reel/DgHzC73OHfN/", "account": "relux_jp", "stay": {"name": "名古屋プリンスホテル スカイタワー", "rakuten": 163007}},
+  {"pref": "新潟", "cat": "stay", "spot": "苗場プリンスホテル", "note": "ホテルの目の前が苗場スキー場。スキーイン・スキーアウトで、部屋から出たらすぐゲレンデ。", "url": "https://www.instagram.com/reel/DFC9uB-PzSI/", "account": "n.noplantrip", "stay": {"name": "苗場プリンスホテル", "rakuten": 30694}, "ski": true},
+  {"pref": "新潟", "cat": "stay", "spot": "ロッテアライリゾート", "note": "妙高の大きなゲレンデとホテルが一体のリゾート。滑ったあとはホテルでゆっくりできる。", "url": "https://www.instagram.com/reel/DVQvRmAk9QH/", "account": "eiko5eiko", "stay": {"name": "ロッテアライリゾート", "rakuten": 164639}, "ski": true},
+  {"pref": "長野", "cat": "stay", "spot": "志賀高原プリンスホテル", "note": "焼額山スキー場で滑って、ゲレンデ前の志賀高原プリンスホテル東館に泊まるスノートリップ。", "url": "https://www.instagram.com/reel/DF9rSYHSFOB/", "account": "miichan32", "stay": {"name": "志賀高原プリンスホテル", "rakuten": 30695}, "ski": true},
+  {"pref": "長野", "cat": "stay", "spot": "ホテルタングラム 斑尾東急リゾート", "note": "ゲレンデまで0秒。キッズパークや室内プール、露天風呂もあって子連れのスキー旅にぴったり。", "url": "https://www.instagram.com/reel/DFO6-C4TFxI/", "account": "otonatokodomo_trip", "stay": {"name": "ホテルタングラム 斑尾東急リゾート", "rakuten": 1614}, "ski": true},
+  {"pref": "北海道", "cat": "stay", "spot": "ヒルトンニセコビレッジ", "note": "ニセコビレッジのゲレンデに建つホテル。ライブキッチンのある夕食ビュッフェが楽しい。", "url": "https://www.instagram.com/reel/DcLkpi1yum3/", "account": "yasuhirotanaka4492", "stay": {"name": "ヒルトンニセコビレッジ", "rakuten": 20607}, "ski": true},
+  {"pref": "群馬", "cat": "stay", "spot": "万座プリンスホテル", "note": "標高1,800mの雪見露天風呂。万座温泉スキー場のそばで、冬は雪景色の中で湯につかれる。", "url": "https://www.instagram.com/reel/DT92aCyE47Z/", "account": "manzaprincehotel_official", "stay": {"name": "万座プリンスホテル", "rakuten": 30739}, "ski": true}
 ];
 const GEO = {
+  '苗場プリンスホテル': [36.7905, 138.7810],
+  'ロッテアライリゾート': [36.9890, 138.1690],
+  '志賀高原プリンスホテル': [36.7500, 138.5150],
+  'ホテルタングラム 斑尾東急リゾート': [36.8370, 138.2280],
+  'ヒルトンニセコビレッジ': [42.8050, 140.6880],
+  '万座プリンスホテル': [36.6390, 138.5150],
   '乳頭温泉郷 妙乃湯': [39.8000, 140.7860],
   '木花館（忍野）': [35.4600, 138.8380],
   '積凪 KITAKEN棟（琴平）': [34.1900, 133.8200],

@@ -55,6 +55,7 @@ button,input,select{font:inherit;color:inherit}
 .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:26px 0 14px}
 .filters select{min-height:44px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);padding:6px 14px;font-weight:700}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}.chips::-webkit-scrollbar{display:none}
+.skiq{margin-top:10px;width:100%;border:1.5px dashed #9cc3d5;background:#eef7fb;color:#0d4f6b;border-radius:12px;padding:10px;font-weight:700;font-size:14px;cursor:pointer}.chip[aria-pressed=true]{background:#0d4f6b;color:#fff;border-color:#0d4f6b}.skib{background:#e3f1f8;color:#0d4f6b;border-radius:999px;padding:1px 10px;font-size:12px;margin-left:4px}
 .chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .count{font-size:14px;color:var(--sub);margin-left:auto}
@@ -135,6 +136,7 @@ body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,
     <div class="cond" id="condHero"></div>
     <h2 style="margin-top:14px"><i>2</i>どこに行きたい？</h2>
     <select id="hPref" class="psel" aria-label="行きたい県"></select>
+    <button type="button" class="skiq" data-ski-go>⛷ スキー・スノボの宿だけ見る</button>
   </div>
   <ol class="how"><li data-n="1">日付と人数を入れる</li><li data-n="2">県を選んで宿のリールを見る</li><li data-n="3">リールの宿をそのまま予約</li></ol>
 </div></section>
@@ -143,6 +145,7 @@ body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,
   <div class="sechead" id="reels"><h2>泊まれるリール</h2><button class="clear" type="button" id="clear" hidden>絞り込みを解除</button></div>
   <div class="filters">
     <select id="fPref" aria-label="エリア"></select>
+    <button type="button" class="chip" id="fSki" aria-pressed="false">⛷ スキー・スノボ</button>
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
@@ -208,7 +211,7 @@ const seasonOf = name => { const hit = SEASONAL.find(([re]) => re.test(name)); r
 const ITEMS = REELS.filter(r => r.stay).map((r, i) => {
   const spots = (r.spots || []).filter(s => s.kind !== 'snack').map(s => ({name: s.name, geo: s.geo || GEO[s.name] || null})).filter(s => s.geo);
   const geo = GEO[r.spot] || (spots[0] && spots[0].geo) || null;
-  const ssn = seasonOf(r.spot + ' ' + r.note);
+  const ssn = r.ski ? [12, 1, 2, 3] : seasonOf(r.spot + ' ' + r.note);
   return {...r, i, id: codeOf(r.url), geo, spots: r.list ? spots : [], ssn, inSeason: ssn ? ssn.includes(month) : null,
     text: [r.spot, r.note, r.pref, fullName(r.pref), r.account, ...(r.spots || []).map(s => s.name)].join(' ').toLowerCase()};
 });
@@ -301,20 +304,21 @@ function card(x) {
     sub2 = ext(jalan(x.pref), 'じゃらんで探す');
   }
   return `<article class="card" id="r-${esc(x.id)}">${media}<div class="cb">
-    <p class="meta">${esc(fullName(x.pref))} ・ ${esc(CATN[x.cat] || '')} ${ssnLabel(x)}</p>
+    <p class="meta">${esc(fullName(x.pref))} ・ ${esc(CATN[x.cat] || '')} ${x.ski ? '<span class="skib">⛷ スキー・スノボ</span>' : ssnLabel(x)}</p>
     <h3>${esc(x.spot)}</h3><p class="note">${esc(x.note)}</p>${lead}${btn}
     <div class="subs">${sub2}${st ? '' : `<button class="clear" style="text-decoration:none;padding:6px 0" type="button" data-spot="${esc(x.id)}">ほかの探し方</button>`}${ext(x.url, 'インスタで見る')}</div></div></article>`;
 }
 function filtered() {
-  return ORDERED.filter(x => (!state.pref || x.pref === state.pref) && (state.cat === 'all' || x.cat === state.cat));
+  return ORDERED.filter(x => (!state.pref || x.pref === state.pref) && (state.cat === 'all' || x.cat === state.cat) && (!state.ski || x.ski));
 }
 function renderGrid(reset = true) {
   if (reset) state.n = STEP;
   const list = filtered(), n = Math.min(state.n, list.length);
   $('count').textContent = `${list.length}本`;
-  $('clear').hidden = !(state.pref || state.cat !== 'all');
+  $('clear').hidden = !(state.pref || state.cat !== 'all' || state.ski);
+  $('fSki').setAttribute('aria-pressed', String(!!state.ski));
   $('grid').innerHTML = list.length ? list.slice(0, n).map(card).join('')
-    : `<div class="empty"><b>${state.pref ? esc(fullName(state.pref)) + 'の' : ''}宿のリールは、いま集めているところです。</b><p style="margin:6px 0 10px">宿がはっきり映っていて、その宿を予約できるリールだけを載せています。</p><button class="clear" type="button" data-reset>ほかの県のリールを見る</button></div>`;
+    : `<div class="empty"><b>${state.pref ? esc(fullName(state.pref)) + 'の' : ''}${state.ski ? 'スキー・スノボの' : ''}宿のリールは、いま集めているところです。</b><p style="margin:6px 0 10px">宿がはっきり映っていて、その宿を予約できるリールだけを載せています。</p><button class="clear" type="button" data-reset>ほかの県のリールを見る</button></div>`;
   $('more').innerHTML = n < list.length ? `<button type="button" id="moreBtn">もっと見る（あと${list.length - n}本）</button>` : '';
   if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
 }
@@ -382,7 +386,9 @@ document.addEventListener('click', e => {
   const c = t.closest('[data-cat]'); if (c) { state.cat = c.dataset.cat; renderFilters(); renderGrid(); return; }
   const p = t.closest('[data-pref]'); if (p) { choosePref(p.dataset.pref); return; }
   if (t.closest('#moreBtn')) { state.n += STEP; renderGrid(false); return; }
-  if (t.closest('#clear') || t.closest('[data-reset]')) { state.pref = ''; state.cat = 'all'; renderFilters(); renderGrid(); return; }
+  if (t.closest('#clear') || t.closest('[data-reset]')) { state.pref = ''; state.cat = 'all'; state.ski = false; renderFilters(); renderGrid(); return; }
+  if (t.closest('#fSki')) { state.ski = !state.ski; renderGrid(); return; }
+  if (t.closest('[data-ski-go]')) { state.ski = true; state.pref = ''; renderFilters(); renderGrid(); $('reels').scrollIntoView({behavior: 'smooth'}); return; }
   if (t.closest('#pill')) state.spot = '';
   if (t.closest('#pill') || t.closest('[data-cond]')) { document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on')); $('condSheet').classList.add('on'); return; }
   if (t.closest('[data-close]')) { if (t.closest('#condSheet') && state.spot) { openSpot(state.spot, false); return; } closeSheets(); return; }
