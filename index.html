@@ -276,6 +276,9 @@ body.lock{overflow:hidden}
 .bar .wrap{display:flex;gap:10px;align-items:center}.bar .cta{flex:1}
 .sheet{position:fixed;inset:auto 0 0 0;max-height:84vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(10,30,35,.2);padding:20px max(5vw,16px) 30px;z-index:40;display:none}
 .sheet.on{display:block}
+/* シートを背景から浮かせる（ダークモードで同化しないように） */
+body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,15,18,.55);z-index:39;pointer-events:none}
+.sheet{background:light-dark(#fbfaf5,#1c3236);border-top:1px solid light-dark(transparent,#35504f)}
 .prnote{margin:0;padding:4px 12px;font-size:11px;line-height:1.5;color:var(--sub);background:var(--bg);text-align:center;border-bottom:1px solid var(--line)}
 .pform{grid-template-columns:repeat(3,minmax(0,1fr))}.pform .wide{grid-column:1/-1}
 .props{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -4195,10 +4198,37 @@ function partnerUrl(u, p) {
     if (u === 'https://www.jalan.net/' && i >= 0) u = `https://www.jalan.net/${String((i + 1) * 10000).padStart(6, '0')}/`;
     return A8.jalan ? `https://px.a8.net/svt/ejp?a8mat=${A8.jalan}&a8ejpredirect=${encodeURIComponent(u)}` : u;
   }
-  if (!/^https:\/\/travel\.rakuten\.co\.jp\//.test(u)) return u;
+  if (!/^https:\/\/(search\.)?travel\.rakuten\.co\.jp\//.test(u)) return u;
   if (u === 'https://travel.rakuten.co.jp/' && p && RT_SLUG[p]) u = `https://travel.rakuten.co.jp/yado/${RT_SLUG[p]}/`;
   return RK.affiliateId ? `https://hb.afl.rakuten.co.jp/hgc/${RK.affiliateId}/?pc=${encodeURIComponent(u)}&m=${encodeURIComponent(u)}` : u;
 }
+/* 宿の検索リンクに「エリア・日付・泊数・人数」をのせる（楽天は宿エリアの緯度経度で半径検索、じゃらんは県ページ＋日付） */
+const ymd = (iso, add) => { const d = new Date(Date.parse(iso) + (add || 0) * 864e5); return [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()]; };
+const futureDate = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso || '') && Date.parse(iso) >= Date.parse(new Date().toISOString().slice(0, 10));
+const roomsFor = party => { const n = Math.max(1, Number(party) || 2); const r = n <= 3 ? 1 : Math.ceil(n / 2); return [r, Math.ceil(n / r)]; };
+function stayGeoOf(p, area) {
+  const nm = String(area || '').split('、')[0], SG = Object.fromEntries(stayAreas(p));
+  if (SG[nm]) return SG[nm];
+  const k = Object.keys(SG).find(x => x.includes(nm) || nm.includes(x)); if (k) return SG[k];
+  return GEO[nm] || null;
+}
+function rakutenStayUrl(p, geo, ci, nights, party) {
+  const [r, a] = roomsFor(party);
+  if (!futureDate(ci)) return 'https://travel.rakuten.co.jp/';
+  const [y1, m1, d1] = ymd(ci), [y2, m2, d2] = ymd(ci, Math.max(1, nights));
+  const q = new URLSearchParams({f_nen1: y1, f_tuki1: m1, f_hi1: d1, f_nen2: y2, f_tuki2: m2, f_hi2: d2, f_heya_su: r, f_otona_su: a});
+  if (geo) { q.set('f_latitude', geo[0].toFixed(4)); q.set('f_longitude', geo[1].toFixed(4)); q.set('f_km', '3.0'); q.set('f_datumType', 'WGS'); q.set('f_tab', 'hotel'); }
+  else if (RT_SLUG[p]) { q.set('f_dai', 'japan'); q.set('f_chu', RT_SLUG[p]); }
+  else return 'https://travel.rakuten.co.jp/';
+  return 'https://search.travel.rakuten.co.jp/ds/vacant/searchVacant?' + q;
+}
+function jalanStayUrl(p, ci, nights, party) {
+  const i = ALL.indexOf(p), base = i >= 0 ? `https://www.jalan.net/${String((i + 1) * 10000).padStart(6, '0')}/` : 'https://www.jalan.net/';
+  if (!futureDate(ci)) return base;
+  const [r, a] = roomsFor(party), [y, m, d] = ymd(ci);
+  return base + '?' + new URLSearchParams({stayYear: y, stayMonth: m, stayDay: d, stayCount: Math.max(1, Math.min(9, nights)), roomCount: r, adultNum: a, dateUndecided: 0});
+}
+const condText = (ci, nights, party) => futureDate(ci) ? `${ci.slice(5).replace('-', '/')}から${nights}泊・${party}名で検索済み` : '日付を入れると空室が出ます';
 const partnerLink = ([t, u, s], p) => { const href = partnerUrl(u, p), ad = /hb\.afl\.|px\.a8\.net/.test(href); return `<a class="cta" href="${esc(href)}" rel="noopener${ad ? ' sponsored' : ''}">${esc(t)}<span>${esc(s)}</span></a>`; };
 const prefOptions = sel => ALL.map(p => `<option${p === sel ? ' selected' : ''}>${esc(p)}</option>`).join('');
 const today = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
@@ -4319,7 +4349,7 @@ function condBox(p) {
   const parts = [fullName(c.pref), c.date && c.date.slice(5).replace('-', '/') + (c.type === 'car' ? '〜' : 'から'), c.night && c.night + '泊', c.adult && '大人' + c.adult + '名', c.room && c.room + '室', c.n && (c.type === 'car' ? c.n + '日間' : c.n + '名'), c.from && c.from + '発'].filter(Boolean);
   return `<div class="cond"><b>検索条件：${esc(label)}</b>${parts.map(esc).join('・')}${c.k && c.k.length ? `<br>こだわり：${c.k.map(esc).join('・')}` : ''}
     <p class="small">提携サイトで同じ条件を入れると、空室と料金を比べられます。</p>
-    <div class="books" style="margin-top:10px">${PARTNER[c.type].map(x => partnerLink(x, c.pref)).join('')}</div></div>`;
+    <div class="books" style="margin-top:10px">${(c.type === 'stay' ? [['楽天トラベルで宿をさがす', rakutenStayUrl(c.pref, stayAreas(c.pref)[state.rkArea || 0] && stayAreas(c.pref)[state.rkArea || 0][1], c.date, Number(c.night) || 1, Number(c.adult) || 2), condText(c.date, Number(c.night) || 1, Number(c.adult) || 2)], ['じゃらんで宿をさがす', jalanStayUrl(c.pref, c.date, Number(c.night) || 1, Number(c.adult) || 2), condText(c.date, Number(c.night) || 1, Number(c.adult) || 2)]] : PARTNER[c.type]).map(x => partnerLink(x, c.pref)).join('')}</div></div>`;
 }
 /* ---------- 楽天トラベル 空室検索API（独自ドメインで公開後、config.js にIDを入れると有効） ---------- */
 const CAPITAL = {'北海道':[43.0687,141.3508],'青森':[40.8285,140.7340],'岩手':[39.7016,141.1364],'宮城':[38.2601,140.8824],'秋田':[39.7170,140.1297],'山形':[38.2484,140.3276],'福島':[37.7543,140.4593],'茨城':[36.3708,140.4763],'栃木':[36.5592,139.8984],'群馬':[36.3833,139.0733],'埼玉':[35.9064,139.6237],'千葉':[35.6130,140.1135],'東京':[35.6812,139.7671],'神奈川':[35.4658,139.6223],'新潟':[37.9123,139.0613],'富山':[36.7013,137.2133],'石川':[36.5780,136.6480],'福井':[36.0623,136.2233],'山梨':[35.6672,138.5689],'長野':[36.6431,138.1889],'岐阜':[35.4096,136.7566],'静岡':[34.9717,138.3890],'愛知':[35.1709,136.8815],'三重':[34.7343,136.5106],'滋賀':[35.0031,135.8645],'京都':[34.9858,135.7588],'大阪':[34.7025,135.4959],'兵庫':[34.6946,135.1955],'奈良':[34.6849,135.8277],'和歌山':[34.2326,135.1912],'鳥取':[35.4941,134.2258],'島根':[35.4646,133.0628],'岡山':[34.6661,133.9180],'広島':[34.3978,132.4753],'山口':[34.1714,131.4800],'徳島':[34.0742,134.5513],'香川':[34.3508,134.0469],'愛媛':[33.8368,132.7536],'高知':[33.5671,133.5435],'福岡':[33.5898,130.4207],'佐賀':[33.2644,130.2974],'長崎':[32.7522,129.8697],'熊本':[32.8031,130.7079],'大分':[33.2332,131.6066],'宮崎':[31.9154,131.4320],'鹿児島':[31.5838,130.5413],'沖縄':[26.2124,127.6809]};
@@ -5498,14 +5528,18 @@ function pickPlan(i) {
 /* ---------- 予約チェックリスト（交通・宿・体験） ---------- */
 function bookItems(t) {
   const n = t.days.length - 1, L = [], big = ['北海道', '沖縄', '長野', '石川', '鹿児島', '長崎', '宮崎', '高知', '島根', '鳥取', '岩手', '秋田', '青森'].includes(t.pref);
+  const hint = futureDate(t.start) ? `${t.start.slice(5).replace('-', '/')}出発・${n ? n + '泊' : '日帰り'}・${t.party}名で入力` : '';
   const gmap = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(fullName(t.from))}&destination=${encodeURIComponent(fullName(t.pref))}`;
   if (t.from !== t.pref) {
-    if (t.mode === 'rail') L.push({key: 'move', title: '行き帰りの電車・新幹線', links: (n ? [['楽天トラベルで新幹線＋宿（JR楽パック）', 'https://travel.rakuten.co.jp/package/jr/', '交通と宿をまとめて予約。宿も同時に決まります']] : []).concat([['えきねっと（JR東日本・北海道など）', 'https://www.eki-net.com/', 'きっぷだけ予約'], ['スマートEX（東海道・山陽・九州新幹線）', 'https://smart-ex.jp/', 'きっぷだけ予約']])});
-    if (t.mode === 'air') L.push({key: 'move', title: '行き帰りの飛行機', links: n ? [['楽天トラベルで航空券＋宿（ANA楽パック）', 'https://travel.rakuten.co.jp/package/ana/', '交通と宿をまとめて予約'], ['楽天トラベルで航空券＋宿（JAL楽パック）', 'https://travel.rakuten.co.jp/package/jal/', '交通と宿をまとめて予約']] : [['ANA', 'https://www.ana.co.jp/', '航空券だけ予約'], ['JAL', 'https://www.jal.co.jp/', '航空券だけ予約']]});
+    if (t.mode === 'rail') L.push({key: 'move', title: '行き帰りの電車・新幹線', links: (n ? [['楽天トラベルで新幹線＋宿（JR楽パック）', 'https://travel.rakuten.co.jp/package/jr/', hint || '交通と宿をまとめて予約。宿も同時に決まります']] : []).concat([['えきねっと（JR東日本・北海道など）', 'https://www.eki-net.com/', 'きっぷだけ予約'], ['スマートEX（東海道・山陽・九州新幹線）', 'https://smart-ex.jp/', 'きっぷだけ予約']])});
+    if (t.mode === 'air') L.push({key: 'move', title: '行き帰りの飛行機', links: n ? [['楽天トラベルで航空券＋宿（ANA楽パック）', 'https://travel.rakuten.co.jp/package/ana/', hint || '交通と宿をまとめて予約'], ['楽天トラベルで航空券＋宿（JAL楽パック）', 'https://travel.rakuten.co.jp/package/jal/', hint || '交通と宿をまとめて予約']] : [['ANA', 'https://www.ana.co.jp/', '航空券だけ予約'], ['JAL', 'https://www.jal.co.jp/', '航空券だけ予約']]});
     if (t.mode === 'car') L.push({key: 'move', title: '車の道順と駐車場', links: [['Googleマップで道順を見る', gmap, `${fullName(t.from)}から${fullName(t.pref)}まで`], ['akippa（駐車場の予約）', 'https://www.akippa.com/', '人気スポットは事前予約が安心']]});
   }
-  if (t.mode !== 'car' && (big || t.mode === 'air')) L.push({key: 'car', title: '現地のレンタカー（あると便利）', links: [['楽天トラベルでレンタカー', 'https://travel.rakuten.co.jp/cars/', '空港・駅で借りて返せる']]});
-  if (n) L.push({key: 'stay', title: `宿（${stayLabels(t.stayArea)}・${n}泊）`, links: [['楽天トラベルで宿をさがす', 'https://travel.rakuten.co.jp/', `${fullName(t.pref)}の宿一覧。エリアは「${t.stayArea}」`], ['じゃらんで宿をさがす', 'https://www.jalan.net/', '温泉宿・旅館に強い']], note: t.mode !== 'car' && t.from !== t.pref ? '「交通＋宿」のセットで予約した場合は、ここもチェックしてOK' : ''});
+  if (t.mode !== 'car' && (big || t.mode === 'air')) L.push({key: 'car', title: '現地のレンタカー（あると便利）', links: [['楽天トラベルでレンタカー', 'https://travel.rakuten.co.jp/cars/', futureDate(t.start) ? `${t.start.slice(5).replace('-', '/')}〜${n + 1}日間で入力・空港や駅で借りて返せる` : '空港・駅で借りて返せる']]});
+  if (n) { const areas = String(t.stayArea).split('、').filter(Boolean), split = areas.length > 1 && areas.length === n;
+    const rk = (split ? areas : [areas[0] || '']).map((a, i) => { const g = stayGeoOf(t.pref, a), ci = futureDate(t.start) ? new Date(Date.parse(t.start) + i * 864e5).toISOString().slice(0, 10) : '', nn = split ? 1 : n;
+      return [`楽天トラベルで「${stayLabel(a || fullName(t.pref))}」をさがす`, rakutenStayUrl(t.pref, g, ci, nn, t.party), futureDate(ci) ? (g ? `${a}から3km以内・` : `${fullName(t.pref)}・`) + condText(ci, nn, t.party) : condText(ci, nn, t.party)]; });
+    L.push({key: 'stay', title: `宿（${stayLabels(t.stayArea)}・${n}泊）`, links: rk.concat([['じゃらんで宿をさがす', jalanStayUrl(t.pref, t.start, n, t.party), `${fullName(t.pref)}の宿・` + condText(t.start, n, t.party)]]), note: t.mode !== 'car' && t.from !== t.pref ? '「交通＋宿」のセットで予約した場合は、ここもチェックしてOK' : ''}); }
   L.push({key: 'play', title: '体験・チケット（必要なら）', links: [['アソビューで体験をさがす', 'https://www.asoview.com/', 'デートの体験・入場チケット']]});
   return L;
 }
