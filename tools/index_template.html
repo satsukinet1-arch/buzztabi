@@ -320,12 +320,16 @@ function renderGrid(reset = true) {
 }
 function renderFilters() {
   /* 上の「どこに行きたい？」と、一覧の上のエリア選択は同じもの（どちらで選んでも連動） */
-  const opts = REGIONS.map(([r, ps]) => `<optgroup label="${r}">${ps.map(p => `<option value="${p}"${p === state.pref ? ' selected' : ''}>${fullName(p)}（${COUNT[p] || 0}）</option>`).join('')}</optgroup>`).join('');
+  /* 宿のリールがある県だけを出す（リールを足せば自動で増える） */
+  const has = REGIONS.map(([r, ps]) => [r, ps.filter(p => COUNT[p])]).filter(([, ps]) => ps.length);
+  const nPref = has.reduce((a, [, ps]) => a + ps.length, 0);
+  const opts = has.map(([r, ps]) => `<optgroup label="${r}">${ps.map(p => `<option value="${p}"${p === state.pref ? ' selected' : ''}>${fullName(p)}（${COUNT[p]}）</option>`).join('')}</optgroup>`).join('');
   $('fPref').innerHTML = `<option value="">全国のリール</option>` + opts;
-  $('hPref').innerHTML = `<option value="">全国から選ぶ（47都道府県）</option>` + opts;
+  $('hPref').innerHTML = `<option value="">行き先を選ぶ（${nPref}都道府県）</option>` + opts;
 }
 function renderRegions() {
-  $('regions').innerHTML = REGIONS.map(([r, ps]) => `<div class="region"><b>${r}</b>${ps.map(p => `<button type="button" data-pref="${p}">${fullName(p)}<small>${COUNT[p] || 0}</small></button>`).join('')}</div>`).join('');
+  const has = REGIONS.map(([r, ps]) => [r, ps.filter(p => COUNT[p])]).filter(([, ps]) => ps.length);
+  $('regions').innerHTML = has.map(([r, ps]) => `<div class="region"><b>${r}</b>${ps.map(p => `<button type="button" data-pref="${p}">${fullName(p)}<small>${COUNT[p]}</small></button>`).join('')}</div>`).join('');
 }
 function choosePref(p) { state.pref = p; renderFilters(); renderGrid(); $('reels').scrollIntoView({behavior: 'smooth'}); }
 
