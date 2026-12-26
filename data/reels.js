@@ -238,9 +238,11 @@ const REELS = [
   {"pref": "福岡", "cat": "stay", "spot": "玄海旅館（宗像）", "note": "玄界灘を望む客室露天の檜風呂と海の幸の会席。無料の縁日や飲み放題のバーまである宿。", "url": "https://www.instagram.com/reel/DgkI_TCyn1M/", "account": "travellife_tabidoki", "stay": {"name": "玄海旅館", "rakuten": 109125}},
   {"pref": "長野", "cat": "stay", "spot": "渋温泉 洗心館 松屋", "note": "石畳の温泉街・渋温泉の宿。部屋食のごはんと貸切風呂があり、予算2万円台で楽しめた旅。", "url": "https://www.instagram.com/reel/DfCJS3nN_Vk/", "account": "ruru_odekeke", "stay": {"name": "信州渋温泉 洗心館 松屋", "rakuten": 108097}},
   {"pref": "青森", "cat": "stay", "spot": "青森屋（星野リゾート）", "note": "りんごジュースの出る蛇口や、青森の4大祭りを一度に見られるショーがあるテーマパークのような温泉宿。", "url": "https://www.instagram.com/reel/C0oaswKy-QE/", "account": "tonchan_travel", "stay": {"name": "青森屋 by 星野リゾート", "rakuten": 40425}},
-  {"pref": "福井", "cat": "stay", "spot": "グランディア芳泉（あわら温泉）", "note": "客室サウナ付きのメゾネット客室と、お寿司やステーキが並ぶライブ感のあるディナービュッフェ。ラウンジは飲み放題。", "url": "https://www.instagram.com/reel/DUYA5WTAeox/", "account": "harulife.ishikawa", "stay": {"name": "あわら温泉 グランディア芳泉", "rakuten": 16207}}
+  {"pref": "福井", "cat": "stay", "spot": "グランディア芳泉（あわら温泉）", "note": "客室サウナ付きのメゾネット客室と、お寿司やステーキが並ぶライブ感のあるディナービュッフェ。ラウンジは飲み放題。", "url": "https://www.instagram.com/reel/DUYA5WTAeox/", "account": "harulife.ishikawa", "stay": {"name": "あわら温泉 グランディア芳泉", "rakuten": 16207}},
+  {"pref": "島根", "cat": "stay", "spot": "界 玉造（玉造温泉）", "note": "美肌の湯・玉造温泉に泊まる1泊2日の島根旅。松江城や出雲大社もめぐるプラン（宿は星野リゾートの公式サイトで予約）。", "url": "https://www.instagram.com/reel/DYcPgUhAJhH/", "account": "ran_no_jokyonikki", "stay": {"name": "界 玉造", "url": "https://hoshinoresorts.com/ja/hotels/kaitamatsukuri/", "note": "楽天・じゃらんでの取り扱いが見つからないため公式サイトへ"}}
 ];
 const GEO = {
+  '界 玉造（玉造温泉）': [35.4190, 132.9980],
   'メルキュール飛騨高山': [36.1395, 137.2520],
   '銀山温泉 旅館松本': [38.5700, 140.5300],
   '松園荘 保津川亭（湯の花温泉）': [35.0400, 135.5250],
