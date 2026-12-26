@@ -266,7 +266,8 @@ const REELS = [
   {"pref": "茨城", "cat": "stay", "spot": "GLAMPING KASHIMA 753（鹿嶋）", "note": "鹿島灘を望むオーシャンビューのグランピング。レストランやBBQスペースがあり、鹿島神宮駅・潮来から無料送迎あり（要予約）。", "url": "https://www.instagram.com/reel/DVLhobYEZdH/", "account": "ayatabi.log", "stay": {"name": "GLAMPING KASHIMA 753", "rakuten": 192627}},
   {"pref": "富山", "cat": "stay", "spot": "黒部・宇奈月温泉 やまのは", "note": "宇奈月温泉の旅館。大浴場の棚湯から黒部峡谷とトロッコ電車が見え、ビュッフェではます寿司や富山ブラックなど富山の味がそろう。宇奈月温泉駅から徒歩3分。", "url": "https://www.instagram.com/reel/Cv_9oNuAZcn/", "account": "hokutabi_travel", "stay": {"name": "黒部・宇奈月温泉 やまのは", "rakuten": 9591}},
   {"pref": "秋田", "cat": "stay", "spot": "休暇村 乳頭温泉郷", "note": "色も泉質も違う2つの源泉を楽しめる乳頭温泉郷の宿。ブナ林に囲まれた露天風呂と、ライブキッチン付き約40種類のビュッフェ、地ビール・地酒の飲み比べも。", "url": "https://www.instagram.com/reel/DTkJM_WgRzg/", "account": "akita_kanko_official", "stay": {"name": "休暇村 乳頭温泉郷", "rakuten": 72803}},
-  {"pref": "秋田", "cat": "stay", "spot": "白神矢立 湯源郷の宿 日景温泉（大館）", "note": "青森県との県境にある一軒宿。良質な温泉と料理が評判で、大館の秋田犬カフェやきりたんぽと合わせた車なし旅でも行ける（PR投稿）。", "url": "https://www.instagram.com/reel/DbXwaxoTS3y/", "account": "nao_investorol", "stay": {"name": "白神矢立 湯源郷の宿 日景温泉", "rakuten": 168410}}
+  {"pref": "秋田", "cat": "stay", "spot": "白神矢立 湯源郷の宿 日景温泉（大館）", "note": "青森県との県境にある一軒宿。良質な温泉と料理が評判で、大館の秋田犬カフェやきりたんぽと合わせた車なし旅でも行ける（PR投稿）。", "url": "https://www.instagram.com/reel/DbXwaxoTS3y/", "account": "nao_investorol", "stay": {"name": "白神矢立 湯源郷の宿 日景温泉", "rakuten": 168410}},
+
 ];
 const GEO = {
   '休暇村 乳頭温泉郷': [39.7980, 140.7840],
