@@ -244,9 +244,11 @@ const REELS = [
   {"pref": "大分", "cat": "stay", "spot": "ほたるの宿 仙洞（由布院温泉）", "note": "金鱗湖から歩いてすぐの隠れ宿。5つの貸切風呂に24時間入れて、1万円台から泊まれる（PR投稿）。", "url": "https://www.instagram.com/reel/DaAI4kETHOQ/", "account": "yuri61871", "stay": {"name": "由布院温泉 旅館 ほたるの宿 仙洞", "rakuten": 41834}},
   {"pref": "大分", "cat": "stay", "spot": "山荘 天水（天ヶ瀬温泉）", "note": "山奥の源泉かけ流しの貸切半露天風呂「かま湯」。宿泊者は無料で入れる。", "url": "https://www.instagram.com/reel/Dc5mvf3TbcF/", "account": "taishi_travel", "stay": {"name": "天ヶ瀬温泉 山荘 天水", "rakuten": 40204}},
   {"pref": "佐賀", "cat": "stay", "spot": "ホテル桜 嬉野", "note": "日本三大美肌の湯・嬉野温泉を最上階の展望露天風呂で。嬉野の味が集まったビュッフェも。", "url": "https://www.instagram.com/reel/DD4A4t3yxz1/", "account": "kyushu_memo", "stay": {"name": "ホテル桜嬉野", "rakuten": 187311}},
-  {"pref": "和歌山", "cat": "stay", "spot": "ホテル浦島（忘帰洞）", "note": "天然の巨大洞窟の中にある露天風呂「忘帰洞」。目の前は太平洋（浴場内は撮影禁止・特別に許可を得た撮影）。", "url": "https://www.instagram.com/reel/DhAClBpPtHR/", "account": "wakayama.journey", "stay": {"name": "南紀勝浦温泉 ホテル浦島", "rakuten": 54556}}
+  {"pref": "和歌山", "cat": "stay", "spot": "ホテル浦島（忘帰洞）", "note": "天然の巨大洞窟の中にある露天風呂「忘帰洞」。目の前は太平洋（浴場内は撮影禁止・特別に許可を得た撮影）。", "url": "https://www.instagram.com/reel/DhAClBpPtHR/", "account": "wakayama.journey", "stay": {"name": "南紀勝浦温泉 ホテル浦島", "rakuten": 54556}},
+  {"pref": "佐賀", "cat": "stay", "spot": "太良嶽温泉 蟹御殿", "note": "有明海を望む露天風呂付き客室と、竹崎カニを1人1杯まるごと味わう夕食。海が見えるサウナやフリードリンクも。", "url": "https://www.instagram.com/reel/DEzHqLNzDTZ/", "account": "ochika.no.insta", "stay": {"name": "太良嶽温泉ホテル 蟹御殿", "rakuten": 53097}}
 ];
 const GEO = {
+  '太良嶽温泉 蟹御殿': [33.0050, 130.2050],
   '癒しの宿 鷹勝（湯平温泉）': [33.2340, 131.3110],
   'ほたるの宿 仙洞（由布院温泉）': [33.2660, 131.3700],
   '山荘 天水（天ヶ瀬温泉）': [33.2900, 130.9900],
