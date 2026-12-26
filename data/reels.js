@@ -257,9 +257,11 @@ const REELS = [
   {"pref": "山口", "cat": "stay", "spot": "長門湯本温泉 別邸 音信", "note": "大谷山荘の別邸。全室露天風呂付きの客室で、長門湯本温泉の川沿いの景色を眺めながらゆっくり過ごせる。", "url": "https://www.instagram.com/reel/CiH7SR9DKB2/", "account": "ochika.no.insta", "stay": {"name": "長門湯本温泉 別邸 音信", "rakuten": 80652}},
   {"pref": "鳥取", "cat": "stay", "spot": "大江戸温泉物語 かいけ", "note": "皆生温泉の海沿いにある宿。和洋のバイキングが豪華で、温泉とあわせて気軽に楽しめる。", "url": "https://www.instagram.com/reel/DcibGzgMjVv/", "account": "luv.shimane", "stay": {"name": "大江戸温泉物語 かいけ", "rakuten": 108907}},
   {"pref": "大阪", "cat": "stay", "spot": "ホテルエルシエント大阪梅田", "note": "梅田駅近くで1泊5,000円台から。チェックイン前からラウンジが使える、コスパのいい都市ホテル。", "url": "https://www.instagram.com/reel/DYKAKHWRxj0/", "account": "fuu_date", "stay": {"name": "ホテル エルシエント大阪梅田", "rakuten": 178973}},
-  {"pref": "兵庫", "cat": "stay", "spot": "SAN AWAJI（淡路島）", "note": "淡路島のサンセットラインにある一棟貸しヴィラ。全室オーシャンビューで、テラスのジャグジーとサウナから夕日が見える。", "url": "https://www.instagram.com/reel/DZkKC4-T5fq/", "account": "osaka_datelog", "stay": {"name": "SAN AWAJI", "rakuten": 198310}}
+  {"pref": "兵庫", "cat": "stay", "spot": "SAN AWAJI（淡路島）", "note": "淡路島のサンセットラインにある一棟貸しヴィラ。全室オーシャンビューで、テラスのジャグジーとサウナから夕日が見える。", "url": "https://www.instagram.com/reel/DZkKC4-T5fq/", "account": "osaka_datelog", "stay": {"name": "SAN AWAJI", "rakuten": 198310}},
+  {"pref": "東京", "cat": "stay", "spot": "YUURO Bath-Living Hotel Ryogoku", "note": "両国駅から徒歩3分。1日1組限定で、夜景を見ながらサウナと温浴を貸切で楽しめる「バスリビングルーム」付きのホテル。", "url": "https://www.instagram.com/reel/DEMlsu9Tq9D/", "account": "hama.kantousauna", "stay": {"name": "YUURO Bath-Living Hotel Ryogoku", "rakuten": 193078}}
 ];
 const GEO = {
+  'YUURO Bath-Living Hotel Ryogoku': [35.6960, 139.7930],
   '大江戸温泉物語 かいけ': [35.4440, 133.3740],
   'ホテルエルシエント大阪梅田': [34.7006, 135.5005],
   'SAN AWAJI（淡路島）': [34.4930, 134.8530],
