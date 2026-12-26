@@ -223,9 +223,23 @@ const REELS = [
   {"pref": "長野", "cat": "stay", "spot": "志賀高原プリンスホテル", "note": "焼額山スキー場で滑って、ゲレンデ前の志賀高原プリンスホテル東館に泊まるスノートリップ。", "url": "https://www.instagram.com/reel/DF9rSYHSFOB/", "account": "miichan32", "stay": {"name": "志賀高原プリンスホテル", "rakuten": 30695}, "ski": true},
   {"pref": "長野", "cat": "stay", "spot": "ホテルタングラム 斑尾東急リゾート", "note": "ゲレンデまで0秒。キッズパークや室内プール、露天風呂もあって子連れのスキー旅にぴったり。", "url": "https://www.instagram.com/reel/DFO6-C4TFxI/", "account": "otonatokodomo_trip", "stay": {"name": "ホテルタングラム 斑尾東急リゾート", "rakuten": 1614}, "ski": true},
   {"pref": "北海道", "cat": "stay", "spot": "ヒルトンニセコビレッジ", "note": "ニセコビレッジのゲレンデに建つホテル。ライブキッチンのある夕食ビュッフェが楽しい。", "url": "https://www.instagram.com/reel/DcLkpi1yum3/", "account": "yasuhirotanaka4492", "stay": {"name": "ヒルトンニセコビレッジ", "rakuten": 20607}, "ski": true},
-  {"pref": "群馬", "cat": "stay", "spot": "万座プリンスホテル", "note": "標高1,800mの雪見露天風呂。万座温泉スキー場のそばで、冬は雪景色の中で湯につかれる。", "url": "https://www.instagram.com/reel/DT92aCyE47Z/", "account": "manzaprincehotel_official", "stay": {"name": "万座プリンスホテル", "rakuten": 30739}, "ski": true}
+  {"pref": "群馬", "cat": "stay", "spot": "万座プリンスホテル", "note": "標高1,800mの雪見露天風呂。万座温泉スキー場のそばで、冬は雪景色の中で湯につかれる。", "url": "https://www.instagram.com/reel/DT92aCyE47Z/", "account": "manzaprincehotel_official", "stay": {"name": "万座プリンスホテル", "rakuten": 30739}, "ski": true},
+  {"pref": "北海道", "cat": "stay", "spot": "ウェスティン ルスツリゾート", "note": "全室メゾネットの大型リゾートホテル。冬はルスツのゲレンデ、夏は遊園地やアクティビティが楽しめる（PR投稿）。", "url": "https://www.instagram.com/reel/DLZgA23TctA/", "account": "nao_tabi_", "stay": {"name": "ウェスティン ルスツリゾート", "rakuten": 149357}, "ski": true},
+  {"pref": "長野", "cat": "stay", "spot": "ホテルグリーンプラザ白馬", "note": "ホテルのドアを開けたら目の前が白馬コルチナスキー場。天然温泉とサウナ、夕食ビュッフェ付き。", "url": "https://www.instagram.com/reel/DhNAy2bKHmN/", "account": "nandemokandemo0425", "stay": {"name": "奥白馬温泉 ホテルグリーンプラザ白馬", "rakuten": 11010}, "ski": true},
+  {"pref": "新潟", "cat": "stay", "spot": "赤倉観光ホテル", "note": "妙高の標高約1,000mに建つ老舗リゾート。雲海を見下ろすアクアテラスが絶景。冬は赤倉のゲレンデが目の前。", "url": "https://www.instagram.com/reel/C-FMiYzvASx/", "account": "kumiko_niigata", "stay": {"name": "赤倉温泉 赤倉観光ホテル", "rakuten": 32250}, "ski": true},
+  {"pref": "山形", "cat": "stay", "spot": "蔵王四季のホテル", "note": "雪景色の中の白濁の硫黄泉「離れ湯」が幻想的。蔵王ロープウェイまで徒歩5分でスキーにも便利。", "url": "https://www.instagram.com/reel/DgB-ZQHu43M/", "account": "solo_onsen_trip", "stay": {"name": "蔵王温泉 蔵王四季のホテル", "rakuten": 16423}, "ski": true},
+  {"pref": "長野", "cat": "stay", "spot": "王ヶ頭ホテル（美ヶ原）", "note": "標高2,034m、美ヶ原の山頂に建つホテル。雲海や八ヶ岳、晴れれば富士山まで見える展望風呂。", "url": "https://www.instagram.com/reel/Df6z0UexfqA/", "account": "mina_minokuni", "stay": {"name": "王ヶ頭ホテル", "rakuten": 4726}},
+  {"pref": "群馬", "cat": "stay", "spot": "宝川温泉 汪泉閣", "note": "日本最大級の雪見大露天風呂。雪に包まれた川沿いの湯船が圧巻（最寄り駅から送迎あり・要予約）。", "url": "https://www.instagram.com/reel/DgsAmUTR7FP/", "account": "ayatabi.log", "stay": {"name": "宝川温泉 汪泉閣", "rakuten": 67818}},
+  {"pref": "山梨", "cat": "stay", "spot": "西山温泉 慶雲館", "note": "ギネス認定の世界最古の宿。雪の夜に湯気が立ちのぼる源泉かけ流しの露天風呂（宿の公式リール）。", "url": "https://www.instagram.com/reel/DhRnNJFhQsp/", "account": "keiunkan_yamanashi", "stay": {"name": "西山温泉 慶雲館", "rakuten": 67121}}
 ];
 const GEO = {
+  'ウェスティン ルスツリゾート': [42.7480, 140.9000],
+  'ホテルグリーンプラザ白馬': [36.7760, 137.8500],
+  '赤倉観光ホテル': [36.8890, 138.1630],
+  '蔵王四季のホテル': [38.1680, 140.4000],
+  '王ヶ頭ホテル（美ヶ原）': [36.2300, 138.1080],
+  '宝川温泉 汪泉閣': [36.8530, 139.0560],
+  '西山温泉 慶雲館': [35.4730, 138.3250],
   '苗場プリンスホテル': [36.7905, 138.7810],
   'ロッテアライリゾート': [36.9890, 138.1690],
   '志賀高原プリンスホテル': [36.7500, 138.5150],
