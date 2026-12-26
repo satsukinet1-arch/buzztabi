@@ -250,9 +250,11 @@ const REELS = [
   {"pref": "静岡", "cat": "stay", "spot": "食べるお宿 浜の湯（稲取温泉）", "note": "太平洋を望む露天風呂付き客室と、名物の金目鯛の姿煮や伊勢海老などの海の幸。", "url": "https://www.instagram.com/reel/DcgFxxPP8ma/", "account": "gokujou_hotel", "stay": {"name": "伊豆稲取温泉 食べるお宿 浜の湯", "rakuten": 14503}},
   {"pref": "沖縄", "cat": "stay", "spot": "国頭村森林公園 星のコテージ", "note": "やんばるの森で星空観望ツアーに参加して、そのまま歩いてコテージに泊まる。翌朝は鳥の声で目覚める（星空ツアー・コテージとも要予約）。", "url": "https://www.instagram.com/reel/DdyOf38zj8Y/", "account": "kunigami_okinawa", "stay": {"name": "国頭村森林公園", "rakuten": 182340}},
   {"pref": "広島", "cat": "stay", "spot": "きのえ温泉 ホテル清風館", "note": "瀬戸内の島々を見渡す、温泉絶景部門で全国1位になった露天風呂とサウナ。大崎上島の宿（日帰り入浴もあり）。", "url": "https://www.instagram.com/reel/DDUEF55yOcx/", "account": "ume__gourmet", "stay": {"name": "きのえ温泉 ホテル清風館", "rakuten": 68524}},
-  {"pref": "徳島", "cat": "stay", "spot": "和の宿 ホテル祖谷温泉", "note": "渓谷の断崖に立つ一軒宿。ケーブルカーで5分下りた先に、エメラルドグリーンの清流を望む露天風呂（徳島県公式アカウントのリール）。", "url": "https://www.instagram.com/reel/DR3-R0NEnKH/", "account": "pref.tokushima", "stay": {"name": "和の宿 ホテル祖谷温泉", "rakuten": 13663}}
+  {"pref": "徳島", "cat": "stay", "spot": "和の宿 ホテル祖谷温泉", "note": "渓谷の断崖に立つ一軒宿。ケーブルカーで5分下りた先に、エメラルドグリーンの清流を望む露天風呂（徳島県公式アカウントのリール）。", "url": "https://www.instagram.com/reel/DR3-R0NEnKH/", "account": "pref.tokushima", "stay": {"name": "和の宿 ホテル祖谷温泉", "rakuten": 13663}},
+  {"pref": "大分", "cat": "stay", "spot": "クアパーク長湯（長湯温泉）", "note": "国内でも珍しい炭酸泉をかけ流しで楽しめる温泉リゾート。水着で入れる歩行湯や露天風呂があり、コテージ風のホテルに泊まれる（宿の公式リール）。", "url": "https://www.instagram.com/reel/DT-mhNrEZrc/", "account": "kur_park.nagayu", "stay": {"name": "クアパーク長湯", "rakuten": 176716}}
 ];
 const GEO = {
+  'クアパーク長湯（長湯温泉）': [33.0600, 131.3900],
   'きのえ温泉 ホテル清風館': [34.2530, 132.8990],
   '和の宿 ホテル祖谷温泉': [33.8800, 133.8200],
   '国頭村森林公園 星のコテージ': [26.7450, 128.1800],
