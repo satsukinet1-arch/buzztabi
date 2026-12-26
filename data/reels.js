@@ -231,9 +231,23 @@ const REELS = [
   {"pref": "長野", "cat": "stay", "spot": "王ヶ頭ホテル（美ヶ原）", "note": "標高2,034m、美ヶ原の山頂に建つホテル。雲海や八ヶ岳、晴れれば富士山まで見える展望風呂。", "url": "https://www.instagram.com/reel/Df6z0UexfqA/", "account": "mina_minokuni", "stay": {"name": "王ヶ頭ホテル", "rakuten": 4726}},
   {"pref": "群馬", "cat": "stay", "spot": "宝川温泉 汪泉閣", "note": "日本最大級の雪見大露天風呂。雪に包まれた川沿いの湯船が圧巻（最寄り駅から送迎あり・要予約）。", "url": "https://www.instagram.com/reel/DgsAmUTR7FP/", "account": "ayatabi.log", "stay": {"name": "宝川温泉 汪泉閣", "rakuten": 67818}},
   {"pref": "山梨", "cat": "stay", "spot": "西山温泉 慶雲館", "note": "ギネス認定の世界最古の宿。雪の夜に湯気が立ちのぼる源泉かけ流しの露天風呂（宿の公式リール）。", "url": "https://www.instagram.com/reel/DhRnNJFhQsp/", "account": "keiunkan_yamanashi", "stay": {"name": "西山温泉 慶雲館", "rakuten": 67121}},
-  {"pref": "岩手", "cat": "stay", "spot": "雫石プリンスホテル", "note": "岩手山を望む温泉付きホテル。カニや盛岡三大麺が並ぶビュッフェが人気で、近くにスキー場もある（盛岡駅・雫石駅から無料送迎バスあり）。", "url": "https://www.instagram.com/reel/DKZc7d8PMBn/", "account": "yuzu.tabi_", "stay": {"name": "雫石プリンスホテル", "rakuten": 30801}, "ski": true}
+  {"pref": "岩手", "cat": "stay", "spot": "雫石プリンスホテル", "note": "岩手山を望む温泉付きホテル。カニや盛岡三大麺が並ぶビュッフェが人気で、近くにスキー場もある（盛岡駅・雫石駅から無料送迎バスあり）。", "url": "https://www.instagram.com/reel/DKZc7d8PMBn/", "account": "yuzu.tabi_", "stay": {"name": "雫石プリンスホテル", "rakuten": 30801}, "ski": true},
+  {"pref": "岐阜", "cat": "stay", "spot": "メルキュール飛騨高山", "note": "高山駅から徒歩約4分のホテル。天然温泉の露天風呂があり、高山の街歩きや新穂高ロープウェイ観光の拠点に（PR投稿）。", "url": "https://www.instagram.com/reel/DT2attCCR-J/", "account": "tommy.tokaidate", "stay": {"name": "メルキュール飛騨高山", "rakuten": 184407}},
+  {"pref": "山形", "cat": "stay", "spot": "銀山温泉 旅館松本", "note": "大正ロマンの街並みが残る銀山温泉の宿。予算2万円台で泊まれた1泊2日の旅。", "url": "https://www.instagram.com/reel/DVdmKuTiZ_h/", "account": "ruru_odekeke", "stay": {"name": "銀山温泉 旅館松本", "rakuten": 52933}},
+  {"pref": "京都", "cat": "stay", "spot": "松園荘 保津川亭（湯の花温泉）", "note": "千と千尋の世界のような温泉旅館。テラスの露天風呂付き客室や個室ディナーも（JR亀岡駅から無料送迎あり・PR投稿）。", "url": "https://www.instagram.com/reel/DhRhmZnhKK0/", "account": "iam_yui_o0", "stay": {"name": "松園荘 保津川亭", "rakuten": 9181}},
+  {"pref": "福岡", "cat": "stay", "spot": "玄海旅館（宗像）", "note": "玄界灘を望む客室露天の檜風呂と海の幸の会席。無料の縁日や飲み放題のバーまである宿。", "url": "https://www.instagram.com/reel/DgkI_TCyn1M/", "account": "travellife_tabidoki", "stay": {"name": "玄海旅館", "rakuten": 109125}},
+  {"pref": "長野", "cat": "stay", "spot": "渋温泉 洗心館 松屋", "note": "石畳の温泉街・渋温泉の宿。部屋食のごはんと貸切風呂があり、予算2万円台で楽しめた旅。", "url": "https://www.instagram.com/reel/DfCJS3nN_Vk/", "account": "ruru_odekeke", "stay": {"name": "信州渋温泉 洗心館 松屋", "rakuten": 108097}},
+  {"pref": "青森", "cat": "stay", "spot": "青森屋（星野リゾート）", "note": "りんごジュースの出る蛇口や、青森の4大祭りを一度に見られるショーがあるテーマパークのような温泉宿。", "url": "https://www.instagram.com/reel/C0oaswKy-QE/", "account": "tonchan_travel", "stay": {"name": "青森屋 by 星野リゾート", "rakuten": 40425}},
+  {"pref": "福井", "cat": "stay", "spot": "グランディア芳泉（あわら温泉）", "note": "客室サウナ付きのメゾネット客室と、お寿司やステーキが並ぶライブ感のあるディナービュッフェ。ラウンジは飲み放題。", "url": "https://www.instagram.com/reel/DUYA5WTAeox/", "account": "harulife.ishikawa", "stay": {"name": "あわら温泉 グランディア芳泉", "rakuten": 16207}}
 ];
 const GEO = {
+  'メルキュール飛騨高山': [36.1395, 137.2520],
+  '銀山温泉 旅館松本': [38.5700, 140.5300],
+  '松園荘 保津川亭（湯の花温泉）': [35.0400, 135.5250],
+  '玄海旅館（宗像）': [33.8590, 130.4930],
+  '渋温泉 洗心館 松屋': [36.7300, 138.4280],
+  '青森屋（星野リゾート）': [40.6700, 141.3700],
+  'グランディア芳泉（あわら温泉）': [36.2170, 136.1960],
   '雫石プリンスホテル': [39.6970, 140.9790],
   'ウェスティン ルスツリゾート': [42.7480, 140.9000],
   'ホテルグリーンプラザ白馬': [36.7760, 137.8500],
