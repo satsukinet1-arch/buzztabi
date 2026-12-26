@@ -239,9 +239,19 @@ const REELS = [
   {"pref": "長野", "cat": "stay", "spot": "渋温泉 洗心館 松屋", "note": "石畳の温泉街・渋温泉の宿。部屋食のごはんと貸切風呂があり、予算2万円台で楽しめた旅。", "url": "https://www.instagram.com/reel/DfCJS3nN_Vk/", "account": "ruru_odekeke", "stay": {"name": "信州渋温泉 洗心館 松屋", "rakuten": 108097}},
   {"pref": "青森", "cat": "stay", "spot": "青森屋（星野リゾート）", "note": "りんごジュースの出る蛇口や、青森の4大祭りを一度に見られるショーがあるテーマパークのような温泉宿。", "url": "https://www.instagram.com/reel/C0oaswKy-QE/", "account": "tonchan_travel", "stay": {"name": "青森屋 by 星野リゾート", "rakuten": 40425}},
   {"pref": "福井", "cat": "stay", "spot": "グランディア芳泉（あわら温泉）", "note": "客室サウナ付きのメゾネット客室と、お寿司やステーキが並ぶライブ感のあるディナービュッフェ。ラウンジは飲み放題。", "url": "https://www.instagram.com/reel/DUYA5WTAeox/", "account": "harulife.ishikawa", "stay": {"name": "あわら温泉 グランディア芳泉", "rakuten": 16207}},
-  {"pref": "島根", "cat": "stay", "spot": "界 玉造（玉造温泉）", "note": "美肌の湯・玉造温泉に泊まる1泊2日の島根旅。松江城や出雲大社もめぐるプラン（宿は星野リゾートの公式サイトで予約）。", "url": "https://www.instagram.com/reel/DYcPgUhAJhH/", "account": "ran_no_jokyonikki", "stay": {"name": "界 玉造", "url": "https://hoshinoresorts.com/ja/hotels/kaitamatsukuri/", "note": "楽天・じゃらんでの取り扱いが見つからないため公式サイトへ"}}
+  {"pref": "島根", "cat": "stay", "spot": "界 玉造（玉造温泉）", "note": "美肌の湯・玉造温泉に泊まる1泊2日の島根旅。松江城や出雲大社もめぐるプラン（宿は星野リゾートの公式サイトで予約）。", "url": "https://www.instagram.com/reel/DYcPgUhAJhH/", "account": "ran_no_jokyonikki", "stay": {"name": "界 玉造", "url": "https://hoshinoresorts.com/ja/hotels/kaitamatsukuri/", "note": "楽天・じゃらんでの取り扱いが見つからないため公式サイトへ"}},
+  {"pref": "大分", "cat": "stay", "spot": "癒しの宿 鷹勝（湯平温泉）", "note": "江戸時代から続く旅館を受け継いだ宿。温泉付きの離れ客室と、地元大分の魚料理が自慢（PR投稿）。", "url": "https://www.instagram.com/reel/C_925peyff5/", "account": "oita_kimama_nurse", "stay": {"name": "湯平温泉 癒しの宿 鷹勝", "rakuten": 144993}},
+  {"pref": "大分", "cat": "stay", "spot": "ほたるの宿 仙洞（由布院温泉）", "note": "金鱗湖から歩いてすぐの隠れ宿。5つの貸切風呂に24時間入れて、1万円台から泊まれる（PR投稿）。", "url": "https://www.instagram.com/reel/DaAI4kETHOQ/", "account": "yuri61871", "stay": {"name": "由布院温泉 旅館 ほたるの宿 仙洞", "rakuten": 41834}},
+  {"pref": "大分", "cat": "stay", "spot": "山荘 天水（天ヶ瀬温泉）", "note": "山奥の源泉かけ流しの貸切半露天風呂「かま湯」。宿泊者は無料で入れる。", "url": "https://www.instagram.com/reel/Dc5mvf3TbcF/", "account": "taishi_travel", "stay": {"name": "天ヶ瀬温泉 山荘 天水", "rakuten": 40204}},
+  {"pref": "佐賀", "cat": "stay", "spot": "ホテル桜 嬉野", "note": "日本三大美肌の湯・嬉野温泉を最上階の展望露天風呂で。嬉野の味が集まったビュッフェも。", "url": "https://www.instagram.com/reel/DD4A4t3yxz1/", "account": "kyushu_memo", "stay": {"name": "ホテル桜嬉野", "rakuten": 187311}},
+  {"pref": "和歌山", "cat": "stay", "spot": "ホテル浦島（忘帰洞）", "note": "天然の巨大洞窟の中にある露天風呂「忘帰洞」。目の前は太平洋（浴場内は撮影禁止・特別に許可を得た撮影）。", "url": "https://www.instagram.com/reel/DhAClBpPtHR/", "account": "wakayama.journey", "stay": {"name": "南紀勝浦温泉 ホテル浦島", "rakuten": 54556}}
 ];
 const GEO = {
+  '癒しの宿 鷹勝（湯平温泉）': [33.2340, 131.3110],
+  'ほたるの宿 仙洞（由布院温泉）': [33.2660, 131.3700],
+  '山荘 天水（天ヶ瀬温泉）': [33.2900, 130.9900],
+  'ホテル桜 嬉野': [33.1010, 129.9880],
+  'ホテル浦島（忘帰洞）': [33.6250, 135.9500],
   '界 玉造（玉造温泉）': [35.4190, 132.9980],
   'メルキュール飛騨高山': [36.1395, 137.2520],
   '銀山温泉 旅館松本': [38.5700, 140.5300],
