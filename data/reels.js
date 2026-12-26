@@ -230,9 +230,11 @@ const REELS = [
   {"pref": "山形", "cat": "stay", "spot": "蔵王四季のホテル", "note": "雪景色の中の白濁の硫黄泉「離れ湯」が幻想的。蔵王ロープウェイまで徒歩5分でスキーにも便利。", "url": "https://www.instagram.com/reel/DgB-ZQHu43M/", "account": "solo_onsen_trip", "stay": {"name": "蔵王温泉 蔵王四季のホテル", "rakuten": 16423}, "ski": true},
   {"pref": "長野", "cat": "stay", "spot": "王ヶ頭ホテル（美ヶ原）", "note": "標高2,034m、美ヶ原の山頂に建つホテル。雲海や八ヶ岳、晴れれば富士山まで見える展望風呂。", "url": "https://www.instagram.com/reel/Df6z0UexfqA/", "account": "mina_minokuni", "stay": {"name": "王ヶ頭ホテル", "rakuten": 4726}},
   {"pref": "群馬", "cat": "stay", "spot": "宝川温泉 汪泉閣", "note": "日本最大級の雪見大露天風呂。雪に包まれた川沿いの湯船が圧巻（最寄り駅から送迎あり・要予約）。", "url": "https://www.instagram.com/reel/DgsAmUTR7FP/", "account": "ayatabi.log", "stay": {"name": "宝川温泉 汪泉閣", "rakuten": 67818}},
-  {"pref": "山梨", "cat": "stay", "spot": "西山温泉 慶雲館", "note": "ギネス認定の世界最古の宿。雪の夜に湯気が立ちのぼる源泉かけ流しの露天風呂（宿の公式リール）。", "url": "https://www.instagram.com/reel/DhRnNJFhQsp/", "account": "keiunkan_yamanashi", "stay": {"name": "西山温泉 慶雲館", "rakuten": 67121}}
+  {"pref": "山梨", "cat": "stay", "spot": "西山温泉 慶雲館", "note": "ギネス認定の世界最古の宿。雪の夜に湯気が立ちのぼる源泉かけ流しの露天風呂（宿の公式リール）。", "url": "https://www.instagram.com/reel/DhRnNJFhQsp/", "account": "keiunkan_yamanashi", "stay": {"name": "西山温泉 慶雲館", "rakuten": 67121}},
+  {"pref": "岩手", "cat": "stay", "spot": "雫石プリンスホテル", "note": "岩手山を望む温泉付きホテル。カニや盛岡三大麺が並ぶビュッフェが人気で、近くにスキー場もある（盛岡駅・雫石駅から無料送迎バスあり）。", "url": "https://www.instagram.com/reel/DKZc7d8PMBn/", "account": "yuzu.tabi_", "stay": {"name": "雫石プリンスホテル", "rakuten": 30801}, "ski": true}
 ];
 const GEO = {
+  '雫石プリンスホテル': [39.6970, 140.9790],
   'ウェスティン ルスツリゾート': [42.7480, 140.9000],
   'ホテルグリーンプラザ白馬': [36.7760, 137.8500],
   '赤倉観光ホテル': [36.8890, 138.1630],
