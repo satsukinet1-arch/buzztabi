@@ -263,7 +263,8 @@ const REELS = [
   {"pref": "滋賀", "cat": "stay", "spot": "YANMAR SUNSET MARINA（守山）", "note": "琵琶湖のマリーナにあるオールインクルーシブのホテル。サウナ・水風呂・プールやジャグジーから湖に沈む夕日を眺められる。", "url": "https://www.instagram.com/reel/DfCFqj5BRnV/", "account": "coupleretreat9", "stay": {"name": "YANMAR SUNSET MARINA CLUBHOUSE & HOTEL", "rakuten": 188301}},
   {"pref": "宮崎", "cat": "stay", "spot": "日南海岸 南郷プリンスホテル", "note": "日南海岸に面したホテル。海の景色と日の出がきれいで、露天風呂や宮崎らしい夕食も楽しめる。1泊2名で約13,000円からのコスパの良さも魅力。", "url": "https://www.instagram.com/reel/DW3zEDqEWe6/", "account": "kawarimono_o0", "stay": {"name": "日南海岸 南郷プリンスホテル", "rakuten": 51210}},
   {"pref": "茨城", "cat": "stay", "spot": "大洗ホテル", "note": "大洗の海沿いのホテル。プレミアムバーやラウンジ、アフタヌーンティーなどチェックイン前からチェックアウトまで食べ飲みのサービスが続き、夕食ブッフェはカニや海鮮丼、アンコウ鍋も。", "url": "https://www.instagram.com/reel/DT2JXpUElyD/", "account": "kubo_tabi_", "stay": {"name": "大洗ホテル", "rakuten": 5950}},
-  {"pref": "茨城", "cat": "stay", "spot": "GLAMPING KASHIMA 753（鹿嶋）", "note": "鹿島灘を望むオーシャンビューのグランピング。レストランやBBQスペースがあり、鹿島神宮駅・潮来から無料送迎あり（要予約）。", "url": "https://www.instagram.com/reel/DVLhobYEZdH/", "account": "ayatabi.log", "stay": {"name": "GLAMPING KASHIMA 753", "rakuten": 192627}}
+  {"pref": "茨城", "cat": "stay", "spot": "GLAMPING KASHIMA 753（鹿嶋）", "note": "鹿島灘を望むオーシャンビューのグランピング。レストランやBBQスペースがあり、鹿島神宮駅・潮来から無料送迎あり（要予約）。", "url": "https://www.instagram.com/reel/DVLhobYEZdH/", "account": "ayatabi.log", "stay": {"name": "GLAMPING KASHIMA 753", "rakuten": 192627}},
+  {"pref": "富山", "cat": "stay", "spot": "黒部・宇奈月温泉 やまのは", "note": "宇奈月温泉の旅館。大浴場の棚湯から黒部峡谷とトロッコ電車が見え、ビュッフェではます寿司や富山ブラックなど富山の味がそろう。宇奈月温泉駅から徒歩3分。", "url": "https://www.instagram.com/reel/Cv_9oNuAZcn/", "account": "hokutabi_travel", "stay": {"name": "黒部・宇奈月温泉 やまのは", "rakuten": 9591}}
 ];
 const GEO = {
   '大洗ホテル': [36.3133, 140.5760],
