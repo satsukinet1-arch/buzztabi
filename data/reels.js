@@ -258,9 +258,13 @@ const REELS = [
   {"pref": "鳥取", "cat": "stay", "spot": "大江戸温泉物語 かいけ", "note": "皆生温泉の海沿いにある宿。和洋のバイキングが豪華で、温泉とあわせて気軽に楽しめる。", "url": "https://www.instagram.com/reel/DcibGzgMjVv/", "account": "luv.shimane", "stay": {"name": "大江戸温泉物語 かいけ", "rakuten": 108907}},
   {"pref": "大阪", "cat": "stay", "spot": "ホテルエルシエント大阪梅田", "note": "梅田駅近くで1泊5,000円台から。チェックイン前からラウンジが使える、コスパのいい都市ホテル。", "url": "https://www.instagram.com/reel/DYKAKHWRxj0/", "account": "fuu_date", "stay": {"name": "ホテル エルシエント大阪梅田", "rakuten": 178973}},
   {"pref": "兵庫", "cat": "stay", "spot": "SAN AWAJI（淡路島）", "note": "淡路島のサンセットラインにある一棟貸しヴィラ。全室オーシャンビューで、テラスのジャグジーとサウナから夕日が見える。", "url": "https://www.instagram.com/reel/DZkKC4-T5fq/", "account": "osaka_datelog", "stay": {"name": "SAN AWAJI", "rakuten": 198310}},
-  {"pref": "東京", "cat": "stay", "spot": "YUURO Bath-Living Hotel Ryogoku", "note": "両国駅から徒歩3分。1日1組限定で、夜景を見ながらサウナと温浴を貸切で楽しめる「バスリビングルーム」付きのホテル。", "url": "https://www.instagram.com/reel/DEMlsu9Tq9D/", "account": "hama.kantousauna", "stay": {"name": "YUURO Bath-Living Hotel Ryogoku", "rakuten": 193078}}
+  {"pref": "東京", "cat": "stay", "spot": "YUURO Bath-Living Hotel Ryogoku", "note": "両国駅から徒歩3分。1日1組限定で、夜景を見ながらサウナと温浴を貸切で楽しめる「バスリビングルーム」付きのホテル。", "url": "https://www.instagram.com/reel/DEMlsu9Tq9D/", "account": "hama.kantousauna", "stay": {"name": "YUURO Bath-Living Hotel Ryogoku", "rakuten": 193078}},
+  {"pref": "滋賀", "cat": "stay", "spot": "ENINARU（琵琶湖のプライベートヴィラ）", "note": "1日2組限定、全室レイクビューのヴィラ。琵琶湖を眺めるプライベートサウナとバスタイム、SUPなどの湖上アクティビティも楽しめる。", "url": "https://www.instagram.com/reel/DgM_40hSN1S/", "account": "achadayoo_", "stay": {"name": "ENINARU", "rakuten": 200754}},
+  {"pref": "滋賀", "cat": "stay", "spot": "YANMAR SUNSET MARINA（守山）", "note": "琵琶湖のマリーナにあるオールインクルーシブのホテル。サウナ・水風呂・プールやジャグジーから湖に沈む夕日を眺められる。", "url": "https://www.instagram.com/reel/DfCFqj5BRnV/", "account": "coupleretreat9", "stay": {"name": "YANMAR SUNSET MARINA CLUBHOUSE & HOTEL", "rakuten": 188301}}
 ];
 const GEO = {
+  'ENINARU（琵琶湖のプライベートヴィラ）': [35.1000, 135.9300],
+  'YANMAR SUNSET MARINA（守山）': [35.1290, 135.9300],
   'YUURO Bath-Living Hotel Ryogoku': [35.6960, 139.7930],
   '大江戸温泉物語 かいけ': [35.4440, 133.3740],
   'ホテルエルシエント大阪梅田': [34.7006, 135.5005],
