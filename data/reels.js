@@ -247,9 +247,11 @@ const REELS = [
   {"pref": "和歌山", "cat": "stay", "spot": "ホテル浦島（忘帰洞）", "note": "天然の巨大洞窟の中にある露天風呂「忘帰洞」。目の前は太平洋（浴場内は撮影禁止・特別に許可を得た撮影）。", "url": "https://www.instagram.com/reel/DhAClBpPtHR/", "account": "wakayama.journey", "stay": {"name": "南紀勝浦温泉 ホテル浦島", "rakuten": 54556}},
   {"pref": "佐賀", "cat": "stay", "spot": "太良嶽温泉 蟹御殿", "note": "有明海を望む露天風呂付き客室と、竹崎カニを1人1杯まるごと味わう夕食。海が見えるサウナやフリードリンクも。", "url": "https://www.instagram.com/reel/DEzHqLNzDTZ/", "account": "ochika.no.insta", "stay": {"name": "太良嶽温泉ホテル 蟹御殿", "rakuten": 53097}},
   {"pref": "広島", "cat": "stay", "spot": "宮島 錦水館", "note": "宮島の海を目の前に眺める旅館。半露天風呂付き客室と、景色を楽しみながらくつろげる「宮島テラス」（PR投稿）。", "url": "https://www.instagram.com/reel/DdYCEcbxVpa/", "account": "sakuemi.happy", "stay": {"name": "宮島潮湯温泉 錦水館", "rakuten": 6271}},
-  {"pref": "静岡", "cat": "stay", "spot": "食べるお宿 浜の湯（稲取温泉）", "note": "太平洋を望む露天風呂付き客室と、名物の金目鯛の姿煮や伊勢海老などの海の幸。", "url": "https://www.instagram.com/reel/DcgFxxPP8ma/", "account": "gokujou_hotel", "stay": {"name": "伊豆稲取温泉 食べるお宿 浜の湯", "rakuten": 14503}}
+  {"pref": "静岡", "cat": "stay", "spot": "食べるお宿 浜の湯（稲取温泉）", "note": "太平洋を望む露天風呂付き客室と、名物の金目鯛の姿煮や伊勢海老などの海の幸。", "url": "https://www.instagram.com/reel/DcgFxxPP8ma/", "account": "gokujou_hotel", "stay": {"name": "伊豆稲取温泉 食べるお宿 浜の湯", "rakuten": 14503}},
+  {"pref": "沖縄", "cat": "stay", "spot": "国頭村森林公園 星のコテージ", "note": "やんばるの森で星空観望ツアーに参加して、そのまま歩いてコテージに泊まる。翌朝は鳥の声で目覚める（星空ツアー・コテージとも要予約）。", "url": "https://www.instagram.com/reel/DdyOf38zj8Y/", "account": "kunigami_okinawa", "stay": {"name": "国頭村森林公園", "rakuten": 182340}}
 ];
 const GEO = {
+  '国頭村森林公園 星のコテージ': [26.7450, 128.1800],
   '宮島 錦水館': [34.2970, 132.3200],
   '食べるお宿 浜の湯（稲取温泉）': [34.7710, 139.0400],
   '太良嶽温泉 蟹御殿': [33.0050, 130.2050],
