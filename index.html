@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>バズたび｜インスタで見たあの場所の、近くの宿をすぐ予約</title>
-<meta name="description" content="Instagramでバズった旅行リールから行きたい場所を選ぶだけ。日付と人数を入れておけば、そのスポットの近くで空室のある宿（楽天トラベル・じゃらん）にワンタップで進めます。全国47都道府県・リール160本以上。">
+<title>バズたび｜インスタで見たあの宿に、そのまま泊まれる</title>
+<meta name="description" content="Instagramでバズった宿・旅館のリールだけを集めました。リールに出てくるその宿の予約ページ（楽天トラベル・じゃらん）へ、日付と人数を入れたままワンタップで進めます。">
 <link rel="canonical" href="https://buzz-tabi.com/">
-<meta property="og:title" content="バズたび｜インスタで見たあの場所の、近くの宿をすぐ予約">
-<meta property="og:description" content="バズった旅行リールを選ぶだけ。そのスポット近くの空室へワンタップ。">
+<meta property="og:title" content="バズたび｜インスタで見たあの宿に、そのまま泊まれる">
+<meta property="og:description" content="バズった宿のリールから、その宿の予約ページへワンタップ。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://buzz-tabi.com/">
 <meta property="og:site_name" content="バズたび">
@@ -128,22 +128,21 @@ body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <h1><span class="nb">インスタで見た</span><span class="nb">あの場所の、</span><br><span class="nb">近くの宿が</span><span class="nb">すぐ見つかる。</span></h1>
-  <p class="lead">バズった旅行リールから行きたい場所を選ぶだけ。そのスポットの近くで、空室のある宿にワンタップで進めます。</p>
+  <h1><span class="nb">インスタで見た</span><span class="nb">あの宿に、</span><br><span class="nb">そのまま</span><span class="nb">泊まれる。</span></h1>
+  <p class="lead">載せているのは、泊まる宿がはっきり映っているリールだけ。リールのその宿の予約ページへ、日付と人数を入れたまま進めます。</p>
   <div class="box">
     <h2><i>1</i>いつ・何人で泊まる？</h2>
     <div class="cond" id="condHero"></div>
     <h2 style="margin-top:14px"><i>2</i>どこに行きたい？</h2>
     <select id="hPref" class="psel" aria-label="行きたい県"></select>
   </div>
-  <ol class="how"><li data-n="1">日付と人数を入れる</li><li data-n="2">県を選んでリールを見る</li><li data-n="3">近くの空室を見て予約</li></ol>
+  <ol class="how"><li data-n="1">日付と人数を入れる</li><li data-n="2">県を選んで宿のリールを見る</li><li data-n="3">リールの宿をそのまま予約</li></ol>
 </div></section>
 
 <main class="wrap">
-  <div class="sechead" id="reels"><h2>バズった旅先リール</h2><button class="clear" type="button" id="clear" hidden>絞り込みを解除</button></div>
+  <div class="sechead" id="reels"><h2>泊まれるリール</h2><button class="clear" type="button" id="clear" hidden>絞り込みを解除</button></div>
   <div class="filters">
     <select id="fPref" aria-label="エリア"></select>
-    <div class="chips" id="fCat" role="group" aria-label="ジャンル"></div>
     <span class="count" id="count"></span>
   </div>
   <div class="grid" id="grid"></div>
@@ -153,10 +152,9 @@ body:has(.sheet.on)::before{content:'';position:fixed;inset:0;background:rgba(5,
   <div class="regions" id="regions"></div>
 
   <section class="faq"><div class="sechead"><h2>よくある質問</h2></div>
-    <details><summary>リールに出てくる宿に泊まれる？</summary><p>リールの投稿者が泊まった宿（ホテル・旅館）がわかるものは「🏨 このリールの宿に泊まれます」と表示し、ボタンからその宿の予約ページ（日付・人数入り）へ直接進めます。</p></details>
-    <details><summary>観光スポットのリールは、どこの宿が出るの？</summary><p>「📍 リールの場所から近い宿」のボタンでは、楽天トラベルでそのスポットを中心に半径5km以内の宿だけを、入力した日付・人数で表示します。楽天の画面には「○○ 周辺」とエリア名が出ますが、表示される宿はスポットの近くのものです。「ほかの探し方」から地図で宿の位置も確かめられます。</p></details>
+    <details><summary>どんなリールを載せているの？</summary><p>泊まる宿（ホテル・旅館）がリールにはっきり映っていて、その宿がどこか正確にわかるものだけを載せています。ボタンからは、そのリールの宿の予約ページ（日付・人数入り）へ直接進めます。</p></details>
     <details><summary>予約はバズたびでするの？</summary><p>予約は楽天トラベル・じゃらんの公式サイトで行います。バズたびは宿の検索ページへご案内するだけで、手数料はかかりません。</p></details>
-    <details><summary>リールの場所は正確？</summary><p>リールの内容と公式情報を照らし合わせて、スポットの位置を登録しています。見頃や営業時間は変わることがあるので、おでかけ前に公式情報もご確認ください。</p></details>
+    <details><summary>リールの宿は正確？</summary><p>リールの映像とキャプション、宿の公式情報を照らし合わせて、宿を特定しています。見頃や営業時間は変わることがあるので、おでかけ前に公式情報もご確認ください。</p></details>
   </section>
 </main>
 
@@ -192,7 +190,7 @@ const REGIONS = [
 const ALL = REGIONS.flatMap(r => r[1]);
 const CATS = [['all', 'すべて'], ['view', '絶景・デート'], ['stay', '温泉・宿'], ['food', 'グルメ'], ['cafe', 'カフェ・夜景']];
 const CATN = Object.fromEntries(CATS);
-const FEATURED = ['DFhkR7Avsgr', 'CjkfEuEO-MN', 'C6-6hrNS-sp', 'C7tVbF1PaVJ', 'DXP610rEihp', 'C3kK1Knv58W'];
+const FEATURED = ['DcyPKxHCsJx', 'DfRrlAJpXvM', 'DcQ9ZZCRs__', 'DWbMCjEThAO', 'DVDnCntCVwp', 'DSfDzS0Erej'];
 const CFG = window.FUTARIPP_CONFIG || {}, RK = CFG.rakuten || {}, A8 = CFG.a8 || {};
 const STEP = 12, KM = 5, KM_WIDE = 15;
 
@@ -208,7 +206,8 @@ const month = new Date().getMonth() + 1;
 /* ---------- データ ---------- */
 const codeOf = u => (String(u).match(/\/(?:reel|p)\/([^/?#]+)/) || [])[1] || '';
 const seasonOf = name => { const hit = SEASONAL.find(([re]) => re.test(name)); return hit ? hit[1] : null; };
-const ITEMS = REELS.map((r, i) => {
+/* 載せるのは「泊まる宿がリールに映っていて、その宿を予約できる」リールだけ */
+const ITEMS = REELS.filter(r => r.stay).map((r, i) => {
   const spots = (r.spots || []).filter(s => s.kind !== 'snack').map(s => ({name: s.name, geo: s.geo || GEO[s.name] || null})).filter(s => s.geo);
   const geo = GEO[r.spot] || (spots[0] && spots[0].geo) || null;
   const ssn = seasonOf(r.spot + ' ' + r.note);
@@ -317,7 +316,7 @@ function renderGrid(reset = true) {
   $('count').textContent = `${list.length}本`;
   $('clear').hidden = !(state.pref || state.cat !== 'all');
   $('grid').innerHTML = list.length ? list.slice(0, n).map(card).join('')
-    : `<div class="empty"><b>${state.pref ? esc(fullName(state.pref)) + 'の' : ''}${state.cat !== 'all' ? esc(CATN[state.cat]) + 'の' : ''}リールはまだありません。</b><p style="margin:6px 0 10px">県全体の宿なら、こちらから日付・人数入りで探せます。</p>${state.pref ? `${ext(rakuten(null, state.pref), `楽天トラベルで${esc(fullName(state.pref))}の宿を見る<small>${esc(condLabel())}</small>`, 'book')}` : '<button class="clear" type="button" data-reset>すべてのリールを見る</button>'}</div>`;
+    : `<div class="empty"><b>${state.pref ? esc(fullName(state.pref)) + 'の' : ''}宿のリールは、いま集めているところです。</b><p style="margin:6px 0 10px">それまでは、県全体の宿を日付・人数入りで探せます。</p>${state.pref ? `${ext(rakuten(null, state.pref), `楽天トラベルで${esc(fullName(state.pref))}の宿を見る<small>${esc(condLabel())}</small>`, 'book')}` : '<button class="clear" type="button" data-reset>すべてのリールを見る</button>'}</div>`;
   $('more').innerHTML = n < list.length ? `<button type="button" id="moreBtn">もっと見る（あと${list.length - n}本）</button>` : '';
   if (window.__igOK && window.instgrm) window.instgrm.Embeds.process();
 }
@@ -326,7 +325,6 @@ function renderFilters() {
   const opts = REGIONS.map(([r, ps]) => `<optgroup label="${r}">${ps.map(p => `<option value="${p}"${p === state.pref ? ' selected' : ''}>${fullName(p)}（${COUNT[p] || 0}）</option>`).join('')}</optgroup>`).join('');
   $('fPref').innerHTML = `<option value="">全国のリール</option>` + opts;
   $('hPref').innerHTML = `<option value="">全国から選ぶ（47都道府県）</option>` + opts;
-  $('fCat').innerHTML = CATS.map(([k, n]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k === state.cat}">${n}</button>`).join('');
 }
 function renderRegions() {
   $('regions').innerHTML = REGIONS.map(([r, ps]) => `<div class="region"><b>${r}</b>${ps.map(p => `<button type="button" data-pref="${p}">${fullName(p)}<small>${COUNT[p] || 0}</small></button>`).join('')}</div>`).join('');

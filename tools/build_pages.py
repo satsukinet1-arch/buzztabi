@@ -93,8 +93,8 @@ def page(p, g, reels, prefs):
     for cat in ['view', 'food', 'cafe', 'stay']:
         rs = [r for r in reels if r['cat'] == cat]
         if not rs: continue
-        reel_html += f'<h3>{CATN[cat]}</h3><div class="reels">' + ''.join(
-            f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>投稿：@{e(r.get("account", ""))}</small><a class="near" href="/#s={e(r["url"].rstrip("/").split("/")[-1])}">この近くの宿を見る</a></div></div>' for r in rs) + '</div>'
+        reel_html += f'<div class="reels">' + ''.join(
+            f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>宿：{e(r["stay"]["name"])} ・ 投稿：@{e(r.get("account", ""))}</small><a class="near" href="/#s={e(r["url"].rstrip("/").split("/")[-1])}">このリールの宿を予約する</a></div></div>' for r in rs) + '</div>'
     course = g['course']
     days = ''.join(f'<div class="day"><b>{i + 1}日目</b><ol>' + ''.join(f'<li>{e(s)}</li>' for s in d) + '</ol></div>' for i, d in enumerate(course['days']))
     cal = ''.join(f'<tr><th>{m}月</th><td>{"、".join(e(x) for x in g["season"][str(m)])}</td></tr>' for m in range(1, 13))
@@ -110,7 +110,7 @@ def page(p, g, reels, prefs):
         (f'{fp}で雨の日のデートは？', '、'.join(f'{a}（{b}）' for a, b in g['rainy'][:3]) + 'など、屋内で楽しめる場所があります。'),
     ]
     faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
-    toc = [('spots', '定番デートスポット'), ('islands', '島めぐり'), ('reels', '話題のリール'), ('course', 'モデルコース'), ('food', 'ご当地グルメ'), ('stay', '泊まるエリア'), ('season', '月ごとの見どころ'), ('tips', '失敗しないコツ'), ('faq', 'よくある質問')]
+    toc = [('spots', '定番デートスポット'), ('islands', '島めぐり'), ('reels', 'リールに出てくる宿'), ('course', 'モデルコース'), ('food', 'ご当地グルメ'), ('stay', '泊まるエリア'), ('season', '月ごとの見どころ'), ('tips', '失敗しないコツ'), ('faq', 'よくある質問')]
     if not reels: toc = [t for t in toc if t[0] != 'reels']
     if not g.get('islands'): toc = [t for t in toc if t[0] != 'islands']
     else: faq.append((f'{fp}でカップルにおすすめの島は？', '、'.join(f'{a}（{b}）' for a, b in g['islands'][:3]) + 'などがあります。'))
@@ -149,7 +149,7 @@ def page(p, g, reels, prefs):
 <h2 id="spots">{e(fp)}の定番デートスポット</h2><ol class="spots">{li(g["date"])}</ol>
 
 {f'<h2 id="islands">{e(fp)}の島めぐり</h2><p class="note">船や橋で渡れる島々。日帰りでも、島に泊まってゆっくり過ごすのもおすすめです。船の時刻は事前に確認してください。</p><ul class="list">' + li(g['islands']) + '</ul>' if g.get('islands') else ''}
-{f'<h2 id="reels">Instagramで話題の{e(fp)}のリール</h2><p class="note">実際に投稿されて人気になったリールを、ジャンル別に集めました。投稿者の方の作品はInstagramでご覧ください。</p>' + reel_html if reel_html else ''}
+{f'<h2 id="reels">リールに出てくる{e(fp)}の宿</h2><p class="note">泊まる宿がはっきり映っているリールだけを集めました。ボタンから、そのリールの宿の予約ページへ進めます。投稿者の方の作品はInstagramでご覧ください。</p>' + reel_html if reel_html else ''}
 
 <h2 id="course">モデルコース：{e(course["name"])}</h2>{days}<p class="note">{e(course.get("note", ""))}</p>
 
@@ -185,7 +185,7 @@ def hub(G, R, prefs):
         have = [p for p in ps if p in G]
         if not have: continue
         body += f'<h2>{e(r)}</h2>' + ''.join(
-            f'<a class="card" href="/{RT_SLUG[p]}/"><b>{e(full(p))}</b><span>{e(G[p]["catch"])}</span><small>ベスト：{e(G[p]["glance"]["best"])} ・ {e(G[p]["glance"]["days"])} {(" ・ リール" + str(sum(1 for x in R if x["pref"] == p)) + "本") if any(x["pref"] == p for x in R) else ""}</small></a>' for p in have)
+            f'<a class="card" href="/{RT_SLUG[p]}/"><b>{e(full(p))}</b><span>{e(G[p]["catch"])}</span><small>ベスト：{e(G[p]["glance"]["best"])} ・ {e(G[p]["glance"]["days"])} {(" ・ リール" + str(sum(1 for x in R if x["pref"] == p and x.get("stay"))) + "本") if any(x["pref"] == p for x in R) else ""}</small></a>' for p in have)
     ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f'{SITE}/{RT_SLUG[p]}/', "name": f'{full(p)}のカップル旅行・デートガイド'} for i, p in enumerate(prefs)]}
     return f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -211,7 +211,7 @@ def main():
     for p in prefs:
         out = ROOT / RT_SLUG[p] / 'index.html'
         out.parent.mkdir(exist_ok=True)
-        out.write_text(page(p, G[p], [r for r in R if r['pref'] == p], prefs), encoding='utf-8')
+        out.write_text(page(p, G[p], [r for r in R if r['pref'] == p and r.get('stay')], prefs), encoding='utf-8')
         print('wrote', out.relative_to(ROOT))
     (ROOT / 'guide').mkdir(exist_ok=True)
     (ROOT / 'guide' / 'index.html').write_text(hub(G, R, prefs), encoding='utf-8'); print('wrote guide/index.html')

@@ -101,7 +101,7 @@ const REELS = [
   {"pref": "大分", "cat": "view", "spot": "湯布院の湯の坪街道", "note": "由布院駅から金鱗湖へ続く約800mの食べ歩き通り。途中にイギリス風の湯布院フローラルヴィレッジ", "url": "https://www.instagram.com/reel/Dfoz9BmhGUN/", "account": "japan.no.1"},
   {"pref": "青森", "cat": "view", "spot": "奥入瀬渓流", "note": "積雪2mを超える冬の奥入瀬。冬は休業する施設が多く、道と川の境目が雪で分かりにくいので足元に注意", "url": "https://www.instagram.com/reel/DUDREUlEsXD/", "account": "na_chan_photo"},
   {"pref": "青森", "cat": "stay", "spot": "奥入瀬渓流ホテル（星野リゾート）", "note": "奥入瀬渓流沿いに建つ唯一のリゾートホテル。冬は凍った滝を眺める露天風呂、かまくらで朝ごはん（八戸駅・青森駅から送迎バスあり・要予約）", "url": "https://www.instagram.com/reel/DVDnCntCVwp/", "account": "travelife_couple", "stay": {"name": "奥入瀬渓流ホテル by 星野リゾート", "rakuten": 40434}},
-  {"pref": "秋田", "cat": "stay", "spot": "乳頭温泉郷・鶴の湯", "note": "雪に包まれた茅葺き屋根の宿と乳白色の露天風呂", "url": "https://www.instagram.com/reel/DNVXThtvQoC/", "account": "yuichi.film", "stay": {"name": "鶴の湯温泉 別館 山の宿", "jalan": 330512, "note": "鶴の湯の本陣（本館）は電話か「日本秘湯を守る会」のWeb予約のみ。ネットで予約できるのは近くの別館「山の宿」です"}},
+  {"pref": "秋田", "cat": "stay", "spot": "乳頭温泉郷・鶴の湯", "note": "雪に包まれた茅葺き屋根の宿と乳白色の露天風呂", "url": "https://www.instagram.com/reel/DNVXThtvQoC/", "account": "yuichi.film"},
   {"pref": "秋田", "cat": "view", "spot": "乳頭温泉郷の湯めぐり", "note": "鶴の湯の湯めぐり号に乗って、雪見の露天風呂をはしご", "url": "https://www.instagram.com/reel/DhAlkjFxpH6/", "account": "ayatabi.log"},
   {"pref": "秋田", "cat": "view", "spot": "角館の武家屋敷", "note": "深い雪に包まれた武家屋敷通りと田町武家屋敷通り。角館駅前蔵で長靴の無料貸し出しあり（角館の観光公式アカウント）", "url": "https://www.instagram.com/reel/DTg8nG-D9MO/", "account": "kakunodate.kanko"},
   {"pref": "群馬", "cat": "stay", "spot": "法師温泉 長寿館", "note": "明治8年創業の一軒宿。湯船の底から源泉が湧く「法師乃湯」（みなかみ町・混浴の時間帯あり）", "url": "https://www.instagram.com/reel/Dg6_M9KTiLR/", "account": "mytabi_travel", "stay": {"name": "法師温泉 長寿館", "rakuten": 39211, "jalan": 325526}},
