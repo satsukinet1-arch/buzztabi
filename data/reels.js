@@ -264,9 +264,13 @@ const REELS = [
   {"pref": "宮崎", "cat": "stay", "spot": "日南海岸 南郷プリンスホテル", "note": "日南海岸に面したホテル。海の景色と日の出がきれいで、露天風呂や宮崎らしい夕食も楽しめる。1泊2名で約13,000円からのコスパの良さも魅力。", "url": "https://www.instagram.com/reel/DW3zEDqEWe6/", "account": "kawarimono_o0", "stay": {"name": "日南海岸 南郷プリンスホテル", "rakuten": 51210}},
   {"pref": "茨城", "cat": "stay", "spot": "大洗ホテル", "note": "大洗の海沿いのホテル。プレミアムバーやラウンジ、アフタヌーンティーなどチェックイン前からチェックアウトまで食べ飲みのサービスが続き、夕食ブッフェはカニや海鮮丼、アンコウ鍋も。", "url": "https://www.instagram.com/reel/DT2JXpUElyD/", "account": "kubo_tabi_", "stay": {"name": "大洗ホテル", "rakuten": 5950}},
   {"pref": "茨城", "cat": "stay", "spot": "GLAMPING KASHIMA 753（鹿嶋）", "note": "鹿島灘を望むオーシャンビューのグランピング。レストランやBBQスペースがあり、鹿島神宮駅・潮来から無料送迎あり（要予約）。", "url": "https://www.instagram.com/reel/DVLhobYEZdH/", "account": "ayatabi.log", "stay": {"name": "GLAMPING KASHIMA 753", "rakuten": 192627}},
-  {"pref": "富山", "cat": "stay", "spot": "黒部・宇奈月温泉 やまのは", "note": "宇奈月温泉の旅館。大浴場の棚湯から黒部峡谷とトロッコ電車が見え、ビュッフェではます寿司や富山ブラックなど富山の味がそろう。宇奈月温泉駅から徒歩3分。", "url": "https://www.instagram.com/reel/Cv_9oNuAZcn/", "account": "hokutabi_travel", "stay": {"name": "黒部・宇奈月温泉 やまのは", "rakuten": 9591}}
+  {"pref": "富山", "cat": "stay", "spot": "黒部・宇奈月温泉 やまのは", "note": "宇奈月温泉の旅館。大浴場の棚湯から黒部峡谷とトロッコ電車が見え、ビュッフェではます寿司や富山ブラックなど富山の味がそろう。宇奈月温泉駅から徒歩3分。", "url": "https://www.instagram.com/reel/Cv_9oNuAZcn/", "account": "hokutabi_travel", "stay": {"name": "黒部・宇奈月温泉 やまのは", "rakuten": 9591}},
+  {"pref": "秋田", "cat": "stay", "spot": "休暇村 乳頭温泉郷", "note": "色も泉質も違う2つの源泉を楽しめる乳頭温泉郷の宿。ブナ林に囲まれた露天風呂と、ライブキッチン付き約40種類のビュッフェ、地ビール・地酒の飲み比べも。", "url": "https://www.instagram.com/reel/DTkJM_WgRzg/", "account": "akita_kanko_official", "stay": {"name": "休暇村 乳頭温泉郷", "rakuten": 72803}},
+  {"pref": "秋田", "cat": "stay", "spot": "白神矢立 湯源郷の宿 日景温泉（大館）", "note": "青森県との県境にある一軒宿。良質な温泉と料理が評判で、大館の秋田犬カフェやきりたんぽと合わせた車なし旅でも行ける（PR投稿）。", "url": "https://www.instagram.com/reel/DbXwaxoTS3y/", "account": "nao_investorol", "stay": {"name": "白神矢立 湯源郷の宿 日景温泉", "rakuten": 168410}}
 ];
 const GEO = {
+  '休暇村 乳頭温泉郷': [39.7980, 140.7840],
+  '白神矢立 湯源郷の宿 日景温泉（大館）': [40.4280, 140.5780],
   '大洗ホテル': [36.3133, 140.5760],
   'GLAMPING KASHIMA 753（鹿嶋）': [35.9560, 140.6560],
   '日南海岸 南郷プリンスホテル': [31.5390, 131.4030],
