@@ -76,7 +76,7 @@ ol.spots li b.n{color:var(--ink);font-size:16px;margin-bottom:2px}
 .reel blockquote.instagram-media{margin:0!important;min-width:0!important;width:100%!important;border:0!important;border-radius:0!important}
 .reel .ig{display:block;background:linear-gradient(160deg,#2b767d,#1d5960);color:#fff;padding:40px 16px;text-align:center;font-weight:700;text-decoration:none}
 .day{border-radius:16px}
-.reel a.near{display:block;margin-top:8px;text-align:center;background:#c2502f;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:10px}.toc{border-radius:16px}
+.reel a.more{display:block;margin-top:8px;text-align:center;color:var(--brand);font-weight:700;font-size:14px}.reel a.near{display:block;margin-top:8px;text-align:center;background:#c2502f;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:10px}.toc{border-radius:16px}
 .mbar{position:fixed;inset:auto 0 0 0;z-index:20;padding:10px max(4vw,16px) calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none}
 .mbar a{display:block;text-align:center;background:#c2502f;color:#fff;font-weight:700;text-decoration:none;border-radius:999px;padding:13px}
 @media(max-width:760px){.mbar{display:block}body{padding-bottom:76px}.toc ol{columns:1}header .hbtn{display:none}}"""
@@ -94,7 +94,7 @@ def page(p, g, reels, prefs):
         rs = [r for r in reels if r['cat'] == cat]
         if not rs: continue
         reel_html += f'<div class="reels">' + ''.join(
-            f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>宿：{e(r["stay"]["name"])} ・ 投稿：@{e(r.get("account", ""))}</small><a class="near" href="/#s={e(r["url"].rstrip("/").split("/")[-1])}">このリールの宿を予約する</a></div></div>' for r in rs) + '</div>'
+            f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br>{e(r.get("note", ""))}{("<br><small>登場スポット：" + " ／ ".join(e(v["name"]) for v in r["spots"]) + "</small>") if r.get("spots") else ""}<br><small>宿：{e(r["stay"]["name"])} ・ 投稿：@{e(r.get("account", ""))}</small><a class="near" href="/#s={e(r["url"].rstrip("/").split("/")[-1])}">このリールの宿を予約する</a><a class="more" href="/stay/{e(rid(r))}/">{e(r["stay"]["name"])}の詳しいページ</a></div></div>' for r in rs) + '</div>'
     course = g['course']
     days = ''.join(f'<div class="day"><b>{i + 1}日目</b><ol>' + ''.join(f'<li>{e(s)}</li>' for s in d) + '</ol></div>' for i, d in enumerate(course['days']))
     cal = ''.join(f'<tr><th>{m}月</th><td>{"、".join(e(x) for x in g["season"][str(m)])}</td></tr>' for m in range(1, 13))
@@ -203,10 +203,144 @@ def hub(G, R, prefs):
 '''
 
 
+import math
+PRI = {}
+def code(r): return r['url'].rstrip('/').split('/')[-1]
+def rid(r): return PRI.get(r['stay']['name'], code(r)) if r.get('stay') else code(r)
+def geo_of(r, GEO):
+    if r['spot'] in GEO: return GEO[r['spot']]
+    for v in r.get('spots') or []:
+        if v.get('kind') == 'stay' and v.get('geo'): return v['geo']
+    return None
+def km(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2-la1)/2)**2 + math.cos(la1)*math.cos(la2)*math.sin((lo2-lo1)/2)**2
+    return 6371*2*math.asin(math.sqrt(h))
+def rk_hotel(i):
+    u = f'https://hotel.travel.rakuten.co.jp/hinfo/{i}/'
+    return f'https://hb.afl.rakuten.co.jp/hgc/{RK_ID}/?pc={urllib.parse.quote(u, safe="")}&m={urllib.parse.quote(u, safe="")}' if RK_ID else u
+def jl_hotel(i):
+    u = f'https://www.jalan.net/yad{i}/'
+    return f'https://px.a8.net/svt/ejp?a8mat={A8_JALAN}&a8ejpredirect={urllib.parse.quote(u, safe="")}' if A8_JALAN else u
+MON = datetime.date.today().month
+
+def stay_page(r, G, S, GEO):
+    p, st, i = r['pref'], r['stay'], code(r)
+    sib = [x for x in S if x is not r and x['stay']['name'] == r['stay']['name']]
+    fp, name = full(p), r['stay']['name']
+    g = G.get(p, {})
+    url = f'{SITE}/stay/{rid(r)}/'
+    title = f'{name}（{fp}）｜インスタで話題のリールと予約｜バズたび'
+    desc = f'{fp}の「{name}」がInstagramのリールで話題。{r.get("note", "")}'[:118] + ' リールで雰囲気を確かめて、楽天トラベルなどの予約ページへそのまま進めます。'
+    btn = []
+    if st.get('rakuten'): btn.append(f'<a href="{e(rk_hotel(st["rakuten"]))}" rel="sponsored noopener" target="_blank">楽天トラベルで空室を見る</a>')
+    if st.get('jalan'): btn.append(f'<a class="sub" href="{e(jl_hotel(st["jalan"]))}" rel="sponsored noopener" target="_blank">じゃらんで見る</a>')
+    if st.get('url') and not st.get('rakuten'): btn.append(f'<a href="{e(st["url"])}" rel="noopener" target="_blank">公式サイトで予約する</a>')
+    sites = '・'.join(x for x, k in (('楽天トラベル', 'rakuten'), ('じゃらん', 'jalan')) if st.get(k)) or '公式サイト'
+    me = geo_of(r, GEO)
+    near = []
+    if me:
+        near = sorted(((km(me, geo_of(x, GEO)), x) for x in S if x['stay']['name'] != name and geo_of(x, GEO)), key=lambda t: t[0])[:6]
+    near_html = ''.join(f'<a class="nh" href="/stay/{rid(x)}/"><b>{e(x["stay"]["name"])}</b><small>{e(full(x["pref"]))} ・ 約{round(d):,}km</small></a>' for d, x in near)
+    same = []
+    for x in S:
+        if x['pref'] == p and x['stay']['name'] != name and all(y['stay']['name'] != x['stay']['name'] for y in same): same.append(x)
+    same_html = ''.join(f'<li><a href="/stay/{rid(x)}/">{e(x["stay"]["name"])}</a></li>' for x in same)
+    dates = g.get('date', [])[:4]
+    date_html = ''.join(f'<li><b class="n">{e(a)}</b>{e(b)}</li>' for a, b in dates)
+    season_now = '、'.join(g.get('season', {}).get(str(MON), []))
+    best = g.get('glance', {}).get('best', '')
+    ski = r.get('ski')
+    acc = next((v for k, v in g.get('basics', []) if k == '行き方'), '')
+    faq = [(f'{name}はどこで予約できる？', f'{sites}で予約できます。このページのボタンから、{name}の予約ページへそのまま進めます。料金や空室は予約サイトで最新の情報をご確認ください。')]
+    if near: faq.append((f'{name}の近くでほかに話題の宿は？', '、'.join(f'{x["stay"]["name"]}（約{round(d)}km）' for d, x in near[:3]) + 'などがあります。'))
+    if best: faq.append((f'{fp}旅行のベストシーズンは？', f'{best}がおすすめです。' + (f'{MON}月は{season_now}が見どころです。' if season_now else '')))
+    if ski: faq.append((f'{name}はスキー・スノーボードに便利？', 'スキー場に近い・ゲレンデに面した宿としてリールで紹介されています。冬（12月〜3月ごろ）のゲレンデの営業期間は公式サイトでご確認ください。'))
+    faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in faq)
+    lodg = {"@context": "https://schema.org", "@type": "LodgingBusiness", "name": name, "url": url, "description": r.get('note', ''), "address": {"@type": "PostalAddress", "addressRegion": fp, "addressCountry": "JP"}}
+    if me: lodg["geo"] = {"@type": "GeoCoordinates", "latitude": me[0], "longitude": me[1]}
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "バズたび", "item": SITE + '/'},
+            {"@type": "ListItem", "position": 2, "name": f'{fp}のカップル旅行・デート', "item": f'{SITE}/{RT_SLUG[p]}/'},
+            {"@type": "ListItem", "position": 3, "name": name, "item": url}]},
+          lodg,
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}]
+    return f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta property="og:site_name" content="バズたび">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}
+.nhs{{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}}.nh{{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-decoration:none;color:var(--ink)}}.nh small{{display:block;color:var(--sub)}}
+.one{{max-width:460px}}.tagski{{display:inline-block;background:#276a80;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;margin-left:6px}}</style></head><body>
+<p class="pr">#アフィリエイト広告　このページには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="/">リールの宿をさがす</a></header>
+<div class="phero"><div class="in">
+<nav class="bc"><a href="/">トップ</a> ＞ <a href="/{RT_SLUG[p]}/">{e(fp)}</a> ＞ {e(name)}</nav>
+<h1>{e(name)}{'<span class="tagski">⛷ スキー・スノボ</span>' if ski else ''}</h1>
+<p class="catch">{e(r.get("note", ""))}</p>
+<div class="cta">{''.join(btn)}</div>
+</div></div>
+<main>
+<h2 id="reel">インスタで話題のリール{f"（{1+len(sib)}本）" if sib else ""}</h2>
+<div class="reel one"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{e(r["spot"])}</b><br><small>投稿：@{e(r.get("account", ""))}（作品の権利は投稿者の方にあります）</small><a class="near" href="/#s={e(i)}">日付と人数を入れて予約する</a></div></div>
+{''.join(f'<div class="reel one" style="margin-top:14px"><blockquote class="instagram-media" data-instgrm-permalink="{e(x["url"])}" data-instgrm-version="14"><a class="ig" href="{e(x["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><small>{e(x.get("note", ""))}</small><br><small>投稿：@{e(x.get("account", ""))}（作品の権利は投稿者の方にあります）</small></div></div>' for x in sib)}
+
+<h2>{e(name)}の基本情報</h2>
+<ul class="list"><li><b class="n">エリア</b>{e(fp)}（{e(region_of(p))}）</li><li><b class="n">予約できるサイト</b>{e(sites)}</li>{f'<li><b class="n">{e(fp)}への行き方</b>{e(acc)}</li>' if acc else ''}{f'<li><b class="n">{e(fp)}のベストシーズン</b>{e(best)}</li>' if best else ''}{f'<li><b class="n">{MON}月の{e(fp)}の見どころ</b>{e(season_now)}</li>' if season_now else ''}</ul>
+<p class="note">料金・空室・送迎などの最新情報は、予約サイトや宿の公式サイトでご確認ください。</p>
+
+{f'<h2>近くのリールの宿</h2><div class="nhs">{near_html}</div>' if near_html else ''}
+{f'<h2>{e(fp)}で一緒に行きたいデートスポット</h2><ol class="spots">{date_html}</ol><p><a href="/{RT_SLUG[p]}/">{e(fp)}のカップル旅行ガイドを見る</a></p>' if date_html else ''}
+{f'<h2>{e(fp)}のほかのリールの宿</h2><ul class="list">{same_html}</ul>' if same_html else ''}
+
+<h2>よくある質問</h2>{faq_html}
+</main>
+<footer><a href="/">バズたび トップ</a> ・ <a href="/stay/">リールの宿一覧</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer>
+<div class="mbar"><a href="/#s={e(i)}">この宿の空室を見る</a></div>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body></html>
+"""
+
+def stay_hub(S, prefs):
+    title = 'インスタで話題の宿一覧｜都道府県別のリールの宿・旅館・ホテル｜バズたび'
+    desc = f'Instagramのリールで話題になった宿・旅館・ホテル{len(S)}軒を都道府県別にまとめました。リールで雰囲気を見て、そのまま予約ページへ進めます。'
+    body = ''
+    for reg, ps in REGIONS:
+        rows = [(p, [x for x in S if x['pref'] == p]) for p in ps]
+        rows = [(p, xs) for p, xs in rows if xs]
+        if not rows: continue
+        body += f'<h2>{e(reg)}</h2>' + ''.join(f'<h3><a href="/{RT_SLUG[p]}/">{e(full(p))}</a></h3><ul class="list">' + ''.join(f'<li><a href="/stay/{rid(x)}/">{e(x["stay"]["name"])}</a>{" ⛷" if x.get("ski") else ""}</li>' for x in xs) + '</ul>' for p, xs in rows)
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f'{SITE}/stay/{rid(x)}/', "name": x['stay']['name']} for n, x in enumerate(S)]}
+    return f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/stay/">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/stay/"><meta property="og:site_name" content="バズたび">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}</style></head><body>
+<p class="pr">#アフィリエイト広告　このサイトには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="/">リールで見る</a></header>
+<main><nav class="bc"><a href="/">トップ</a> ＞ リールの宿一覧</nav>
+<h1>インスタで話題の宿一覧</h1>
+<p class="lead">Instagramのリールに、泊まる宿がはっきり映っているものだけを集めました（{len(S)}軒）。宿の名前から、リールと予約ページを見られます。⛷はスキー・スノボ向きの宿です。</p>
+{body}
+</main><footer><a href="/">バズたび トップ</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer></body></html>
+"""
+
+
 def main():
     d = json.load(open(sys.argv[1], encoding='utf-8'))
     G, R = d['GUIDE'], d['REELS']
     prefs = [p for p in ORDER if p in G]
+    GEO = d.get('GEO', {})
+    S = [r for r in R if r and r.get('stay')]
+    S.sort(key=lambda r: (ORDER.index(r['pref']) if r['pref'] in ORDER else 99))
+    PRI.clear()
+    for r in S: PRI.setdefault(r['stay']['name'], code(r))
+    U = [r for r in S if PRI[r['stay']['name']] == code(r)]
     for p in prefs:
         out = ROOT / RT_SLUG[p] / 'index.html'
         out.parent.mkdir(exist_ok=True)
@@ -214,13 +348,20 @@ def main():
         print('wrote', out.relative_to(ROOT))
     (ROOT / 'guide').mkdir(exist_ok=True)
     (ROOT / 'guide' / 'index.html').write_text(hub(G, R, prefs), encoding='utf-8'); print('wrote guide/index.html')
+    import shutil
+    if (ROOT / 'stay').exists(): shutil.rmtree(ROOT / 'stay')
+    for r in U:
+        o = ROOT / 'stay' / rid(r) / 'index.html'
+        o.parent.mkdir(parents=True, exist_ok=True)
+        o.write_text(stay_page(r, G, S, GEO), encoding='utf-8')
+    (ROOT / 'stay' / 'index.html').write_text(stay_hub(U, prefs), encoding='utf-8'); print('wrote stay pages', len(U))
     today = datetime.date.today().isoformat()
-    urls = [(SITE + '/', 'weekly', '1.0')] + [(SITE + '/guide/', 'weekly', '0.9')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
+    urls = [(SITE + '/', 'weekly', '1.0')] + [(SITE + '/guide/', 'weekly', '0.9')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/stay/', 'weekly', '0.8')] + [(f'{SITE}/stay/{rid(r)}/', 'weekly', '0.7') for r in U] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, c, pr in urls) + '</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
     # トップの「県別ガイド」リンク一覧（クローラーが見つけられるよう、普通のリンクで置く）
-    links = '<!--GUIDES--><a href="/guide/">すべての旅先</a>' + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
+    links = '<!--GUIDES--><a href="/guide/">すべての旅先</a><a href="/stay/">リールの宿一覧</a>' + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
     idx = re.sub(r'<!--GUIDES-->.*?<!--/GUIDES-->', links, (ROOT / 'index.html').read_text(encoding='utf-8'), flags=re.S)
     (ROOT / 'index.html').write_text(idx, encoding='utf-8')
 
