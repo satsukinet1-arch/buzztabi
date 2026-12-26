@@ -251,9 +251,13 @@ const REELS = [
   {"pref": "沖縄", "cat": "stay", "spot": "国頭村森林公園 星のコテージ", "note": "やんばるの森で星空観望ツアーに参加して、そのまま歩いてコテージに泊まる。翌朝は鳥の声で目覚める（星空ツアー・コテージとも要予約）。", "url": "https://www.instagram.com/reel/DdyOf38zj8Y/", "account": "kunigami_okinawa", "stay": {"name": "国頭村森林公園", "rakuten": 182340}},
   {"pref": "広島", "cat": "stay", "spot": "きのえ温泉 ホテル清風館", "note": "瀬戸内の島々を見渡す、温泉絶景部門で全国1位になった露天風呂とサウナ。大崎上島の宿（日帰り入浴もあり）。", "url": "https://www.instagram.com/reel/DDUEF55yOcx/", "account": "ume__gourmet", "stay": {"name": "きのえ温泉 ホテル清風館", "rakuten": 68524}},
   {"pref": "徳島", "cat": "stay", "spot": "和の宿 ホテル祖谷温泉", "note": "渓谷の断崖に立つ一軒宿。ケーブルカーで5分下りた先に、エメラルドグリーンの清流を望む露天風呂（徳島県公式アカウントのリール）。", "url": "https://www.instagram.com/reel/DR3-R0NEnKH/", "account": "pref.tokushima", "stay": {"name": "和の宿 ホテル祖谷温泉", "rakuten": 13663}},
-  {"pref": "大分", "cat": "stay", "spot": "クアパーク長湯（長湯温泉）", "note": "国内でも珍しい炭酸泉をかけ流しで楽しめる温泉リゾート。水着で入れる歩行湯や露天風呂があり、コテージ風のホテルに泊まれる（宿の公式リール）。", "url": "https://www.instagram.com/reel/DT-mhNrEZrc/", "account": "kur_park.nagayu", "stay": {"name": "クアパーク長湯", "rakuten": 176716}}
+  {"pref": "大分", "cat": "stay", "spot": "クアパーク長湯（長湯温泉）", "note": "国内でも珍しい炭酸泉をかけ流しで楽しめる温泉リゾート。水着で入れる歩行湯や露天風呂があり、コテージ風のホテルに泊まれる（宿の公式リール）。", "url": "https://www.instagram.com/reel/DT-mhNrEZrc/", "account": "kur_park.nagayu", "stay": {"name": "クアパーク長湯", "rakuten": 176716}},
+  {"pref": "長崎県", "cat": "stay", "spot": "ホテルヨーロッパ（ハウステンボス）", "note": "専用クルーザーでチェックインする、ハウステンボス内のヨーロッパ風ホテル。窓からの運河の景色と豪華な朝食ブッフェが人気。", "url": "https://www.instagram.com/reel/DKPJP8YTl09/", "account": "iam_yui_o0", "stay": {"name": "ホテルヨーロッパ ハウステンボス", "rakuten": 9159}},
+  {"pref": "奈良県", "cat": "stay", "spot": "奈良旅館別館 sweet螢・源", "note": "JR奈良駅から徒歩3分、2室だけの全室スイート。ガラス張りの檜の個室露天風呂でゆっくり過ごせる隠れ家宿。", "url": "https://www.instagram.com/reel/C7MHY-lJSnW/", "account": "tabi_nara", "stay": {"name": "奈良旅館別館 Sweet 螢・源", "rakuten": 189244}}
 ];
 const GEO = {
+  'ホテルヨーロッパ（ハウステンボス）': [33.0849, 129.7934],
+  '奈良旅館別館 sweet螢・源': [34.6815, 135.8215],
   'クアパーク長湯（長湯温泉）': [33.0600, 131.3900],
   'きのえ温泉 ホテル清風館': [34.2530, 132.8990],
   '和の宿 ホテル祖谷温泉': [33.8800, 133.8200],
