@@ -411,7 +411,7 @@ def main():
     for r in U:
         b = best_rate(r)
         if b: STATS.setdefault(code(r), {}); STATS[code(r)] = {**STATS[code(r)], 'likes': b['likes'], 'followers': b['followers'], 'checked': b.get('checked', '')}
-    has_rank = sum(1 for r in U if STATS.get(code(r), {}).get('likes')) >= 100
+    has_rank = sum(1 for r in U if STATS.get(code(r), {}).get('likes')) >= 30
     if has_rank:
         (ROOT / 'ranking').mkdir(exist_ok=True)
         (ROOT / 'ranking' / 'index.html').write_text(ranking(U), encoding='utf-8'); print('wrote ranking')
