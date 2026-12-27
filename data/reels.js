@@ -237,9 +237,19 @@ const REELS = [
   {"pref": "埼玉", "cat": "stay", "spot": "ニューサンピア埼玉おごせ（越生）", "note": "越生梅林の近くの温泉ホテル。体育館やテニスコートで遊べて、乳白色の天然温泉と会席料理も楽しめる", "url": "https://www.instagram.com/reel/DebcvrAzbf0/", "account": "saitama_select", "stay": {"name": "ニューサンピア埼玉おごせ", "rakuten": 107843}},
   {"pref": "岩手", "cat": "stay", "spot": "鉛温泉 藤三旅館（花巻）", "note": "600年以上の歴史を持つ湯治宿。立ったまま入る深い岩風呂「白猿の湯」が名物", "url": "https://www.instagram.com/reel/Cwz8DvqB7Sg/", "account": "pito_820", "stay": {"name": "鉛温泉 藤三旅館", "rakuten": 9536}},
   {"pref": "愛媛", "cat": "stay", "spot": "ホテル道後やや（松山）", "note": "道後温泉本館の近くの宿。蛇口から出るみかんジュースなど、無料のサービスが充実", "url": "https://www.instagram.com/reel/DCJnhYECmtU/", "account": "chihana_hitomi", "stay": {"name": "ホテル道後やや", "rakuten": 108156}},
-  {"pref": "宮城", "cat": "stay", "spot": "温泉山荘 だいこんの花（遠刈田温泉）", "note": "蔵王のふもとの森に離れが点在する大人の温泉宿。全室かけ流しの温泉と、地元野菜の里山料理が自慢", "url": "https://www.instagram.com/reel/Dd23UEGz55Z/", "account": "kana_tokyotrip", "stay": {"name": "温泉山荘だいこんの花", "rakuten": 67859}}
+  {"pref": "宮城", "cat": "stay", "spot": "温泉山荘 だいこんの花（遠刈田温泉）", "note": "蔵王のふもとの森に離れが点在する大人の温泉宿。全室かけ流しの温泉と、地元野菜の里山料理が自慢", "url": "https://www.instagram.com/reel/Dd23UEGz55Z/", "account": "kana_tokyotrip", "stay": {"name": "温泉山荘だいこんの花", "rakuten": 67859}},
+  {"pref": "鹿児島", "cat": "stay", "spot": "霧島ホテル（霧島温泉）", "note": "14の源泉から湯が注ぐ「硫黄谷庭園大浴場」が圧巻の温泉宿。樹齢100年を超える杉の庭園や黒豚しゃも鍋も（大浴場は一部混浴で女性専用の時間あり・PR投稿）", "url": "https://www.instagram.com/reel/Dg4tlQmyB9d/", "account": "aism_wr", "stay": {"name": "霧島温泉郷 霧島ホテル", "rakuten": 38553}},
+  {"pref": "熊本", "cat": "stay", "spot": "山川温泉 小杉庵（小国町）", "note": "全6室だけの静かな湯宿。4つのお風呂はすべて貸切で、札を返せば何度でも入れる。あか牛のすき焼きなど鍋が選べるプランも", "url": "https://www.instagram.com/reel/DfMhJf9v26Y/", "account": "tai_kumamoto_date", "stay": {"name": "山川温泉 小杉庵", "rakuten": 178616}},
+  {"pref": "神奈川", "cat": "stay", "spot": "金乃竹 塔ノ澤（箱根）", "note": "妻の誕生日に泊まった夫婦のリール。広い客室にジムもあり、誕生日や記念日におすすめの箱根の宿", "url": "https://www.instagram.com/reel/DUpqE_-kjwu/", "account": "torabbit0510", "stay": {"name": "金乃竹 塔ノ澤", "rakuten": 184578}},
+  {"pref": "石川", "cat": "stay", "spot": "山中温泉 河鹿荘（加賀）", "note": "朝夕80品以上のビュッフェに、露天風呂・サウナ、湯上がりのアイスも。卓球やダーツ、ビリヤードで遊べる温泉宿（PR投稿）", "url": "https://www.instagram.com/reel/DMh2_pghItJ/", "account": "hokutabi_travel", "stay": {"name": "山中温泉河鹿荘", "rakuten": 196302}},
+  {"pref": "長崎", "cat": "stay", "spot": "五島リトリート ray（五島・福江島）", "note": "コンセプトは「祈りの島、光の宿」。五島の食材を使ったコース料理も楽しめる、誕生日に泊まったホテル", "url": "https://www.instagram.com/reel/Cpzij-jjrZ2/", "account": "chippp49", "stay": {"name": "五島リトリートray by温故知新", "rakuten": 184350}}
 ];
 const GEO = {
+  '霧島ホテル（霧島温泉）': [31.8976, 130.8389],
+  '山川温泉 小杉庵（小国町）': [33.1436, 131.1143],
+  '金乃竹 塔ノ澤（箱根）': [35.2340, 139.0901],
+  '山中温泉 河鹿荘（加賀）': [36.2445, 136.3751],
+  '五島リトリート ray（五島・福江島）': [32.6528, 128.8618],
   '鉛温泉 藤三旅館（花巻）': [39.3497, 140.9147],
   'ホテル道後やや（松山）': [33.8494, 132.7849],
   '汀渚 ばさら邸（志摩）': [34.3086, 136.8236],
