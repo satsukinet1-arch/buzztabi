@@ -305,6 +305,7 @@ def stay_page(r, G, S, GEO):
 {f'<h2>近くのリールの宿</h2><div class="nhs">{near_html}</div>' if near_html else ''}
 {f'<h2>{e(fp)}で一緒に行きたいデートスポット</h2><ol class="spots">{date_html}</ol><p><a href="/{RT_SLUG[p]}/">{e(fp)}のカップル旅行ガイドを見る</a></p>' if date_html else ''}
 {f'<h2>{e(fp)}のほかのリールの宿</h2><ul class="list">{same_html}</ul>' if same_html else ''}
+{('<h2>この宿が入っている特集</h2><div class="others">' + ''.join(f'<a href="/theme/{t["slug"]}/">{e(t["name"])}</a>' for t in themes_of(name)) + '</div>') if themes_of(name) else ''}
 
 <h2>よくある質問</h2>{faq_html}
 </main>
@@ -336,6 +337,7 @@ def stay_hub(S, prefs):
 <h1>インスタで話題の宿一覧</h1>
 <p class="lead">Instagramのリールに、泊まる宿がはっきり映っているものだけを集めました（{len(S)}軒）。宿の名前から、リールと予約ページを見られます。⛷はスキー・スノボ向きの宿です。</p>
 {'<p><a href="/ranking/">インスタでバズった宿ランキングを見る</a></p>' if (ROOT / 'ranking' / 'index.html').exists() else ''}
+{('<p>テーマで選ぶ：' + ' ・ '.join(f'<a href="/theme/{t["slug"]}/">{e(t["name"])}</a>' for t in THEMES) + '</p>') if THEMES else ''}
 {body}
 </main><footer><a href="/">バズたび トップ</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer></body></html>
 """
@@ -377,6 +379,84 @@ def ranking(U):
 """
 
 
+THEMES = json.loads((ROOT / 'tools' / 'themes.json').read_text(encoding='utf-8')) if (ROOT / 'tools' / 'themes.json').exists() else []
+def theme_items(t, U):
+    by = {r['stay']['name']: r for r in U}
+    return [(by[n], why) for n, why in t['stays'] if n in by]
+
+def themes_of(name):
+    return [t for t in THEMES if any(n == name for n, _ in t['stays'])]
+
+def theme_page(t, U):
+    items = theme_items(t, U)
+    url = f"{SITE}/theme/{t['slug']}/"
+    cards = ''.join(f'<div class="reel"><blockquote class="instagram-media" data-instgrm-permalink="{e(r["url"])}" data-instgrm-version="14"><a class="ig" href="{e(r["url"])}" rel="noopener" target="_blank">▶ Instagramでリールを見る</a></blockquote><div class="rt"><b>{n}. {e(r["stay"]["name"])}</b><br><small>{e(full(r["pref"]))}</small><br>{e(why)}<br><small>投稿：@{e(r.get("account", ""))}（作品の権利は投稿者の方にあります）</small><a class="near" href="/#s={e(code(r))}">この宿の空室を見る</a><a class="more" href="/stay/{e(rid(r))}/">{e(r["stay"]["name"])}の詳しいページ</a></div></div>' for n, (r, why) in enumerate(items, 1))
+    lst = ''.join(f'<li><a href="/stay/{e(rid(r))}/">{e(r["stay"]["name"])}</a>（{e(full(r["pref"]))}）</li>' for r, _ in items)
+    tips = ''.join(f'<li><b class="n">{e(a)}</b>{e(b)}</li>' for a, b in t['tips'])
+    faq_html = ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in t['faq'])
+    others = ''.join(f'<a href="/theme/{x["slug"]}/">{e(x["name"])}</a>' for x in THEMES if x is not t)
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "バズたび", "item": SITE + '/'},
+            {"@type": "ListItem", "position": 2, "name": "テーマで選ぶ宿", "item": SITE + '/theme/'},
+            {"@type": "ListItem", "position": 3, "name": t['name'], "item": url}]},
+          {"@context": "https://schema.org", "@type": "ItemList", "name": t['h1'], "itemListElement": [{"@type": "ListItem", "position": n, "url": f'{SITE}/stay/{rid(r)}/', "name": r['stay']['name']} for n, (r, _) in enumerate(items, 1)]},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['faq']]}]
+    return f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t['title'])}</title>
+<meta name="description" content="{e(t['desc'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta property="og:site_name" content="バズたび">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}</style></head><body>
+<p class="pr">#アフィリエイト広告　このページには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="/">リールの宿をさがす</a></header>
+<div class="phero"><div class="in">
+<nav class="bc"><a href="/">トップ</a> ＞ <a href="/theme/">テーマで選ぶ宿</a> ＞ {e(t['name'])}</nav>
+<h1>{e(t['h1'])}</h1>
+<p class="catch">{e(t['catch'])}</p>
+<div class="cta"><a href="#list">リールで宿を見る（{len(items)}軒）</a></div>
+</div></div>
+<main>
+<p class="lead">{e(t['lead'])}</p>
+<nav class="toc"><b>このページで紹介する宿</b><ol>{lst}</ol></nav>
+<h2 id="list">リールで見る{e(t['name'])}</h2>
+<div class="reels">{cards}</div>
+<h2>選ぶときのコツ</h2><ul class="list">{tips}</ul>
+<p class="note">宿の情報はリールと投稿文をもとにバズたび編集部がまとめたものです（投稿時点）。料金・空室・送迎などの最新情報は予約サイトや宿の公式サイトでご確認ください。</p>
+<h2>よくある質問</h2>{faq_html}
+{f'<h2>ほかのテーマ</h2><div class="others">{others}</div>' if others else ''}
+<p><a href="/stay/">リールの宿一覧を見る</a> ・ <a href="/guide/">旅先ガイド一覧</a></p>
+</main>
+<footer><a href="/">バズたび トップ</a> ・ <a href="/theme/">テーマで選ぶ宿</a> ・ <a href="/stay/">リールの宿一覧</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer>
+<div class="mbar"><a href="#list">リールで宿を見る</a></div>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body></html>
+"""
+
+def theme_hub(U):
+    title = 'テーマで選ぶ宿｜雪見風呂・スキーなどインスタで話題の宿特集｜バズたび'
+    desc = '雪見風呂の宿、スキー・スノボ向きの宿など、テーマごとにInstagramで話題のリールの宿をまとめた特集の一覧です。'
+    cards = ''.join(f'<a class="card" href="/theme/{t["slug"]}/"><b>{e(t["name"])}</b><span>{e(t["catch"])}</span><small>{len(theme_items(t, U))}軒</small></a>' for t in THEMES)
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": n, "url": f'{SITE}/theme/{t["slug"]}/', "name": t['name']} for n, t in enumerate(THEMES, 1)]}
+    return f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}/theme/">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/theme/"><meta property="og:site_name" content="バズたび">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<style>{CSS}
+.card{{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;text-decoration:none;color:var(--ink)}}.card b{{font-size:18px;display:block}}.card span{{display:block}}.card small{{color:var(--sub)}}</style></head><body>
+<p class="pr">#アフィリエイト広告　このサイトには楽天トラベル・じゃらんなどのアフィリエイト広告（PR）を含みます。</p>
+<header><a class="logo" href="/">バズたび</a><a class="hbtn" href="/">リールで見る</a></header>
+<main><nav class="bc"><a href="/">トップ</a> ＞ テーマで選ぶ宿</nav>
+<h1>テーマで選ぶ宿</h1>
+<p class="lead">バズたびに載せているリールの宿を、旅のテーマごとにまとめました。特集は少しずつ増やしています。</p>
+{cards}
+<p><a href="/stay/">リールの宿一覧を見る</a></p>
+</main><footer><a href="/">バズたび トップ</a> ・ <a href="/stay/">リールの宿一覧</a> ・ <a href="/guide/">旅先ガイド一覧</a> ・ <a href="/about.html">運営者情報</a> ・ <a href="/privacy.html">プライバシーポリシー</a></footer></body></html>
+"""
+
 def main():
     d = json.load(open(sys.argv[1], encoding='utf-8'))
     G, R = d['GUIDE'], d['REELS']
@@ -415,13 +495,20 @@ def main():
     if has_rank:
         (ROOT / 'ranking').mkdir(exist_ok=True)
         (ROOT / 'ranking' / 'index.html').write_text(ranking(U), encoding='utf-8'); print('wrote ranking')
+    if (ROOT / 'theme').exists(): shutil.rmtree(ROOT / 'theme')
+    for t in THEMES:
+        o = ROOT / 'theme' / t['slug'] / 'index.html'
+        o.parent.mkdir(parents=True, exist_ok=True)
+        o.write_text(theme_page(t, U), encoding='utf-8'); print('wrote theme', t['slug'], len(theme_items(t, U)))
+        assert len(theme_items(t, U)) == len(t['stays']), f"theme {t['slug']}: stay not found"
+    if THEMES: (ROOT / 'theme' / 'index.html').write_text(theme_hub(U), encoding='utf-8')
     today = datetime.date.today().isoformat()
-    urls = [(SITE + '/', 'weekly', '1.0')] + [(SITE + '/guide/', 'weekly', '0.9')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/stay/', 'weekly', '0.8')] + ([(SITE + '/ranking/', 'weekly', '0.8')] if has_rank else []) + [(f'{SITE}/stay/{rid(r)}/', 'weekly', '0.7') for r in U] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
+    urls = [(SITE + '/', 'weekly', '1.0')] + [(SITE + '/guide/', 'weekly', '0.9')] + [(f'{SITE}/{RT_SLUG[p]}/', 'weekly', '0.8') for p in prefs] + [(SITE + '/stay/', 'weekly', '0.8')] + ([(SITE + '/ranking/', 'weekly', '0.8')] if has_rank else []) + ([(SITE + '/theme/', 'weekly', '0.8')] + [(f'{SITE}/theme/{t["slug"]}/', 'weekly', '0.8') for t in THEMES] if THEMES else []) + [(f'{SITE}/stay/{rid(r)}/', 'weekly', '0.7') for r in U] + [(SITE + '/about.html', 'yearly', '0.3'), (SITE + '/privacy.html', 'yearly', '0.3')]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>\n' for u, c, pr in urls) + '</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(sm, encoding='utf-8')
     # トップの「県別ガイド」リンク一覧（クローラーが見つけられるよう、普通のリンクで置く）
-    links = '<!--GUIDES--><a href="/guide/">すべての旅先</a><a href="/stay/">リールの宿一覧</a>' + ('<a href="/ranking/">バズった宿ランキング</a>' if has_rank else '') + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
+    links = '<!--GUIDES--><a href="/guide/">すべての旅先</a><a href="/stay/">リールの宿一覧</a>' + ('<a href="/ranking/">バズった宿ランキング</a>' if has_rank else '') + ''.join(f'<a href="/theme/{t["slug"]}/">{e(t["name"])}</a>' for t in THEMES) + ''.join(f'<a href="/{RT_SLUG[p]}/">{e(full(p))}</a>' for p in prefs) + '<!--/GUIDES-->'
     idx = re.sub(r'<!--GUIDES-->.*?<!--/GUIDES-->', links, (ROOT / 'index.html').read_text(encoding='utf-8'), flags=re.S)
     (ROOT / 'index.html').write_text(idx, encoding='utf-8')
 
